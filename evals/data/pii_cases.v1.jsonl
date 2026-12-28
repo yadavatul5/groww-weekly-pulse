@@ -1,0 +1,212 @@
+{"id": 0, "text": "Please check user0@example.com for my account.", "kind": "email", "spans": [[13, 30]]}
+{"id": 1, "text": "My details: user1@example.com and still no reply.", "kind": "email", "spans": [[12, 29]]}
+{"id": 2, "text": "user2@example.com is what I entered during KYC", "kind": "email", "spans": [[0, 17]]}
+{"id": 3, "text": "Support asked for user3@example.com twice", "kind": "email", "spans": [[18, 35]]}
+{"id": 4, "text": "Issue with user4@example.com since Monday", "kind": "email", "spans": [[11, 28]]}
+{"id": 5, "text": "I shared fake.person@example.org but nothing happened", "kind": "email", "spans": [[9, 32]]}
+{"id": 6, "text": "Why is test_user@mail.example.net not accepted?", "kind": "email", "spans": [[7, 33]]}
+{"id": 7, "text": "Contact regarding demo+tag@example.in urgently", "kind": "email", "spans": [[18, 37]]}
+{"id": 8, "text": "Please check SAMPLE@EXAMPLE.COM for my account.", "kind": "email", "spans": [[13, 31]]}
+{"id": 9, "text": "My details: a.b.c@example.co.in and still no reply.", "kind": "email", "spans": [[12, 31]]}
+{"id": 10, "text": "x1@example.io is what I entered during KYC", "kind": "email", "spans": [[0, 13]]}
+{"id": 11, "text": "Support asked for noreply@example.com twice", "kind": "email", "spans": [[18, 37]]}
+{"id": 12, "text": "Issue with first.last99@example.org since Monday", "kind": "email", "spans": [[11, 35]]}
+{"id": 13, "text": "I shared qa-team@example.com but nothing happened", "kind": "email", "spans": [[9, 28]]}
+{"id": 14, "text": "Why is sample.mail@example.edu not accepted?", "kind": "email", "spans": [[7, 30]]}
+{"id": 15, "text": "Contact regarding foo@bar.example.com urgently", "kind": "email", "spans": [[18, 37]]}
+{"id": 16, "text": "Please check hello@example.app for my account.", "kind": "email", "spans": [[13, 30]]}
+{"id": 17, "text": "My details: me@example.me and still no reply.", "kind": "email", "spans": [[12, 25]]}
+{"id": 18, "text": "Please check 9876543210 for my account.", "kind": "phone", "spans": [[13, 23]]}
+{"id": 19, "text": "My details: +919876543210 and still no reply.", "kind": "phone", "spans": [[12, 25]]}
+{"id": 20, "text": "+91 9123456789 is what I entered during KYC", "kind": "phone", "spans": [[0, 14]]}
+{"id": 21, "text": "Support asked for +91-8123456789 twice", "kind": "phone", "spans": [[18, 32]]}
+{"id": 22, "text": "Issue with 7012345678 since Monday", "kind": "phone", "spans": [[11, 21]]}
+{"id": 23, "text": "I shared 6000000001 but nothing happened", "kind": "phone", "spans": [[9, 19]]}
+{"id": 24, "text": "Why is 98765 43210 not accepted?", "kind": "phone", "spans": [[7, 18]]}
+{"id": 25, "text": "Contact regarding 98765-43210 urgently", "kind": "phone", "spans": [[18, 29]]}
+{"id": 26, "text": "Please check +91 98765 43210 for my account.", "kind": "phone", "spans": [[13, 28]]}
+{"id": 27, "text": "My details: 09876543210 and still no reply.", "kind": "phone", "spans": [[12, 23]]}
+{"id": 28, "text": "91 9876543210 is what I entered during KYC", "kind": "phone", "spans": [[0, 13]]}
+{"id": 29, "text": "Support asked for 987-654-3210 twice", "kind": "phone", "spans": [[18, 30]]}
+{"id": 30, "text": "Issue with 9876 543 210 since Monday", "kind": "phone", "spans": [[11, 23]]}
+{"id": 31, "text": "I shared +91.9876543210 but nothing happened", "kind": "phone", "spans": [[9, 23]]}
+{"id": 32, "text": "Why is 8765432109 not accepted?", "kind": "phone", "spans": [[7, 17]]}
+{"id": 33, "text": "Contact regarding 7654321098 urgently", "kind": "phone", "spans": [[18, 28]]}
+{"id": 34, "text": "Please check 6543210987 for my account.", "kind": "phone", "spans": [[13, 23]]}
+{"id": 35, "text": "Please check ABCPE1234F for my account.", "kind": "pan", "spans": [[13, 23]]}
+{"id": 36, "text": "My details: AAAPL1234C and still no reply.", "kind": "pan", "spans": [[12, 22]]}
+{"id": 37, "text": "BNZPM2501F is what I entered during KYC", "kind": "pan", "spans": [[0, 10]]}
+{"id": 38, "text": "Support asked for AAACR5055K twice", "kind": "pan", "spans": [[18, 28]]}
+{"id": 39, "text": "Issue with XYZPA0000A since Monday", "kind": "pan", "spans": [[11, 21]]}
+{"id": 40, "text": "I shared QWERT1234Y but nothing happened", "kind": "pan", "spans": [[9, 19]]}
+{"id": 41, "text": "Why is ABCDE1234F not accepted?", "kind": "pan", "spans": [[7, 17]]}
+{"id": 42, "text": "Contact regarding PQRST9876Z urgently", "kind": "pan", "spans": [[18, 28]]}
+{"id": 43, "text": "Please check LMNOP5555Q for my account.", "kind": "pan", "spans": [[13, 23]]}
+{"id": 44, "text": "My details: abcpe1234f and still no reply.", "kind": "pan", "spans": [[12, 22]]}
+{"id": 45, "text": "aaapl1234c is what I entered during KYC", "kind": "pan", "spans": [[0, 10]]}
+{"id": 46, "text": "Support asked for bnzpm2501f twice", "kind": "pan", "spans": [[18, 28]]}
+{"id": 47, "text": "Issue with AAAPA1111A since Monday", "kind": "pan", "spans": [[11, 21]]}
+{"id": 48, "text": "I shared BBBCB2222B but nothing happened", "kind": "pan", "spans": [[9, 19]]}
+{"id": 49, "text": "Why is CCCHC3333C not accepted?", "kind": "pan", "spans": [[7, 17]]}
+{"id": 50, "text": "Contact regarding DDDFD4444D urgently", "kind": "pan", "spans": [[18, 28]]}
+{"id": 51, "text": "Please check EEEAE5555E for my account.", "kind": "pan", "spans": [[13, 23]]}
+{"id": 52, "text": "Please check 1234 5678 9012 for my account.", "kind": "aadhaar", "spans": [[13, 27]]}
+{"id": 53, "text": "My details: 2345 6789 0123 and still no reply.", "kind": "aadhaar", "spans": [[12, 26]]}
+{"id": 54, "text": "123456789012 is what I entered during KYC", "kind": "aadhaar", "spans": [[0, 12]]}
+{"id": 55, "text": "Support asked for 234567890123 twice", "kind": "aadhaar", "spans": [[18, 30]]}
+{"id": 56, "text": "Issue with 1234-5678-9012 since Monday", "kind": "aadhaar", "spans": [[11, 25]]}
+{"id": 57, "text": "I shared 3456 7890 1234 but nothing happened", "kind": "aadhaar", "spans": [[9, 23]]}
+{"id": 58, "text": "Why is 4567-8901-2345 not accepted?", "kind": "aadhaar", "spans": [[7, 21]]}
+{"id": 59, "text": "Contact regarding 567890123456 urgently", "kind": "aadhaar", "spans": [[18, 30]]}
+{"id": 60, "text": "Please check 6789 0123 4567 for my account.", "kind": "aadhaar", "spans": [[13, 27]]}
+{"id": 61, "text": "My details: 7890 1234 5678 and still no reply.", "kind": "aadhaar", "spans": [[12, 26]]}
+{"id": 62, "text": "8901-2345-6789 is what I entered during KYC", "kind": "aadhaar", "spans": [[0, 14]]}
+{"id": 63, "text": "Support asked for 9012 3456 7890 twice", "kind": "aadhaar", "spans": [[18, 32]]}
+{"id": 64, "text": "Issue with 1111 2222 3333 since Monday", "kind": "aadhaar", "spans": [[11, 25]]}
+{"id": 65, "text": "I shared 4444-5555-6666 but nothing happened", "kind": "aadhaar", "spans": [[9, 23]]}
+{"id": 66, "text": "Why is 777788889999 not accepted?", "kind": "aadhaar", "spans": [[7, 19]]}
+{"id": 67, "text": "Contact regarding 2222 3333 4444 urgently", "kind": "aadhaar", "spans": [[18, 32]]}
+{"id": 68, "text": "Please check 5555 6666 7777 for my account.", "kind": "aadhaar", "spans": [[13, 27]]}
+{"id": 69, "text": "Please check fakeuser@okaxis for my account.", "kind": "upi", "spans": [[13, 28]]}
+{"id": 70, "text": "My details: test.user@ybl and still no reply.", "kind": "upi", "spans": [[12, 25]]}
+{"id": 71, "text": "demo123@paytm is what I entered during KYC", "kind": "upi", "spans": [[0, 13]]}
+{"id": 72, "text": "Support asked for sample-name@oksbi twice", "kind": "upi", "spans": [[18, 35]]}
+{"id": 73, "text": "Issue with abc_def@okhdfcbank since Monday", "kind": "upi", "spans": [[11, 29]]}
+{"id": 74, "text": "I shared 9876543210@ybl but nothing happened", "kind": "upi", "spans": [[9, 23]]}
+{"id": 75, "text": "Why is user@upi not accepted?", "kind": "upi", "spans": [[7, 15]]}
+{"id": 76, "text": "Contact regarding someone@ibl urgently", "kind": "upi", "spans": [[18, 29]]}
+{"id": 77, "text": "Please check name.surname@axl for my account.", "kind": "upi", "spans": [[13, 29]]}
+{"id": 78, "text": "My details: fake@apl and still no reply.", "kind": "upi", "spans": [[12, 20]]}
+{"id": 79, "text": "tester@okicici is what I entered during KYC", "kind": "upi", "spans": [[0, 14]]}
+{"id": 80, "text": "Support asked for qa.user@sbi twice", "kind": "upi", "spans": [[18, 29]]}
+{"id": 81, "text": "Issue with demo@icici since Monday", "kind": "upi", "spans": [[11, 21]]}
+{"id": 82, "text": "I shared x_y@hdfcbank but nothing happened", "kind": "upi", "spans": [[9, 21]]}
+{"id": 83, "text": "Why is hello.world@kotak not accepted?", "kind": "upi", "spans": [[7, 24]]}
+{"id": 84, "text": "Contact regarding person1@yesbank urgently", "kind": "upi", "spans": [[18, 33]]}
+{"id": 85, "text": "Please check mock@indus for my account.", "kind": "upi", "spans": [[13, 23]]}
+{"id": 86, "text": "Please check https://example.com for my account.", "kind": "url", "spans": [[13, 32]]}
+{"id": 87, "text": "My details: http://example.org/help and still no reply.", "kind": "url", "spans": [[12, 35]]}
+{"id": 88, "text": "https://www.example.net/path?x=1 is what I entered during KYC", "kind": "url", "spans": [[0, 32]]}
+{"id": 89, "text": "Support asked for www.example.com twice", "kind": "url", "spans": [[18, 33]]}
+{"id": 90, "text": "Issue with www.example.in/support since Monday", "kind": "url", "spans": [[11, 33]]}
+{"id": 91, "text": "I shared example.com but nothing happened", "kind": "url", "spans": [[9, 20]]}
+{"id": 92, "text": "Why is help.example.org not accepted?", "kind": "url", "spans": [[7, 23]]}
+{"id": 93, "text": "Contact regarding example.in urgently", "kind": "url", "spans": [[18, 28]]}
+{"id": 94, "text": "Please check example.co.in/faq for my account.", "kind": "url", "spans": [[13, 30]]}
+{"id": 95, "text": "My details: https://example.io/a/b and still no reply.", "kind": "url", "spans": [[12, 34]]}
+{"id": 96, "text": "bit.ly/fake123 is what I entered during KYC", "kind": "url", "spans": [[0, 14]]}
+{"id": 97, "text": "Support asked for example.app/download twice", "kind": "url", "spans": [[18, 38]]}
+{"id": 98, "text": "Issue with https://example.com/ticket/12345678 since Monday", "kind": "url", "spans": [[11, 46]]}
+{"id": 99, "text": "I shared example.xyz but nothing happened", "kind": "url", "spans": [[9, 20]]}
+{"id": 100, "text": "Why is shop.example.biz not accepted?", "kind": "url", "spans": [[7, 23]]}
+{"id": 101, "text": "Contact regarding example.info/page urgently", "kind": "url", "spans": [[18, 35]]}
+{"id": 102, "text": "Please check https://sub.example.dev for my account.", "kind": "url", "spans": [[13, 36]]}
+{"id": 103, "text": "Please check 12345678 for my account.", "kind": "number", "spans": [[13, 21]]}
+{"id": 104, "text": "My details: 23456789 and still no reply.", "kind": "number", "spans": [[12, 20]]}
+{"id": 105, "text": "123456789 is what I entered during KYC", "kind": "number", "spans": [[0, 9]]}
+{"id": 106, "text": "Support asked for 345678901 twice", "kind": "number", "spans": [[18, 27]]}
+{"id": 107, "text": "Issue with 12345678901 since Monday", "kind": "number", "spans": [[11, 22]]}
+{"id": 108, "text": "I shared 1234567890123 but nothing happened", "kind": "number", "spans": [[9, 22]]}
+{"id": 109, "text": "Why is 12345678901234 not accepted?", "kind": "number", "spans": [[7, 21]]}
+{"id": 110, "text": "Contact regarding 11223344 urgently", "kind": "number", "spans": [[18, 26]]}
+{"id": 111, "text": "Please check 55667788 for my account.", "kind": "number", "spans": [[13, 21]]}
+{"id": 112, "text": "My details: 10203040 and still no reply.", "kind": "number", "spans": [[12, 20]]}
+{"id": 113, "text": "4000123456 is what I entered during KYC", "kind": "number", "spans": [[0, 10]]}
+{"id": 114, "text": "Support asked for 123-4567-890 twice", "kind": "number", "spans": [[18, 30]]}
+{"id": 115, "text": "Issue with 12345-67890 since Monday", "kind": "number", "spans": [[11, 22]]}
+{"id": 116, "text": "I shared 20001234 but nothing happened", "kind": "number", "spans": [[9, 17]]}
+{"id": 117, "text": "Why is 30004567 not accepted?", "kind": "number", "spans": [[7, 15]]}
+{"id": 118, "text": "Contact regarding 10000001 urgently", "kind": "number", "spans": [[18, 26]]}
+{"id": 119, "text": "Please check 50050050 for my account.", "kind": "number", "spans": [[13, 21]]}
+{"id": 120, "text": "This is Zorblax Quenby and my account is still blocked", "kind": "name", "reviewer_name": "Zorblax Quenby", "spans": [[8, 22]]}
+{"id": 121, "text": "This is Mirelle Tovash and my account is still blocked", "kind": "name", "reviewer_name": "Mirelle Tovash", "spans": [[8, 22]]}
+{"id": 122, "text": "This is Quillon Brask and my account is still blocked", "kind": "name", "reviewer_name": "Quillon Brask", "spans": [[8, 21]]}
+{"id": 123, "text": "This is Vexmoor Halden and my account is still blocked", "kind": "name", "reviewer_name": "Vexmoor Halden", "spans": [[8, 22]]}
+{"id": 124, "text": "This is Tamsin Orrel and my account is still blocked", "kind": "name", "reviewer_name": "Tamsin Orrel", "spans": [[8, 20]]}
+{"id": 125, "text": "This is Jorvane Pell and my account is still blocked", "kind": "name", "reviewer_name": "Jorvane Pell", "spans": [[8, 20]]}
+{"id": 126, "text": "This is Kestrin Mavo and my account is still blocked", "kind": "name", "reviewer_name": "Kestrin Mavo", "spans": [[8, 20]]}
+{"id": 127, "text": "This is Ondrel Fisk and my account is still blocked", "kind": "name", "reviewer_name": "Ondrel Fisk", "spans": [[8, 19]]}
+{"id": 128, "text": "This is Brisael Nox and my account is still blocked", "kind": "name", "reviewer_name": "Brisael Nox", "spans": [[8, 19]]}
+{"id": 129, "text": "This is Calveth Rum and my account is still blocked", "kind": "name", "reviewer_name": "Calveth Rum", "spans": [[8, 19]]}
+{"id": 130, "text": "This is Dravik Sollen and my account is still blocked", "kind": "name", "reviewer_name": "Dravik Sollen", "spans": [[8, 21]]}
+{"id": 131, "text": "This is Elvane Quist and my account is still blocked", "kind": "name", "reviewer_name": "Elvane Quist", "spans": [[8, 20]]}
+{"id": 132, "text": "This is Fennick Lor and my account is still blocked", "kind": "name", "reviewer_name": "Fennick Lor", "spans": [[8, 19]]}
+{"id": 133, "text": "This is Garrick Voss and my account is still blocked", "kind": "name", "reviewer_name": "Garrick Voss", "spans": [[8, 20]]}
+{"id": 134, "text": "This is Hesper Wynn and my account is still blocked", "kind": "name", "reviewer_name": "Hesper Wynn", "spans": [[8, 19]]}
+{"id": 135, "text": "This is Ilyra Moss and my account is still blocked", "kind": "name", "reviewer_name": "Ilyra Moss", "spans": [[8, 18]]}
+{"id": 136, "text": "This is Jastin Kreel and my account is still blocked", "kind": "name", "reviewer_name": "Jastin Kreel", "spans": [[8, 20]]}
+{"id": 137, "text": "I invested ₹1,00,000 last year", "kind": null, "spans": []}
+{"id": 138, "text": "Lost ₹25,000 in one day", "kind": null, "spans": []}
+{"id": 139, "text": "Rs 50000 withdrawn", "kind": null, "spans": []}
+{"id": 140, "text": "Rs. 1,50,000.75 balance", "kind": null, "spans": []}
+{"id": 141, "text": "INR 2500 charged", "kind": null, "spans": []}
+{"id": 142, "text": "Paid ₹999 for the plan", "kind": null, "spans": []}
+{"id": 143, "text": "₹10000000 portfolio value", "kind": null, "spans": []}
+{"id": 144, "text": "Rs 20000000 turnover", "kind": null, "spans": []}
+{"id": 145, "text": "10000000 rupees invested", "kind": null, "spans": []}
+{"id": 146, "text": "Brokerage is ₹20 per order", "kind": null, "spans": []}
+{"id": 147, "text": "Charged 118.50 as fees", "kind": null, "spans": []}
+{"id": 148, "text": "Balance shows 12,34,567", "kind": null, "spans": []}
+{"id": 149, "text": "Amount of 5,00,000 is stuck", "kind": null, "spans": []}
+{"id": 150, "text": "Got ₹0.50 refund", "kind": null, "spans": []}
+{"id": 151, "text": "Price dropped to ₹1,234.56", "kind": null, "spans": []}
+{"id": 152, "text": "On 27/12/2026 it crashed", "kind": null, "spans": []}
+{"id": 153, "text": "Since 2026-12-01 no login", "kind": null, "spans": []}
+{"id": 154, "text": "From 01-12-2026 to 15-12-2026", "kind": null, "spans": []}
+{"id": 155, "text": "Dated 12.11.2026", "kind": null, "spans": []}
+{"id": 156, "text": "date 27122026 buy order", "kind": null, "spans": []}
+{"id": 157, "text": "On 5th Dec 2026", "kind": null, "spans": []}
+{"id": 158, "text": "Dec 27, 2026 was bad", "kind": null, "spans": []}
+{"id": 159, "text": "Between 2025-2026", "kind": null, "spans": []}
+{"id": 160, "text": "FY 2024-25 report", "kind": null, "spans": []}
+{"id": 161, "text": "At 09:15:30 the app froze", "kind": null, "spans": []}
+{"id": 162, "text": "9:15-9:30 every day", "kind": null, "spans": []}
+{"id": 163, "text": "Waited 24-48 hours", "kind": null, "spans": []}
+{"id": 164, "text": "10/10 experience", "kind": null, "spans": []}
+{"id": 165, "text": "2026 was a bad year", "kind": null, "spans": []}
+{"id": 166, "text": "Updated on 1/2/26", "kind": null, "spans": []}
+{"id": 167, "text": "Version 17.2.1 is slow", "kind": null, "spans": []}
+{"id": 168, "text": "App v18.0.3 crashes", "kind": null, "spans": []}
+{"id": 169, "text": "After update 16.10.2", "kind": null, "spans": []}
+{"id": 170, "text": "Build 2.4.1234", "kind": null, "spans": []}
+{"id": 171, "text": "Android 14 not supported", "kind": null, "spans": []}
+{"id": 172, "text": "Version 17.2.0.1", "kind": null, "spans": []}
+{"id": 173, "text": "Rolled back to 15.9", "kind": null, "spans": []}
+{"id": 174, "text": "iOS 18.2 works fine", "kind": null, "spans": []}
+{"id": 175, "text": "Update 2026.12.1", "kind": null, "spans": []}
+{"id": 176, "text": "v1.2.3.4", "kind": null, "spans": []}
+{"id": 177, "text": "Bought 100 shares", "kind": null, "spans": []}
+{"id": 178, "text": "Sold 2500 shares of XYZ", "kind": null, "spans": []}
+{"id": 179, "text": "Quantity 10000", "kind": null, "spans": []}
+{"id": 180, "text": "500 units of mutual fund", "kind": null, "spans": []}
+{"id": 181, "text": "10 lots of NIFTY", "kind": null, "spans": []}
+{"id": 182, "text": "Bought 10000000 shares", "kind": null, "spans": []}
+{"id": 183, "text": "2000 qty order", "kind": null, "spans": []}
+{"id": 184, "text": "Held 1500 units", "kind": null, "spans": []}
+{"id": 185, "text": "NIFTY at 24500", "kind": null, "spans": []}
+{"id": 186, "text": "SENSEX 80000 points", "kind": null, "spans": []}
+{"id": 187, "text": "Target 25000-26000", "kind": null, "spans": []}
+{"id": 188, "text": "Range 1000-2000", "kind": null, "spans": []}
+{"id": 189, "text": "Strike 24000 CE", "kind": null, "spans": []}
+{"id": 190, "text": "Banknifty 52000 PE", "kind": null, "spans": []}
+{"id": 191, "text": "Stop loss at 1234.5", "kind": null, "spans": []}
+{"id": 192, "text": "@groww please respond", "kind": null, "spans": []}
+{"id": 193, "text": "Thanks @Groww team", "kind": null, "spans": []}
+{"id": 194, "text": "Worst app.In my view", "kind": null, "spans": []}
+{"id": 195, "text": "good app.me too", "kind": null, "spans": []}
+{"id": 196, "text": "F&O is risky", "kind": null, "spans": []}
+{"id": 197, "text": "24x7 support missing", "kind": null, "spans": []}
+{"id": 198, "text": "Waited 3-4 days", "kind": null, "spans": []}
+{"id": 199, "text": "Ticket raised 2 times", "kind": null, "spans": []}
+{"id": 200, "text": "SIP of 5000 for 12 months", "kind": null, "spans": []}
+{"id": 201, "text": "Returns of 12.5%", "kind": null, "spans": []}
+{"id": 202, "text": "Down 3.2% today", "kind": null, "spans": []}
+{"id": 203, "text": "Rated 1/5", "kind": null, "spans": []}
+{"id": 204, "text": "Order #12 failed", "kind": null, "spans": []}
+{"id": 205, "text": "Call 1800 number", "kind": null, "spans": []}
+{"id": 206, "text": "Use code SAVE20", "kind": null, "spans": []}
+{"id": 207, "text": "KYC pending for 7 days", "kind": null, "spans": []}
+{"id": 208, "text": "IPO allotment 0", "kind": null, "spans": []}
+{"id": 209, "text": "P&L report wrong", "kind": null, "spans": []}
+{"id": 210, "text": "T+1 settlement", "kind": null, "spans": []}
+{"id": 211, "text": "Login with OTP 2 times", "kind": null, "spans": []}

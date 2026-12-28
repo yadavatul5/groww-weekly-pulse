@@ -20,7 +20,7 @@
 
 ## 2. Eval Datasets
 
-All datasets live under `evals/data/` and are versioned (`v1`, `v2`, …). A dataset change is a version bump. The folder is git-ignored because it holds real review text, so evaluations that need it run locally.
+All datasets live under `evals/data/` and are versioned (`v1`, `v2`, …). A dataset change is a version bump. Only the synthetic `pii_cases` dataset is committed. The others hold real review text and stay local, so evaluations that need them run locally.
 
 | Dataset | Contents | Size | Built in | Used by |
 |---|---|---|---|---|

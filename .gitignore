@@ -8,8 +8,9 @@
 /out/
 /logs/
 
-# Frozen eval datasets contain real review text and stay local
-/evals/data/
+# Frozen eval datasets with real review text stay local; synthetic PII cases are shared
+/evals/data/*
+!/evals/data/pii_cases.v1.jsonl
 
 # Python
 .venv/

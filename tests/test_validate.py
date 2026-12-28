@@ -116,7 +116,7 @@ def test_eval_note_datasets() -> None:
     from pulse.evaluation_phase3 import load_case
 
     data = REPO_ROOT / "evals" / "data"
-    if not data.is_dir():
+    if not (data / "bad_notes.v1").is_dir():
         pytest.skip("eval datasets are kept locally")
     for path in sorted((data / "bad_notes.v1").glob("*.json")):
         note, ctx, defect = load_case(path)
