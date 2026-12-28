@@ -1,0 +1,25 @@
+Subject: {{ subject }}
+
+{% if doc_url %}
+Google Doc: {{ doc_url }}
+{% else %}
+Google Doc: [link added at delivery]
+{% endif %}
+
+Groww Weekly Pulse — {{ note.week_label }}
+{{ note.period }}
+
+Top themes
+{% for t in note.themes %}
+{{ loop.index }}. {{ t.label }} ({{ t.share_pct }}%{% if t.trend %}, {{ arrows[t.trend] }}{% endif %}) — {{ t.one_liner }}
+{% endfor %}
+
+What users said
+{% for q in note.quotes %}
+"{{ q.text }}" — {{ q.source }}, ★{{ q.rating }}
+{% endfor %}
+
+Three actions
+{% for a in note.actions %}
+{{ loop.index }}. {{ a.title }} — {{ a.detail }} ({{ a.theme_label }})
+{% endfor %}

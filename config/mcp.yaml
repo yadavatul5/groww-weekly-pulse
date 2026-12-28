@@ -1,0 +1,21 @@
+# email-docs-mcp: https://github.com/yadavatul5/email-docs-mcp
+# The bearer token is read from MCP_AUTH_TOKEN in .env.
+servers:
+  email_docs:
+    url: https://email-docs-mcp.onrender.com/mcp
+    connect_timeout_seconds: 120   # allows for a Render cold start
+    call_timeout_seconds: 150
+
+# args_map: logical argument -> tool argument
+# result_map: logical result -> tool result field
+operations:
+  append_doc:
+    server: email_docs
+    tool: append_to_google_doc
+    args_map: { document: document, content: text, tab_id: tab_id }
+    result_map: { doc_id: document_id, doc_url: url }
+  send_email:
+    server: email_docs
+    tool: send_email
+    args_map: { to: to, subject: subject, body: body }
+    result_map: { message_id: message_id }

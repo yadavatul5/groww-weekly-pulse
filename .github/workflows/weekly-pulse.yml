@@ -1,0 +1,81 @@
+name: Weekly pulse
+
+on:
+  schedule:
+    # Monday 09:00 IST (03:30 UTC).
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ISO week to run, e.g. 2026-W52. Empty means the last completed week."
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "Build and validate the note without delivering or saving state."
+        required: false
+        default: false
+        type: boolean
+      resolve:
+        description: "Settle an unclear delivery step before running."
+        required: false
+        default: none
+        type: choice
+        options: [none, done, retry]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-pulse
+  cancel-in-progress: false
+
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HF_HOME: ${{ github.workspace }}/.hf
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked --no-dev
+
+      - uses: actions/cache@v6
+        with:
+          path: .hf
+          key: embedding-model-v1
+
+      - name: Run the weekly pulse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
+          RUN_ID: ${{ inputs.run_id }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          RESOLVE: ${{ inputs.resolve }}
+        run: |
+          args=(run --shared-state)
+          if [ -n "$RUN_ID" ]; then args+=(--run "$RUN_ID"); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          if [ -n "$RESOLVE" ] && [ "$RESOLVE" != "none" ]; then args+=(--resolve "$RESOLVE"); fi
+          uv run --no-sync pulse "${args[@]}"
+
+      - name: Upload run logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pulse-logs
+          path: |
+            logs/
+            out/*/failure.md
+          if-no-files-found: ignore
+          retention-days: 30

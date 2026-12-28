@@ -1,0 +1,23 @@
+{
+  "title": {{ subject | tojson }},
+  "blocks": [
+    {"type": "heading", "level": 1, "text": {{ ("Groww Weekly Pulse — " ~ note.week_label) | tojson }}},
+    {"type": "paragraph", "text": {{ note.period | tojson }}},
+    {"type": "heading", "level": 2, "text": "Top themes"},
+    {"type": "numbered_list", "items": [
+{% for t in note.themes %}
+      {"bold": {{ t.label | tojson }}, "text": {{ (" (" ~ t.share_pct ~ "%" ~ ((", " ~ arrows[t.trend]) if t.trend else "") ~ ") — " ~ t.one_liner) | tojson }}}{{ "," if not loop.last }}
+{% endfor %}
+    ]},
+    {"type": "heading", "level": 2, "text": "What users said"},
+{% for q in note.quotes %}
+    {"type": "quote", "text": {{ q.text | tojson }}, "attribution": {{ (q.source ~ ", ★" ~ q.rating) | tojson }}},
+{% endfor %}
+    {"type": "heading", "level": 2, "text": "Three actions"},
+    {"type": "numbered_list", "items": [
+{% for a in note.actions %}
+      {"bold": {{ a.title | tojson }}, "text": {{ (" — " ~ a.detail ~ " (" ~ a.theme_label ~ ")") | tojson }}}{{ "," if not loop.last }}
+{% endfor %}
+    ]}
+  ]
+}

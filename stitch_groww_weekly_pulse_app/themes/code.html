@@ -1,0 +1,458 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Themes — Groww Weekly Pulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d8edba52cf6c589===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'groww-green': '#00D09C',
+        'groww-green-tint': '#E6FAF4',
+        'primary': '#006C4F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BCFFE1',
+        'on-primary-container': '#002116',
+        'secondary': '#326853',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E4F5EB',
+        'on-secondary-container': '#111E18',
+        'surface': '#FFFFFF',
+        'surface-page': '#F8F9FA',
+        'surface-subtle': '#F1F5F9',
+        'surface-container': '#F1F5F9',
+        'surface-container-low': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'success': '#006C4F',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F5EB',
+        'on-success-container': '#003828',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-page text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Left Sidebar -->
+    <aside class="w-60 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-screen p-5">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-8 h-8 rounded-sm bg-groww-green flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-on-primary-container text-headline-sm">monitoring</span>
+          </div>
+          <div>
+            <div data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Groww Weekly Pulse</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Play Store Digest</div>
+          </div>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-1">
+          <a href="../weekly_pulse/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">article</span>
+            <span data-design-text-token="label-lg">Weekly Pulse</span>
+          </a>
+          <a href="../themes/code.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-sm bg-groww-green-tint text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg">Themes</span>
+          </a>
+          <a href="../history/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">History</span>
+          </a>
+          <a href="../pipeline/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">account_tree</span>
+            <span data-design-text-token="label-lg">Pipeline</span>
+          </a>
+          <a href="../settings/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-surface-container-low border border-outline-variant rounded-sm px-3 py-2.5 flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">schedule</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Next run: Monday 09:00 IST</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 px-8 py-8 max-w-6xl">
+      <header class="pb-6 mb-8 border-b border-outline-variant flex flex-col gap-1.5">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Themes</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">
+          7 ranked product themes · 1,397 English Play Store reviews (4 Oct – 27 Dec 2026)
+        </p>
+      </header>
+
+      <div class="flex flex-col gap-8">
+        <!-- Ranked Table + Other Row -->
+        <div class="flex flex-col gap-5">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+            <table class="w-full text-left border-collapse whitespace-nowrap">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-3 py-3 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Rank</span></th>
+                  <th scope="col" class="px-3 py-3 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Theme</span></th>
+                  <th scope="col" class="px-3 py-3 text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Reviews</span></th>
+                  <th scope="col" class="px-3 py-3 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Share</span></th>
+                  <th scope="col" class="px-3 py-3 text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Avg rating</span></th>
+                  <th scope="col" class="px-3 py-3 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Negative share</span></th>
+                  <th scope="col" class="px-3 py-3 text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">WoW</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant tabular-nums">
+                <tr class="bg-groww-green-tint/40 hover:bg-groww-green-tint/60 cursor-pointer" data-theme-row="1">
+                  <td class="px-3 py-3.5 text-on-surface-variant"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">1</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Money movement &amp; account access</span>
+                      <span class="inline-flex w-fit items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">In this week&#39;s pulse</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right"><span data-design-text-token="body-md" class="font-body text-body-md">146</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md w-9">15%</span>
+                      <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-groww-green rounded-full" style="width: 60%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right"><span data-design-text-token="body-md" class="font-body text-body-md">2.0</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-error w-9">73%</span>
+                      <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-error rounded-full" style="width: 73%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right text-on-surface-muted"><span data-design-text-token="label-md" class="font-label text-label-md">—</span></td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low cursor-pointer" data-theme-row="2">
+                  <td class="px-3 py-3.5 text-on-surface-variant"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">2</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Trading, orders &amp; charts</span>
+                      <span class="inline-flex w-fit items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">In this week&#39;s pulse</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right"><span data-design-text-token="body-md" class="font-body text-body-md">246</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md w-9">25%</span>
+                      <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-groww-green rounded-full" style="width: 100%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right"><span data-design-text-token="body-md" class="font-body text-body-md">2.7</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-error w-9">50%</span>
+                      <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-error rounded-full" style="width: 50%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right text-on-surface-muted"><span data-design-text-token="label-md" class="font-label text-label-md">—</span></td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low cursor-pointer" data-theme-row="3">
+                  <td class="px-3 py-3.5 text-on-surface-variant"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">3</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">App performance &amp; reliability</span>
+                      <span class="inline-flex w-fit items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">In this week&#39;s pulse</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right"><span data-design-text-token="body-md" class="font-body text-body-md">152</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md w-9">16%</span>
+                      <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-groww-green rounded-full" style="width: 64%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right"><span data-design-text-token="body-md" class="font-body text-body-md">2.2</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-error w-9">65%</span>
+                      <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-error rounded-full" style="width: 65%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right text-on-surface-muted"><span data-design-text-token="label-md" class="font-label text-label-md">—</span></td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low cursor-pointer">
+                  <td class="px-3 py-3.5 text-on-surface-variant"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">4</span></td>
+                  <td class="px-3 py-3.5"><span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Customer support</span></td>
+                  <td class="px-3 py-3.5 text-right"><span data-design-text-token="body-md" class="font-body text-body-md">89</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md w-9">9%</span>
+                      <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-groww-green rounded-full" style="width: 36%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right"><span data-design-text-token="body-md" class="font-body text-body-md">1.9</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-error w-9">75%</span>
+                      <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-error rounded-full" style="width: 75%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right text-on-surface-muted"><span data-design-text-token="label-md" class="font-label text-label-md">—</span></td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low cursor-pointer">
+                  <td class="px-3 py-3.5 text-on-surface-variant"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">5</span></td>
+                  <td class="px-3 py-3.5"><span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Charges &amp; brokerage</span></td>
+                  <td class="px-3 py-3.5 text-right"><span data-design-text-token="body-md" class="font-body text-body-md">136</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md w-9">14%</span>
+                      <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-groww-green rounded-full" style="width: 56%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right"><span data-design-text-token="body-md" class="font-body text-body-md">2.7</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-error w-9">55%</span>
+                      <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-error rounded-full" style="width: 55%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right text-on-surface-muted"><span data-design-text-token="label-md" class="font-label text-label-md">—</span></td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low cursor-pointer">
+                  <td class="px-3 py-3.5 text-on-surface-variant"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">6</span></td>
+                  <td class="px-3 py-3.5"><span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Feature requests &amp; usability</span></td>
+                  <td class="px-3 py-3.5 text-right"><span data-design-text-token="body-md" class="font-body text-body-md">112</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md w-9">12%</span>
+                      <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-groww-green rounded-full" style="width: 48%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right"><span data-design-text-token="body-md" class="font-body text-body-md">3.5</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant w-9">29%</span>
+                      <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-error rounded-full" style="width: 29%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right text-on-surface-muted"><span data-design-text-token="label-md" class="font-label text-label-md">—</span></td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low cursor-pointer">
+                  <td class="px-3 py-3.5 text-on-surface-variant"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm">7</span></td>
+                  <td class="px-3 py-3.5"><span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Mutual funds &amp; SIP</span></td>
+                  <td class="px-3 py-3.5 text-right"><span data-design-text-token="body-md" class="font-body text-body-md">89</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md w-9">9%</span>
+                      <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-groww-green rounded-full" style="width: 36%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right"><span data-design-text-token="body-md" class="font-body text-body-md">3.3</span></td>
+                  <td class="px-3 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant w-9">35%</span>
+                      <div class="w-12 h-1.5 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-error rounded-full" style="width: 35%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3.5 text-right text-on-surface-muted"><span data-design-text-token="label-md" class="font-label text-label-md">—</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p data-design-text-token="label-sm" class="px-3 py-2.5 border-t border-outline-variant bg-surface-container-low font-label text-label-sm text-on-surface-muted">WoW: week-over-week change will appear after the next weekly run.</p>
+          </div>
+
+          <!-- Muted Unranked Row + Emerging Terms -->
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-4">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Other: 427 reviews with no specific product area</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Unranked</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Emerging terms in negative Other reviews:</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-sm">spam</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-sm">download</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-sm">privacy</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-sm">services</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-sm">version</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-sm">scam</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Theme Detail Panel -->
+        <section class="bg-surface border border-outline-variant rounded-md p-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="flex flex-col gap-5">
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Selected theme · Rank #1</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Money movement &amp; account access</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Withdrawals, refunds, adding money, KYC, account activation and closure.
+            </p>
+          </div>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded-sm p-3.5">
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mb-1">Focus issue</div>
+            <div data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Withdrawals blocked on weekends and holidays</div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">12-week volume</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">146 reviews</span>
+            </div>
+            <svg viewBox="0 0 280 56" class="w-full h-24" role="img" aria-label="Weekly review volume from W41 to W52">
+              <polyline fill="none" stroke="#00D09C" stroke-width="2" points="6.0,24.9 30.4,43.7 54.7,9.1 79.1,40.6 103.5,21.7 127.8,31.1 152.2,34.3 176.5,34.3 200.9,24.9 225.3,31.1 249.6,40.6 274.0,37.4"></polyline>
+              <circle cx="274.0" cy="37.4" r="3.5" fill="#006C4F"></circle>
+            </svg>
+            <div class="flex justify-between font-mono text-mono-sm text-on-surface-muted"><span>W41</span><span>W52</span></div>
+          </div>
+
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Anonymous reviews</h3>
+
+            <article class="bg-surface-container-low border border-outline-variant rounded-sm p-3.5 flex flex-col gap-2">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                &#34;Even after settlement, we Cannot withdraw our own money during weekend days and holidays.…&#34;
+              </p>
+              <div class="flex items-center justify-between text-label-sm text-on-surface-muted tabular-nums">
+                <span data-design-text-token="label-sm">Play Store · ★1</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">2 Dec 2026 · v18.27.0</span>
+              </div>
+            </article>
+
+            <article class="bg-surface-container-low border border-outline-variant rounded-sm p-3.5 flex flex-col gap-2">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                &#34;changing my withdraw account and still pending over 2 months. No service at all.&#34;
+              </p>
+              <div class="flex items-center justify-between text-label-sm text-on-surface-muted tabular-nums">
+                <span data-design-text-token="label-sm">Play Store · ★1</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">2 Dec 2026 · v18.25.0</span>
+              </div>
+            </article>
+
+            <article class="bg-surface-container-low border border-outline-variant rounded-sm p-3.5 flex flex-col gap-2">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                &#34;Every time I try to withdraw funds it says 3 PM, but final withdrawal is delayed for atleast 24 hours.&#34;
+              </p>
+              <div class="flex items-center justify-between text-label-sm text-on-surface-muted tabular-nums">
+                <span data-design-text-token="label-sm">Play Store · ★1</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">13 Nov 2026 · v18.25.0</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

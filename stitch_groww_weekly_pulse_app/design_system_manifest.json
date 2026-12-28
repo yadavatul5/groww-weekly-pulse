@@ -1,0 +1,404 @@
+{
+  "components": [
+    {
+      "variants": [
+        {
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: badge-success -->\n      <span\n        data-component-id=\"badge-success\"\n        data-component-type=\"badge\"\n        data-component-variant=\"success\"\n        role=\"status\"\n        class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container\"\n      >\n        <span data-design-text-token=\"label-md\" class=\"font-label text-label-md\">Validated</span>\n      </span>\n\n      <!-- COMPONENT: badge-warning -->\n      <span\n        data-component-id=\"badge-warning\"\n        data-component-type=\"badge\"\n        data-component-variant=\"warning\"\n        role=\"status\"\n        class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container\"\n      >\n        <span data-design-text-token=\"label-md\" class=\"font-label text-label-md\">Pending</span>\n      </span>\n\n      <!-- COMPONENT: badge-error -->\n      <span\n        data-component-id=\"badge-error\"\n        data-component-type=\"badge\"\n        data-component-variant=\"error\"\n        role=\"status\"\n        class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container\"\n      >\n        <span data-design-text-token=\"label-md\" class=\"font-label text-label-md\">Failed</span>\n      </span>\n\n      <!-- COMPONENT: badge-neutral -->\n      <span\n        data-component-id=\"badge-neutral\"\n        data-component-type=\"badge\"\n        data-component-variant=\"status\"\n        role=\"status\"\n        class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant\"\n      >\n        <span data-design-text-token=\"label-sm\" class=\"font-label text-label-sm\">Verbatim</span>\n      </span>\n    </div>",
+          "name": "Status, Success, Warning &amp; Error"
+        },
+        {
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: badge-numeric -->\n      <span\n        data-component-id=\"badge-numeric\"\n        data-component-type=\"badge\"\n        data-component-variant=\"numeric\"\n        role=\"status\"\n        class=\"inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-surface-container text-on-surface tabular-nums\"\n      >\n        <span data-design-text-token=\"label-sm\" class=\"font-label text-label-sm\">7</span>\n      </span>\n\n      <!-- COMPONENT: badge-dot -->\n      <span\n        data-component-id=\"badge-dot\"\n        data-component-type=\"badge\"\n        data-component-variant=\"dot\"\n        role=\"status\"\n        aria-label=\"Active\"\n        class=\"inline-block w-2 h-2 rounded-full bg-groww-green\"\n      ></span>\n    </div>",
+          "name": "Numeric &amp; Dot"
+        }
+      ],
+      "filePath": "components/badge.html",
+      "category": "Feedback",
+      "name": "Badge",
+      "id": "badge"
+    },
+    {
+      "filePath": "components/button.html",
+      "category": "Actions",
+      "id": "button",
+      "variants": [
+        {
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: button-primary -->\n      <button\n        data-component-id=\"button-primary\"\n        data-component-type=\"button\"\n        data-component-variant=\"primary\"\n        type=\"button\"\n        class=\"inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-primary text-on-primary hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-groww-green transition-colors duration-state-change ease-state-change\"\n      >\n        <span data-design-text-token=\"label-lg\" class=\"font-label text-label-lg\">Deliver pulse</span>\n      </button>\n\n      <!-- COMPONENT: button-secondary -->\n      <button\n        data-component-id=\"button-secondary\"\n        data-component-type=\"button\"\n        data-component-variant=\"secondary\"\n        type=\"button\"\n        class=\"inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-groww-green transition-colors duration-state-change ease-state-change\"\n      >\n        <span data-design-text-token=\"label-lg\" class=\"font-label text-label-lg\">Copy note</span>\n      </button>\n\n      <!-- COMPONENT: button-primary-disabled -->\n      <button\n        data-component-id=\"button-primary-disabled\"\n        data-component-type=\"button\"\n        data-component-variant=\"primary\"\n        type=\"button\"\n        disabled\n        class=\"inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-surface-container text-on-surface-muted border border-outline-variant cursor-not-allowed\"\n      >\n        <span data-design-text-token=\"label-lg\" class=\"font-label text-label-lg\">Delivered</span>\n      </button>\n    </div>",
+          "name": "Primary &amp; Secondary"
+        },
+        {
+          "name": "Icon",
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: button-icon -->\n      <button\n        data-component-id=\"button-icon\"\n        data-component-type=\"button\"\n        data-component-variant=\"icon\"\n        type=\"button\"\n        aria-label=\"Close dialog\"\n        class=\"inline-flex items-center justify-center w-9 h-9 rounded-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-groww-green transition-colors duration-state-change ease-state-change\"\n      >\n        <span class=\"material-symbols-outlined text-headline-md\" aria-hidden=\"true\">close</span>\n      </button>\n    </div>"
+        },
+        {
+          "name": "With Icon",
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: button-with-icon -->\n      <button\n        data-component-id=\"button-with-icon\"\n        data-component-type=\"button\"\n        data-component-variant=\"with-icon\"\n        type=\"button\"\n        class=\"inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-groww-green transition-colors duration-state-change ease-state-change\"\n      >\n        <span class=\"material-symbols-outlined text-body-lg text-on-surface-variant\" aria-hidden=\"true\">open_in_new</span>\n        <span data-design-text-token=\"label-lg\" class=\"font-label text-label-lg\">Open Google Doc</span>\n      </button>\n    </div>"
+        }
+      ],
+      "name": "Button"
+    },
+    {
+      "id": "card",
+      "category": "Containment",
+      "variants": [
+        {
+          "name": "Outlined",
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: card-outlined -->\n      <article\n        data-component-id=\"card-outlined\"\n        data-component-type=\"card\"\n        data-component-variant=\"outlined\"\n        class=\"bg-surface border border-outline-variant rounded-md p-6 w-full max-w-md\"\n      >\n        <header class=\"mb-3\">\n          <h3 data-design-text-token=\"headline-sm\" class=\"font-headline text-headline-sm text-on-surface\">Summary stats</h3>\n          <p data-design-text-token=\"body-sm\" class=\"text-body-sm text-on-surface-variant\">12-week rolling window</p>\n        </header>\n        <div>\n          <p data-design-text-token=\"body-md\" class=\"text-body-md text-on-surface-variant\">1,397 English Play Store reviews analysed across 7 themes.</p>\n        </div>\n      </article>\n    </div>"
+        },
+        {
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: card-action -->\n      <article\n        data-component-id=\"card-action\"\n        data-component-type=\"card\"\n        data-component-variant=\"action\"\n        class=\"bg-surface border border-outline-variant rounded-md p-6 w-full max-w-md\"\n      >\n        <header class=\"mb-3\">\n          <h3 data-design-text-token=\"headline-sm\" class=\"font-headline text-headline-sm text-on-surface\">Delivery status</h3>\n          <p data-design-text-token=\"body-sm\" class=\"text-body-sm text-on-surface-variant\">Week of 21–27 Dec 2026</p>\n        </header>\n        <div class=\"mb-4\">\n          <p data-design-text-token=\"body-md\" class=\"text-body-md text-on-surface-variant\">Append to Google Doc and send digest email.</p>\n        </div>\n        <footer class=\"flex items-center justify-end gap-2 pt-3 border-t border-outline-variant\">\n          <button type=\"button\" class=\"px-3 py-1.5 rounded-sm bg-primary text-on-primary text-label-md font-label\">\n            <span data-design-text-token=\"label-md\">Deliver pulse</span>\n          </button>\n        </footer>\n      </article>\n    </div>",
+          "name": "Action"
+        },
+        {
+          "name": "Interactive",
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: card-interactive -->\n      <a\n        href=\"#theme-detail\"\n        data-component-id=\"card-interactive\"\n        data-component-type=\"card\"\n        data-component-variant=\"interactive\"\n        class=\"block bg-surface border border-outline-variant hover:border-primary rounded-md p-5 w-full max-w-md transition-colors duration-state-change ease-state-change\"\n      >\n        <header class=\"mb-2\">\n          <h3 data-design-text-token=\"title-md\" class=\"font-headline text-title-md text-on-surface\">Enable weekend withdrawals</h3>\n          <p data-design-text-token=\"body-sm\" class=\"text-body-sm text-on-surface-variant\">Money movement &amp; account access</p>\n        </header>\n        <div>\n          <p data-design-text-token=\"body-md\" class=\"text-body-md text-on-surface-variant\">Allow withdrawals on weekends and holidays with instant credit for most of the amount.</p>\n        </div>\n      </a>\n    </div>"
+        }
+      ],
+      "name": "Card",
+      "filePath": "components/card.html"
+    },
+    {
+      "variants": [
+        {
+          "name": "Standard",
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: modal-standard -->\n      <dialog\n        data-component-id=\"modal-standard\"\n        data-component-type=\"modal\"\n        data-component-variant=\"standard\"\n        aria-labelledby=\"modal-standard-01-title\"\n        aria-describedby=\"modal-standard-01-desc modal-standard-01-body\"\n        class=\"bg-surface border border-outline-variant rounded-md p-0 w-full max-w-lg shadow-lg backdrop:bg-on-surface/40\"\n      >\n        <header class=\"flex items-start justify-between gap-4 p-6 border-b border-outline-variant\">\n          <div>\n            <h2 id=\"modal-standard-01-title\" data-design-text-token=\"headline-md\" class=\"font-headline text-headline-md text-on-surface\">Deliver weekly pulse</h2>\n            <p id=\"modal-standard-01-desc\" data-design-text-token=\"body-sm\" class=\"text-body-sm text-on-surface-variant mt-1\">Review delivery details before sending.</p>\n          </div>\n          <button type=\"button\" aria-label=\"Close dialog\" class=\"inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant hover:bg-surface-container\">\n            <span class=\"material-symbols-outlined text-headline-md\" aria-hidden=\"true\">close</span>\n          </button>\n        </header>\n\n        <div id=\"modal-standard-01-body\" class=\"p-6\">\n          <p data-design-text-token=\"body-md\" class=\"text-body-md text-on-surface-variant\">Email will be sent immediately.</p>\n        </div>\n\n        <footer class=\"flex items-center justify-end gap-3 px-6 py-4 bg-surface-container-low border-t border-outline-variant rounded-b-md\">\n          <button type=\"button\" class=\"px-4 py-2 rounded-md bg-surface text-on-surface border border-outline-variant\">\n            <span data-design-text-token=\"label-lg\" class=\"font-label text-label-lg\">Cancel</span>\n          </button>\n          <button type=\"button\" class=\"px-4 py-2 rounded-md bg-primary text-on-primary\">\n            <span data-design-text-token=\"label-lg\" class=\"font-label text-label-lg\">Send now</span>\n          </button>\n        </footer>\n      </dialog>\n    </div>"
+        }
+      ],
+      "id": "modal",
+      "filePath": "components/modal.html",
+      "name": "Modal",
+      "category": "Containment"
+    },
+    {
+      "name": "Table",
+      "filePath": "components/table.html",
+      "category": "Navigation",
+      "id": "table",
+      "variants": [
+        {
+          "name": "Standard &amp; Interactive",
+          "html": "<div class=\"w-full\">\n      <!-- COMPONENT: table-standard -->\n      <div\n        data-component-id=\"table-standard\"\n        data-component-type=\"table\"\n        data-component-variant=\"standard\"\n        class=\"bg-surface border border-outline-variant rounded-md overflow-hidden\"\n      >\n        <table class=\"w-full text-left border-collapse\">\n          <thead class=\"bg-surface-container-low border-b border-outline-variant\">\n            <tr>\n              <th scope=\"col\" class=\"px-4 py-3 text-on-surface-variant\">\n                <span data-design-text-token=\"label-md\" class=\"font-label text-label-md\">Rank</span>\n              </th>\n              <th scope=\"col\" class=\"px-4 py-3 text-on-surface-variant\">\n                <span data-design-text-token=\"label-md\" class=\"font-label text-label-md\">Theme</span>\n              </th>\n              <th scope=\"col\" class=\"px-4 py-3 text-right text-on-surface-variant\">\n                <span data-design-text-token=\"label-md\" class=\"font-label text-label-md\">Reviews</span>\n              </th>\n              <th scope=\"col\" class=\"px-4 py-3 text-on-surface-variant\">\n                <span data-design-text-token=\"label-md\" class=\"font-label text-label-md\">Share</span>\n              </th>\n            </tr>\n          </thead>\n          <tbody class=\"divide-y divide-outline-variant\">\n            <tr class=\"hover:bg-surface-container-low transition-colors duration-state-change\">\n              <td class=\"px-4 py-3.5 tabular-nums text-on-surface-variant\">\n                <span data-design-text-token=\"body-md\" class=\"font-body text-body-md\">1</span>\n              </td>\n              <td class=\"px-4 py-3.5 text-on-surface\">\n                <span data-design-text-token=\"title-md\" class=\"font-headline text-title-md\">Money movement &amp; account access</span>\n              </td>\n              <td class=\"px-4 py-3.5 text-right tabular-nums text-on-surface\">\n                <span data-design-text-token=\"body-md\" class=\"font-body text-body-md\">146</span>\n              </td>\n              <td class=\"px-4 py-3.5 tabular-nums text-on-surface\">\n                <span data-design-text-token=\"body-md\" class=\"font-body text-body-md\">15%</span>\n              </td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>"
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "identity": {
+    "voice": "- **Tone:** Calm, factual, and direct—built for a 60-second executive read.\n- **Privacy & Verbatim Integrity:** Reviews are strictly anonymous (never show names, avatars, initials, emails, or IDs). Attribute quotes only by store and star rating (e.g., `Play Store, ★1`). Preserve quote wording verbatim including typos and ellipses.\n- **Numbers:** Use `tabular-nums` for all counts, percentages, star ratings, and week codes (`2026-W52`).",
+    "description": "Groww Weekly Pulse is an internal product intelligence tool for Product, Growth, Support, and Leadership teams at Groww. The interface pairs a calm, high-clarity fintech light mode with an editorial, document-like reading experience so the weekly digest can be scanned in under a minute. White surfaces sit over a very light grey canvas, anchored by dark charcoal typography, crisp 1px borders, 12px rounded corners, and a single restrained green accent.",
+    "name": "Groww Weekly Pulse",
+    "statement": "Clean, calm fintech light-mode design system with editorial document clarity, #00D09C Groww green accent, and strict semantic status restraint."
+  },
+  "tokens": {
+    "surface": {
+      "light": {
+        "outline": "#E2E8F0",
+        "background": "#FFFFFF",
+        "onSurface": "#475569",
+        "surface": "#F1F5F9",
+        "foreground": "#1E293B"
+      },
+      "dark": {
+        "foreground": "#1E293B",
+        "surface": "#F1F5F9",
+        "outline": "#E2E8F0",
+        "background": "#FFFFFF",
+        "onSurface": "#475569"
+      }
+    },
+    "radius": [
+      {
+        "value": "12px",
+        "id": "DEFAULT",
+        "name": "DEFAULT"
+      },
+      {
+        "value": "9999px",
+        "name": "full",
+        "id": "full"
+      },
+      {
+        "value": "16px",
+        "name": "lg",
+        "id": "lg"
+      },
+      {
+        "value": "12px",
+        "id": "md",
+        "name": "md"
+      },
+      {
+        "value": "8px",
+        "id": "sm",
+        "name": "sm"
+      }
+    ],
+    "type": [
+      {
+        "id": "body-lg",
+        "weight": 400,
+        "size": "15px",
+        "lineHeight": "24px",
+        "name": "Body LG",
+        "family": "Inter",
+        "letterSpacing": "0px"
+      },
+      {
+        "weight": 400,
+        "family": "Inter",
+        "size": "14px",
+        "id": "body-md",
+        "letterSpacing": "0px",
+        "lineHeight": "22px",
+        "name": "Body MD"
+      },
+      {
+        "weight": 400,
+        "id": "body-sm",
+        "family": "Inter",
+        "letterSpacing": "0px",
+        "lineHeight": "20px",
+        "name": "Body SM",
+        "size": "13px"
+      },
+      {
+        "weight": 600,
+        "lineHeight": "36px",
+        "letterSpacing": "-0.5px",
+        "family": "Inter",
+        "name": "Headline LG",
+        "id": "headline-lg",
+        "size": "28px"
+      },
+      {
+        "family": "Inter",
+        "weight": 600,
+        "letterSpacing": "-0.3px",
+        "name": "Headline MD",
+        "lineHeight": "28px",
+        "id": "headline-md",
+        "size": "20px"
+      },
+      {
+        "letterSpacing": "-0.1px",
+        "name": "Headline SM",
+        "family": "Inter",
+        "lineHeight": "24px",
+        "id": "headline-sm",
+        "size": "16px",
+        "weight": 600
+      },
+      {
+        "lineHeight": "20px",
+        "name": "Label LG",
+        "id": "label-lg",
+        "size": "14px",
+        "weight": 500,
+        "family": "Inter",
+        "letterSpacing": "0px"
+      },
+      {
+        "id": "label-md",
+        "family": "Inter",
+        "letterSpacing": "0.1px",
+        "size": "12px",
+        "name": "Label MD",
+        "lineHeight": "16px",
+        "weight": 500
+      },
+      {
+        "lineHeight": "16px",
+        "name": "Label SM",
+        "letterSpacing": "0.2px",
+        "family": "Inter",
+        "weight": 500,
+        "id": "label-sm",
+        "size": "12px"
+      },
+      {
+        "name": "Mono SM",
+        "letterSpacing": "0px",
+        "weight": 500,
+        "id": "mono-sm",
+        "lineHeight": "16px",
+        "size": "12px",
+        "family": "Red Hat Mono"
+      },
+      {
+        "lineHeight": "22px",
+        "family": "Inter",
+        "size": "15px",
+        "id": "title-md",
+        "name": "Title MD",
+        "weight": 600,
+        "letterSpacing": "0px"
+      }
+    ],
+    "colors": [
+      {
+        "foreground": "#FFFFFF",
+        "name": "Error",
+        "value": "#BF0715",
+        "id": "error",
+        "role": "error"
+      },
+      {
+        "id": "error-container",
+        "role": "error-container",
+        "foreground": "#690005",
+        "name": "Error Container",
+        "value": "#FFEDEA"
+      },
+      {
+        "role": "groww-green",
+        "name": "Groww Green",
+        "id": "groww-green",
+        "value": "#00D09C"
+      },
+      {
+        "role": "groww-green-tint",
+        "value": "#E6FAF4",
+        "name": "Groww Green Tint",
+        "id": "groww-green-tint"
+      },
+      {
+        "name": "Outline",
+        "id": "outline",
+        "role": "outline",
+        "value": "#CBD5E1"
+      },
+      {
+        "role": "outline-variant",
+        "value": "#E2E8F0",
+        "name": "Outline Variant",
+        "id": "outline-variant"
+      },
+      {
+        "role": "primary",
+        "id": "primary",
+        "name": "Primary",
+        "foreground": "#FFFFFF",
+        "value": "#006C4F"
+      },
+      {
+        "foreground": "#002116",
+        "id": "primary-container",
+        "value": "#BCFFE1",
+        "role": "primary-container",
+        "name": "Primary Container"
+      },
+      {
+        "foreground": "#FFFFFF",
+        "value": "#326853",
+        "name": "Secondary",
+        "id": "secondary",
+        "role": "secondary"
+      },
+      {
+        "name": "Secondary Container",
+        "role": "secondary-container",
+        "id": "secondary-container",
+        "foreground": "#111E18",
+        "value": "#E4F5EB"
+      },
+      {
+        "name": "Success",
+        "role": "success",
+        "value": "#006C4F",
+        "foreground": "#FFFFFF",
+        "id": "success"
+      },
+      {
+        "role": "success-container",
+        "id": "success-container",
+        "foreground": "#003828",
+        "value": "#E4F5EB",
+        "name": "Success Container"
+      },
+      {
+        "id": "surface",
+        "foreground": "#1E293B",
+        "value": "#FFFFFF",
+        "role": "surface",
+        "name": "Surface"
+      },
+      {
+        "value": "#F1F5F9",
+        "id": "surface-container",
+        "name": "Surface Container",
+        "role": "surface-container"
+      },
+      {
+        "role": "surface-container-low",
+        "value": "#F8FAFC",
+        "name": "Surface Container Low",
+        "id": "surface-container-low"
+      },
+      {
+        "role": "surface-page",
+        "value": "#F8F9FA",
+        "id": "surface-page",
+        "name": "Surface Page"
+      },
+      {
+        "value": "#F1F5F9",
+        "role": "surface-subtle",
+        "name": "Surface Subtle",
+        "id": "surface-subtle"
+      },
+      {
+        "id": "warning",
+        "foreground": "#060606",
+        "role": "warning",
+        "value": "#B56100",
+        "name": "Warning"
+      },
+      {
+        "foreground": "#4D2600",
+        "id": "warning-container",
+        "value": "#FFEDE3",
+        "name": "Warning Container",
+        "role": "warning-container"
+      }
+    ],
+    "spacing": [
+      {
+        "name": "gutter-lg",
+        "value": "24px",
+        "id": "gutter-lg"
+      },
+      {
+        "value": "16px",
+        "id": "gutter-md",
+        "name": "gutter-md"
+      },
+      {
+        "value": "8px",
+        "name": "gutter-sm",
+        "id": "gutter-sm"
+      },
+      {
+        "value": "32px",
+        "id": "gutter-xl",
+        "name": "gutter-xl"
+      },
+      {
+        "id": "gutter-xs",
+        "value": "4px",
+        "name": "gutter-xs"
+      },
+      {
+        "id": "page-margin",
+        "value": "32px",
+        "name": "page-margin"
+      },
+      {
+        "id": "section",
+        "value": "32px",
+        "name": "section"
+      }
+    ]
+  },
+  "isGeneratingComponents": false,
+  "designMd": "---\nname: \"Groww Weekly Pulse\"\ndescription: \"Clean, calm fintech light-mode design system with editorial document clarity, #00D09C Groww green accent, and strict semantic status restraint.\"\n---\n\n## Overview\n\nGroww Weekly Pulse is an internal product intelligence tool for Product, Growth, Support, and Leadership teams at Groww. The interface pairs a calm, high-clarity fintech light mode with an editorial, document-like reading experience so the weekly digest can be scanned in under a minute. White surfaces sit over a very light grey canvas, anchored by dark charcoal typography, crisp 1px borders, 12px rounded corners, and a single restrained green accent.\n\n## Colors\n\nThe palette preserves Groww's signature green (`#00D09C`) as the brand accent (`groww-green`), paired with a deeper accessible green (`#006C4F`) for interactive primary buttons and green text links so white-on-green and green-on-white meet WCAG AA 4.5:1 contrast. Red is reserved strictly for negative sentiment and pipeline failures, and amber is reserved strictly for warnings.\n\n```yaml\ncolors:\n  groww-green: \"#00D09C\"\n  groww-green-tint: \"#E6FAF4\"\n  primary: \"#006C4F\"\n  on-primary: \"#FFFFFF\"\n  primary-container: \"#BCFFE1\"\n  on-primary-container: \"#002116\"\n  secondary: \"#326853\"\n  on-secondary: \"#FFFFFF\"\n  secondary-container: \"#E4F5EB\"\n  on-secondary-container: \"#111E18\"\n  surface: \"#FFFFFF\"\n  surface-page: \"#F8F9FA\"\n  surface-subtle: \"#F1F5F9\"\n  surface-container: \"#F1F5F9\"\n  surface-container-low: \"#F8FAFC\"\n  on-surface: \"#1E293B\"\n  on-surface-variant: \"#475569\"\n  on-surface-muted: \"#64748B\"\n  outline: \"#CBD5E1\"\n  outline-variant: \"#E2E8F0\"\n  error: \"#BF0715\"\n  on-error: \"#FFFFFF\"\n  error-container: \"#FFEDEA\"\n  on-error-container: \"#690005\"\n  warning: \"#B56100\"\n  on-warning: \"#060606\"\n  warning-container: \"#FFEDE3\"\n  on-warning-container: \"#4D2600\"\n  success: \"#006C4F\"\n  on-success: \"#FFFFFF\"\n  success-container: \"#E4F5EB\"\n  on-success-container: \"#003828\"\n```\n\n## Typography\n\n**Inter** serves as both the headline and body typeface for crisp numerical legibility (`tabular-nums`) and calm editorial reading. **Red Hat Mono** is used for run IDs, taxonomy versions, and pipeline token counts.\n\n```yaml\ntypography:\n  headline-lg:\n    fontFamily: \"Inter\"\n    fontSize: 28px\n    fontWeight: 600\n    lineHeight: 36px\n    letterSpacing: -0.5px\n  headline-md:\n    fontFamily: \"Inter\"\n    fontSize: 20px\n    fontWeight: 600\n    lineHeight: 28px\n    letterSpacing: -0.3px\n  headline-sm:\n    fontFamily: \"Inter\"\n    fontSize: 16px\n    fontWeight: 600\n    lineHeight: 24px\n    letterSpacing: -0.1px\n  title-md:\n    fontFamily: \"Inter\"\n    fontSize: 15px\n    fontWeight: 600\n    lineHeight: 22px\n    letterSpacing: 0px\n  body-lg:\n    fontFamily: \"Inter\"\n    fontSize: 15px\n    fontWeight: 400\n    lineHeight: 24px\n    letterSpacing: 0px\n  body-md:\n    fontFamily: \"Inter\"\n    fontSize: 14px\n    fontWeight: 400\n    lineHeight: 22px\n    letterSpacing: 0px\n  body-sm:\n    fontFamily: \"Inter\"\n    fontSize: 13px\n    fontWeight: 400\n    lineHeight: 20px\n    letterSpacing: 0px\n  label-lg:\n    fontFamily: \"Inter\"\n    fontSize: 14px\n    fontWeight: 500\n    lineHeight: 20px\n    letterSpacing: 0px\n  label-md:\n    fontFamily: \"Inter\"\n    fontSize: 12px\n    fontWeight: 500\n    lineHeight: 16px\n    letterSpacing: 0.1px\n  label-sm:\n    fontFamily: \"Inter\"\n    fontSize: 12px\n    fontWeight: 500\n    lineHeight: 16px\n    letterSpacing: 0.2px\n  mono-sm:\n    fontFamily: \"Red Hat Mono\"\n    fontSize: 12px\n    fontWeight: 500\n    lineHeight: 16px\n    letterSpacing: 0px\n```\n\n## Layout & Spacing\n\nDesktop-first application shell with a fixed 240px left sidebar (`Weekly Pulse`, `Themes`, `History`, `Pipeline`, `Settings`) and a fluid main workspace over `#F8F9FA`. The Weekly Pulse home view uses a 12-column editorial grid with a generous ~8fr document column and a ~4fr right rail for validation, stats, and delivery readiness. All spacing follows a 4px/8px grid.\n\n```yaml\nspacing:\n  gutter-xs: 4px\n  gutter-sm: 8px\n  gutter-md: 16px\n  gutter-lg: 24px\n  gutter-xl: 32px\n  section: 32px\n  page-margin: 32px\n```\n\n## Elevation & Depth\n\nFlat, tactile clarity via crisp 1px borders (`outline-variant` `#E2E8F0`) on white cards over the `#F8F9FA` page canvas. Avoid heavy drop shadows; reserve subtle elevation only for modal dialogs (`Deliver Pulse`).\n\n## Shapes\n\nConsistent `12px` rounded corners for cards, buttons, and inputs, with `8px` for nested chips/badges and `9999px` for status pills and progress bars.\n\n```yaml\nrounded:\n  sm: 8px\n  DEFAULT: 12px\n  md: 12px\n  lg: 16px\n  full: 9999px\n```\n\n## Motion & Micro-interaction\n\nQuiet, responsive transitions limited to color, border, and opacity changes. Nothing loops or distracts from reading.\n\n```yaml\nmotion:\n  state-change:\n    duration: 120ms\n    delay: 0ms\n    timingFunction: ease-out\n  surface-enter:\n    duration: 200ms\n    delay: 0ms\n    timingFunction: cubic-bezier(0.2, 0, 0, 1)\n```\n\n## Voice & Content Strategy\n\n- **Tone:** Calm, factual, and direct—built for a 60-second executive read.\n- **Privacy & Verbatim Integrity:** Reviews are strictly anonymous (never show names, avatars, initials, emails, or IDs). Attribute quotes only by store and star rating (e.g., `Play Store, ★1`). Preserve quote wording verbatim including typos and ellipses.\n- **Numbers:** Use `tabular-nums` for all counts, percentages, star ratings, and week codes (`2026-W52`).\n\n## Components\n\nComponent implementations live as individual HTML sticker sheet files in\n`components/`. Each file contains the canonical, styled HTML components with\n`<!-- COMPONENT: name -->` comment markers. Read each file before use.\n\n- **Badge** → `@components/badge.html` — `badge-numeric`, `badge-dot`\n- **Button** → `@components/button.html` — `button-primary`, `button-icon`, `button-with-icon`\n- **Card** → `@components/card.html` — `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`\n- **Modal** → `@components/modal.html` — `modal-standard`, `modal-alert`, `modal-drawer`\n- **Table** → `@components/table.html` — `table-standard`, `table-interactive`, `table-selectable`\n",
+  "source": "harness"
+}

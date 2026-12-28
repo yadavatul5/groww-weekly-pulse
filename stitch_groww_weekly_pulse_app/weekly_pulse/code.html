@@ -1,0 +1,535 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Pulse — Groww Weekly Pulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d8edba52cf6c589===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'groww-green': '#00D09C',
+        'groww-green-tint': '#E6FAF4',
+        'primary': '#006C4F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BCFFE1',
+        'on-primary-container': '#002116',
+        'secondary': '#326853',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E4F5EB',
+        'on-secondary-container': '#111E18',
+        'surface': '#FFFFFF',
+        'surface-page': '#F8F9FA',
+        'surface-subtle': '#F1F5F9',
+        'surface-container': '#F1F5F9',
+        'surface-container-low': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'success': '#006C4F',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F5EB',
+        'on-success-container': '#003828',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-page text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Left Sidebar -->
+    <aside class="w-60 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-screen p-5">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-8 h-8 rounded-sm bg-groww-green flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-on-primary-container text-headline-sm">monitoring</span>
+          </div>
+          <div>
+            <div data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Groww Weekly Pulse</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Play Store Digest</div>
+          </div>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-1">
+          <a href="../weekly_pulse/code.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-sm bg-groww-green-tint text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">article</span>
+            <span data-design-text-token="label-lg">Weekly Pulse</span>
+          </a>
+          <a href="../themes/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg">Themes</span>
+          </a>
+          <a href="../history/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">History</span>
+          </a>
+          <a href="../pipeline/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">account_tree</span>
+            <span data-design-text-token="label-lg">Pipeline</span>
+          </a>
+          <a href="../settings/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-surface-container-low border border-outline-variant rounded-sm px-3 py-2.5 flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">schedule</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Next run: Monday 09:00 IST</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 px-8 py-8 max-w-6xl">
+      <!-- Header -->
+      <header class="flex flex-wrap items-start justify-between gap-4 pb-6 mb-8 border-b border-outline-variant">
+        <div class="flex flex-col gap-2">
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Week of 21–27 Dec 2026</h1>
+            <label for="week-select" class="sr-only">Select week</label>
+            <select id="week-select" class="bg-surface border border-outline-variant rounded-sm px-3 py-1.5 text-label-md font-label text-on-surface focus:outline-none focus:ring-2 focus:ring-groww-green">
+              <option value="2026-W52" selected>2026-W52</option>
+            </select>
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Validated</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">
+            Reviews analysed: 4 Oct – 27 Dec 2026 · 1,397 English Play Store reviews, 8+ words
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- COMPONENT: button-secondary -->
+          <button id="copy-note-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-groww-green transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">content_copy</span>
+            <span id="copy-note-label" data-design-text-token="label-lg" class="font-label text-label-lg">Copy note</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <a href="#google-doc" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-groww-green transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Google Doc</span>
+          </a>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="deliver-pulse-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-primary text-on-primary hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-groww-green transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Deliver pulse</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Two-Column Editorial Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Main Editorial Document Column -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
+          <article class="bg-surface border border-outline-variant rounded-md p-8 flex flex-col gap-8">
+            <!-- Section 1: Top themes -->
+            <section aria-labelledby="top-themes-heading" class="flex flex-col gap-4">
+              <h2 id="top-themes-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Top themes</h2>
+              <div class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+                <div class="py-4 flex items-start justify-between gap-4">
+                  <div class="flex items-start gap-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums pt-0.5">01</span>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Money movement &amp; account access</span>
+                      </div>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-0.5">withdrawals blocked on weekends and holidays</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0 tabular-nums">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">15%</span>
+                  </div>
+                </div>
+
+                <div class="py-4 flex items-start justify-between gap-4">
+                  <div class="flex items-start gap-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums pt-0.5">02</span>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Trading, orders &amp; charts</span>
+                      </div>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-0.5">chart loading delays and lost indicator settings</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0 tabular-nums">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">25%</span>
+                  </div>
+                </div>
+
+                <div class="py-4 flex items-start justify-between gap-4">
+                  <div class="flex items-start gap-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums pt-0.5">03</span>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">App performance &amp; reliability</span>
+                      </div>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-0.5">app hangs and lags during peak usage</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0 tabular-nums">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">16%</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 2: What users said -->
+            <section aria-labelledby="what-users-said-heading" class="flex flex-col gap-4">
+              <h2 id="what-users-said-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">What users said</h2>
+              <div class="flex flex-col gap-4">
+                <blockquote class="bg-surface-container-low border border-outline-variant border-l-2 border-l-groww-green rounded-md p-5 flex flex-col gap-3">
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+                    &#34;Even after settlement, we Cannot withdraw our own money during weekend days and holidays.…&#34;
+                  </p>
+                  <footer class="flex items-center justify-between gap-3">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">Play Store, ★1</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface border border-outline-variant text-on-surface-muted font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Verbatim</span>
+                    </span>
+                  </footer>
+                </blockquote>
+
+                <blockquote class="bg-surface-container-low border border-outline-variant border-l-2 border-l-groww-green rounded-md p-5 flex flex-col gap-3">
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+                    &#34;Groww chart really need some update.Everytime i open the chart need two three time refresh.the chart never load properly&#34;
+                  </p>
+                  <footer class="flex items-center justify-between gap-3">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">Play Store, ★1</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface border border-outline-variant text-on-surface-muted font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Verbatim</span>
+                    </span>
+                  </footer>
+                </blockquote>
+
+                <blockquote class="bg-surface-container-low border border-outline-variant border-l-2 border-l-groww-green rounded-md p-5 flex flex-col gap-3">
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+                    &#34;…but it&#39;s hanging now and lagging I cant trade as per my wish because it&#39;s stuck please look in this matter&#34;
+                  </p>
+                  <footer class="flex items-center justify-between gap-3">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">Play Store, ★2</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-surface border border-outline-variant text-on-surface-muted font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Verbatim</span>
+                    </span>
+                  </footer>
+                </blockquote>
+              </div>
+            </section>
+
+            <!-- Section 3: Three actions -->
+            <section aria-labelledby="three-actions-heading" class="flex flex-col gap-4">
+              <h2 id="three-actions-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Three actions</h2>
+              <div class="grid grid-cols-1 gap-3">
+                <article class="bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Enable weekend withdrawals</h3>
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-groww-green-tint text-primary font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Money movement &amp; account access</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    allow withdrawals on weekends and holidays with instant credit for most of the amount
+                  </p>
+                </article>
+
+                <article class="bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Improve chart loading</h3>
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-groww-green-tint text-primary font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Trading, orders &amp; charts</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    optimize chart data fetching and persist indicator configurations across sessions
+                  </p>
+                </article>
+
+                <article class="bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Optimize app performance</h3>
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-groww-green-tint text-primary font-label text-label-sm">
+                      <span data-design-text-token="label-sm">App performance &amp; reliability</span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    implement memory and thread optimizations to keep the app responsive in busy periods
+                  </p>
+                </article>
+              </div>
+            </section>
+          </article>
+        </div>
+
+        <!-- Right Rail -->
+        <aside class="lg:col-span-4 flex flex-col gap-5">
+          <!-- Summary Stats & Rating Split -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Summary stats</h2>
+            <div class="grid grid-cols-2 gap-4 tabular-nums">
+              <div>
+                <div data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">1,397</div>
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Reviews</div>
+              </div>
+              <div>
+                <div data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">3.1 ★</div>
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Average rating</div>
+              </div>
+              <div>
+                <div data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">12-week</div>
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Analysis window</div>
+              </div>
+              <div>
+                <div data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">7</div>
+                <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Themes</div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-outline-variant flex flex-col gap-2.5">
+              <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Rating split</div>
+              <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-surface-container" role="img" aria-label="Rating split: 610 negative, 106 neutral, 681 positive">
+                <div class="bg-error h-full" style="width: 43.7%;"></div>
+                <div class="bg-warning h-full" style="width: 7.6%;"></div>
+                <div class="bg-groww-green h-full" style="width: 48.7%;"></div>
+              </div>
+              <div class="flex flex-col gap-1.5 pt-1 tabular-nums">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="flex items-center gap-2 text-on-surface-variant">
+                    <span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm">Negative 1–2★</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">610</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="flex items-center gap-2 text-on-surface-variant">
+                    <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm">Neutral 3★</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">106</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="flex items-center gap-2 text-on-surface-variant">
+                    <span class="w-2 h-2 rounded-full bg-groww-green" aria-hidden="true"></span>
+                    <span data-design-text-token="body-sm">Positive 4–5★</span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">681</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Validation Card -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Validation</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">187 / 250</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+              <div class="bg-groww-green h-full rounded-full" style="width: 74.8%;"></div>
+            </div>
+            <ul class="flex flex-col gap-2.5 pt-1">
+              <li class="flex items-center gap-2.5 text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm">3 themes, 3 quotes and 3 actions</span>
+              </li>
+              <li class="flex items-center gap-2.5 text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm">Quotes verbatim</span>
+              </li>
+              <li class="flex items-center gap-2.5 text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm">No personal data</span>
+              </li>
+              <li class="flex items-center gap-2.5 text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm">Actions match top themes</span>
+              </li>
+              <li class="flex items-center gap-2.5 text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm">Percentages verified</span>
+              </li>
+              <li class="flex items-center gap-2.5 text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm">Within 250 words</span>
+              </li>
+              <li class="flex items-center gap-2.5 text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm">At most 7 themes</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Delivery Card -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Delivery</h2>
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Append to Google Doc</span>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Pending</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Send email</span>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Pending</span>
+                </span>
+              </div>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Deliver Pulse Modal -->
+  <dialog id="deliver-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="deliver-modal-title" class="bg-surface border border-outline-variant rounded-md p-0 w-full max-w-lg shadow-lg backdrop:bg-on-surface/40">
+    <header class="flex items-start justify-between gap-4 p-6 border-b border-outline-variant">
+      <div>
+        <h2 id="deliver-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Deliver weekly pulse</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-1">Confirm delivery to email and the running Google Doc.</p>
+      </div>
+      <button id="close-modal-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant hover:bg-surface-container">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-6 flex flex-col gap-4">
+      <dl class="grid grid-cols-1 gap-3 text-body-sm">
+        <div class="flex justify-between gap-4">
+          <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Subject</dt>
+          <dd data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-right">Groww Weekly Pulse — 2026-W52</dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Recipient</dt>
+          <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface text-right">you@example.com</dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Google Doc</dt>
+          <dd data-design-text-token="body-sm" class="font-body text-body-sm text-primary text-right">Groww Weekly Pulse — Running Log</dd>
+        </div>
+      </dl>
+      <div class="bg-surface-container-low border border-outline-variant rounded-sm p-3.5 text-body-sm text-on-surface-variant">
+        <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface mb-1">Note preview</div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm">Week of 21–27 Dec 2026 · 1,397 reviews · Top themes: Money movement &amp; account access (15%), Trading, orders &amp; charts (25%), App performance &amp; reliability (16%).</p>
+      </div>
+      <div class="bg-warning-container rounded-sm px-3.5 py-2.5 flex items-start gap-2.5 text-on-warning-container">
+        <span class="material-symbols-outlined text-body-lg shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">The email is sent immediately and each week can be delivered only once.</span>
+      </div>
+    </div>
+    <footer class="flex items-center justify-end gap-3 px-6 py-4 bg-surface-container-low border-t border-outline-variant rounded-b-md">
+      <button id="cancel-modal-btn" type="button" class="px-4 py-2 rounded-md bg-surface text-on-surface border border-outline-variant hover:bg-surface-container">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+      </button>
+      <button id="send-now-btn" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary hover:bg-secondary">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Send now</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      var modal = document.getElementById('deliver-modal');
+      var openBtn = document.getElementById('deliver-pulse-btn');
+      var closeBtn = document.getElementById('close-modal-btn');
+      var cancelBtn = document.getElementById('cancel-modal-btn');
+      var sendBtn = document.getElementById('send-now-btn');
+      var copyBtn = document.getElementById('copy-note-btn');
+      var copyLabel = document.getElementById('copy-note-label');
+
+      if (openBtn && modal) {
+        openBtn.addEventListener('click', function () { modal.showModal(); });
+      }
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', function () { modal.close(); });
+      }
+      if (cancelBtn && modal) {
+        cancelBtn.addEventListener('click', function () { modal.close(); });
+      }
+      if (sendBtn && modal) {
+        sendBtn.addEventListener('click', function () { modal.close(); });
+      }
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          copyLabel.textContent = 'Copied';
+          setTimeout(function () { copyLabel.textContent = 'Copy note'; }, 1800);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

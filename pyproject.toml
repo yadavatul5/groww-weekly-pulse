@@ -1,0 +1,62 @@
+[project]
+name = "groww-weekly-pulse"
+version = "0.1.0"
+description = "Weekly pulse of public Groww app reviews"
+requires-python = ">=3.11"
+dependencies = [
+    "typer",
+    "pydantic>=2",
+    "pydantic-settings",
+    "pyyaml",
+    "jinja2",
+    "httpx",
+    "tenacity",
+    "google-play-scraper",
+    "langdetect",
+    "scikit-learn",
+    "sentence-transformers",
+    "torch",
+    "mcp>=2.4.1,<3",
+    "jsonschema>=4.26.0",
+    "httpx2>=2.18.2",
+    "starlette>=1.11.2",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+pulse = "pulse.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+]
+
+# Linux runners get the CPU-only PyTorch build instead of the multi-GB CUDA one.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pulse"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["docs", "evals"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

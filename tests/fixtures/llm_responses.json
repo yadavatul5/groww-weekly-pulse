@@ -1,0 +1,23 @@
+{
+  "QuotePicks": {
+    "picks": [
+      {"candidate_id": "t1c2", "start": 0, "end": 84},
+      {"candidate_id": "t2c3", "start": 0, "end": 78},
+      {"candidate_id": "t3c2", "start": 16, "end": 76}
+    ]
+  },
+  "ActionIdeas": {
+    "actions": [
+      {"title": "Show withdrawal arrival times", "detail": "Add an expected credit time to every pending withdrawal.", "theme_id": "money_account", "owner_hint": "Product"},
+      {"title": "Fix market-open freezes", "detail": "Profile the app at market open and fix the slowest screens.", "theme_id": "performance", "owner_hint": "Eng"},
+      {"title": "Explain fees before orders", "detail": "Show an itemised fee breakdown on the order confirmation screen.", "theme_id": "charges", "owner_hint": "Product"}
+    ]
+  },
+  "ComposeProse": {
+    "themes": [
+      {"theme_id": "money_account", "one_liner": "withdrawals take a day or more to reach the bank.", "detail": "Add an expected credit time and live status to each pending withdrawal."},
+      {"theme_id": "performance", "one_liner": "the app freezes and lags when the market opens.", "detail": "Load-test the market-open flow and fix the slowest portfolio and order screens."},
+      {"theme_id": "charges", "one_liner": "brokerage feels high and fee deductions are unclear.", "detail": "Show an itemised breakdown of brokerage and DP charges before order confirmation."}
+    ]
+  }
+}

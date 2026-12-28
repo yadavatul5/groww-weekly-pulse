@@ -1,0 +1,18 @@
+[
+  {"key": "m1", "theme": "money_account", "rating": 1, "text": "Every time I try to withdraw funds, the withdrawal is delayed for at least 24 hours."},
+  {"key": "m2", "theme": "money_account", "rating": 2, "text": "My withdrawal has been pending since Friday and the money has not reached my bank account."},
+  {"key": "m3", "theme": "money_account", "rating": 1, "text": "I cannot withdraw my own money on weekends and holidays. This is very inconvenient."},
+  {"key": "m4", "theme": "money_account", "rating": 3, "text": "The app is fine, but the withdrawal status never tells me when the money will arrive."},
+  {"key": "m5", "theme": "money_account", "rating": 1, "text": "Withdrawal is stuck again and nobody from the team explains why it takes so long."},
+  {"key": "m6", "theme": "money_account", "rating": 2, "text": "KYC verification failed twice and my account is still not activated after a week."},
+  {"key": "p1", "theme": "performance", "rating": 1, "text": "The app freezes every morning when the market opens and I cannot place orders."},
+  {"key": "p2", "theme": "performance", "rating": 2, "text": "Since the last update the app keeps lagging and crashes during market hours."},
+  {"key": "p3", "theme": "performance", "rating": 1, "text": "Login fails with a server error almost every day around 9:15 in the morning."},
+  {"key": "p4", "theme": "performance", "rating": 4, "text": "Good app overall, but it hangs a lot when I open the charts in the morning."},
+  {"key": "p5", "theme": "performance", "rating": 2, "text": "The app is very slow after the update and takes ages to load my portfolio."},
+  {"key": "c1", "theme": "charges", "rating": 2, "text": "Brokerage charges are too high for small investors who trade in small quantities."},
+  {"key": "c2", "theme": "charges", "rating": 1, "text": "I see charges deducted from my balance and there is no clear breakdown of the fees."},
+  {"key": "c3", "theme": "charges", "rating": 5, "text": "I like the app, but please reduce the brokerage charges for intraday trades."},
+  {"key": "c4", "theme": "charges", "rating": 2, "text": "DP charges on every sell order are expensive and hard to understand."},
+  {"key": "o1", "theme": "other", "rating": 5, "text": "This is a really nice app and I enjoy using it every single day."}
+]

@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pipeline — Groww Weekly Pulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d8edba52cf6c589===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'groww-green': '#00D09C',
+        'groww-green-tint': '#E6FAF4',
+        'primary': '#006C4F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BCFFE1',
+        'on-primary-container': '#002116',
+        'secondary': '#326853',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E4F5EB',
+        'on-secondary-container': '#111E18',
+        'surface': '#FFFFFF',
+        'surface-page': '#F8F9FA',
+        'surface-subtle': '#F1F5F9',
+        'surface-container': '#F1F5F9',
+        'surface-container-low': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'success': '#006C4F',
+        'on-success': '#FFFFFF',
+        'success-container': '#E4F5EB',
+        'on-success-container': '#003828',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-page text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Left Sidebar -->
+    <aside class="w-60 shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-screen p-5">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-8 h-8 rounded-sm bg-groww-green flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-on-primary-container text-headline-sm">monitoring</span>
+          </div>
+          <div>
+            <div data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Groww Weekly Pulse</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Play Store Digest</div>
+          </div>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-1">
+          <a href="../weekly_pulse/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">article</span>
+            <span data-design-text-token="label-lg">Weekly Pulse</span>
+          </a>
+          <a href="../themes/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg">Themes</span>
+          </a>
+          <a href="../history/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">History</span>
+          </a>
+          <a href="../pipeline/code.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-sm bg-groww-green-tint text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">account_tree</span>
+            <span data-design-text-token="label-lg">Pipeline</span>
+          </a>
+          <a href="../settings/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-surface-container-low border border-outline-variant rounded-sm px-3 py-2.5 flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">schedule</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Next run: Monday 09:00 IST</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 px-8 py-8 max-w-6xl flex flex-col gap-6">
+      <!-- Header -->
+      <header class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-outline-variant">
+        <div class="flex flex-col gap-1.5">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Pipeline</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">
+            Run 2026-W52 · Ingestion, theme classification, note composition, and delivery
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dry run</span>
+          </button>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-surface text-on-surface border border-outline-variant hover:bg-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Resume</span>
+          </button>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-primary text-on-primary hover:bg-secondary">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Run this week</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Failure State Banner -->
+      <div role="alert" class="bg-error-container border border-error/30 rounded-md p-4 flex items-start gap-3 text-on-error-container">
+        <span class="material-symbols-outlined text-headline-md text-error shrink-0" aria-hidden="true">error</span>
+        <div class="flex flex-col gap-0.5">
+          <div data-design-text-token="title-md" class="font-headline text-title-md">Delivery blocked for 2026-W52</div>
+          <p data-design-text-token="body-md" class="font-body text-body-md">
+            Google Doc append failed: the delivery server could not be reached. Check the delivery server and select Resume.
+          </p>
+        </div>
+      </div>
+
+      <!-- Horizontal 4-Stage Stepper -->
+      <section aria-label="Pipeline stages" class="bg-surface border border-outline-variant rounded-md p-6">
+        <ol class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <li class="flex items-center gap-3 p-3 rounded-sm bg-groww-green-tint/50 border border-groww-green/30">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-mono text-mono-sm shrink-0">1</span>
+            <div>
+              <div data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Ingest</div>
+              <div data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Completed</div>
+            </div>
+          </li>
+          <li class="flex items-center gap-3 p-3 rounded-sm bg-groww-green-tint/50 border border-groww-green/30">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-mono text-mono-sm shrink-0">2</span>
+            <div>
+              <div data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Analyze</div>
+              <div data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Completed</div>
+            </div>
+          </li>
+          <li class="flex items-center gap-3 p-3 rounded-sm bg-groww-green-tint/50 border border-groww-green/30">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-mono text-mono-sm shrink-0">3</span>
+            <div>
+              <div data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Compose</div>
+              <div data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Validated</div>
+            </div>
+          </li>
+          <li class="flex items-center gap-3 p-3 rounded-sm bg-error-container/60 border border-error/30">
+            <span class="w-7 h-7 rounded-full bg-error text-on-error flex items-center justify-center font-mono text-mono-sm shrink-0">4</span>
+            <div>
+              <div data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Deliver</div>
+              <div data-design-text-token="label-sm" class="font-label text-label-sm text-error">Failed</div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Stage Details Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Ingest -->
+        <article class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">1. Ingest</h2>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">OK</span>
+            </div>
+          </div>
+          <dl class="grid grid-cols-2 gap-4 tabular-nums">
+            <div><dt class="text-label-sm text-on-surface-muted">Stored reviews</dt><dd class="font-headline text-headline-md text-primary">1,397</dd></div>
+            <div><dt class="text-label-sm text-on-surface-muted">Window</dt><dd class="font-headline text-headline-md text-on-surface">12 weeks</dd></div>
+            <div><dt class="text-label-sm text-on-surface-muted">Duplicates</dt><dd class="font-headline text-headline-md text-on-surface">0</dd></div>
+            <div><dt class="text-label-sm text-on-surface-muted">PII-flagged</dt><dd class="font-headline text-headline-md text-error">12</dd></div>
+          </dl>
+        </article>
+
+        <!-- Analyze -->
+        <article class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">2. Analyze</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">taxonomy v1</span>
+          </div>
+          <dl class="grid grid-cols-3 gap-4 tabular-nums">
+            <div><dt class="text-label-sm text-on-surface-muted">Classified</dt><dd class="font-headline text-headline-md text-on-surface">970</dd></div>
+            <div><dt class="text-label-sm text-on-surface-muted">Themes kept</dt><dd class="font-headline text-headline-md text-on-surface">7</dd></div>
+            <div><dt class="text-label-sm text-on-surface-muted">Other count</dt><dd class="font-headline text-headline-md text-on-surface">427</dd></div>
+          </dl>
+        </article>
+
+        <!-- Compose -->
+        <article class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">3. Compose</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Attempt 2 of 3</span>
+          </div>
+          <dl class="grid grid-cols-2 gap-4 tabular-nums">
+            <div><dt class="text-label-sm text-on-surface-muted">Validation</dt><dd class="font-body text-body-md text-primary font-medium">All 7 checks passed</dd></div>
+            <div><dt class="text-label-sm text-on-surface-muted">LLM token usage</dt><dd class="font-mono text-mono-sm text-on-surface pt-1">7,334 tokens</dd></div>
+          </dl>
+        </article>
+
+        <!-- Deliver -->
+        <article class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">4. Deliver</h2>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Google Doc append</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Failed</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Email send</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Health-check Panel -->
+      <section class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4" aria-labelledby="health-heading">
+        <h2 id="health-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">System health check</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="p-3.5 rounded-sm bg-surface-container-low border border-outline-variant flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Config</span>
+            <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">OK</span>
+          </div>
+          <div class="p-3.5 rounded-sm bg-surface-container-low border border-outline-variant flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Database</span>
+            <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">OK</span>
+          </div>
+          <div class="p-3.5 rounded-sm bg-surface-container-low border border-outline-variant flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">LLM key</span>
+            <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">OK</span>
+          </div>
+          <div class="p-3.5 rounded-sm bg-surface-container-low border border-outline-variant flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Delivery server</span>
+            <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Blocked</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

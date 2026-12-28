@@ -1,0 +1,945 @@
+# Candidate theme taxonomy. Bump `version` on every change.
+# Keywords match whole words or phrases (case-insensitive). Weights are 0-1.
+# `priority` below 1 applies only when another theme also clears min_confidence.
+version: v1
+
+themes:
+  - theme_id: performance
+    label: App performance & reliability
+    description: Lag, freezing, crashes, login or server errors, and problems after updates.
+    priority: 1.0
+    keywords:
+      android version: 0.5
+      os: 0.3
+      mobile data: 0.6
+      wifi: 0.5
+      not even opening: 0.9
+      updation: 0.6
+      upstream: 0.9
+      delayed chart: 0.8
+      chart is delayed: 0.8
+      charts are delayed: 0.8
+      not able to use: 0.4
+      unable to use: 0.4
+      can't use: 0.4
+      cant use: 0.4
+      outside india: 0.7
+      abroad: 0.6
+      out of country: 0.6
+      doesn't respond: 0.7
+      doesnt repsond: 0.7
+      repsond: 0.5
+      platform performance: 0.8
+      app performance: 0.8
+      logged in: 0.5
+      logs in: 0.6
+      loggs in: 0.6
+      lag: 0.9
+      lags: 0.9
+      laggy: 0.9
+      lagging: 0.9
+      lagged: 0.9
+      legged: 0.7
+      hang: 0.8
+      hangs: 0.9
+      hanged: 0.9
+      hanging: 0.9
+      hung: 0.8
+      freeze: 0.9
+      freezes: 0.9
+      freezing: 0.8
+      frozen: 0.8
+      froze: 0.8
+      stuck: 0.5
+      crash: 0.9
+      crashes: 0.9
+      crashed: 0.9
+      crashing: 0.9
+      slow: 0.7
+      slower: 0.6
+      slowly: 0.4
+      glitch: 0.8
+      glitches: 0.8
+      glitchy: 0.8
+      bug: 0.8
+      bugs: 0.8
+      buggy: 0.8
+      server: 0.8
+      servers: 0.8
+      downtime: 0.9
+      outage: 0.9
+      error: 0.6
+      errors: 0.6
+      loading: 0.7
+      load: 0.4
+      loads: 0.4
+      not loading: 0.9
+      not opening: 0.9
+      not open: 0.6
+      can't open: 0.8
+      cannot open: 0.8
+      unable to open: 0.7
+      login: 0.8
+      log in: 0.8
+      logging in: 0.8
+      logged out: 0.8
+      logout: 0.7
+      log out: 0.7
+      sign in: 0.7
+      password: 0.6
+      pin: 0.4
+      biometric: 0.6
+      fingerprint: 0.6
+      technical issue: 0.8
+      technical issues: 0.8
+      technical problem: 0.8
+      technical problems: 0.8
+      technical glitch: 0.9
+      technical error: 0.9
+      technical: 0.3
+      network: 0.5
+      networking: 0.6
+      internet: 0.4
+      connection: 0.4
+      connectivity: 0.6
+      disconnected: 0.7
+      unresponsive: 0.8
+      not responding: 0.5
+      black screen: 0.9
+      blank screen: 0.9
+      white screen: 0.9
+      blackout: 0.8
+      blackouts: 0.8
+      refresh: 0.5
+      refreshing: 0.5
+      restart: 0.5
+      reinstall: 0.5
+      reinstalled: 0.5
+      reinstalling: 0.5
+      stability: 0.7
+      unstable: 0.8
+      performance: 0.3
+      not working: 0.5
+      not working properly: 0.5
+      stopped working: 0.5
+      stops working: 0.5
+      after update: 0.5
+      after the update: 0.5
+      after last update: 0.5
+      after recent update: 0.5
+      after the recent update: 0.5
+      after latest update: 0.5
+      after updating: 0.5
+      latest update: 0.3
+      recent update: 0.3
+      new update: 0.3
+      last update: 0.3
+      update: 0.15
+      updates: 0.1
+      delayed: 0.3
+      delay: 0.2
+      maintenance: 0.6
+      something went wrong: 0.9
+      app is down: 0.9
+      not installed: 0.6
+      download: 0.2
+      downloaded: 0.3
+      install: 0.1
+      speed: 0.4
+      fast: 0.2
+      smooth: 0.15
+    examples:
+      - The app keeps lagging and freezing during market hours.
+      - The app crashes every time I open it.
+      - I cannot log in to my account, it shows a server error.
+      - Since the latest update the app has become very slow.
+      - Pages keep loading forever and nothing opens.
+      - The screen goes blank and I have to restart the app.
+      - Frequent technical glitches and bugs make the app unreliable.
+      - The app gets stuck and stops responding.
+      - I keep getting logged out and the network connection fails.
+
+  - theme_id: trading
+    label: Trading, orders & charts
+    description: Order execution, stop-loss and target handling, F&O, MTF, IPO, charts and indicators.
+    priority: 1.0
+    keywords:
+      treding view: 0.9
+      sclaping: 0.8
+      f o: 0.6
+      f/o: 0.7
+      trades option: 0.3
+      bse: 0.3
+      nse: 0.3
+      graph: 0.6
+      index: 0.1
+      order: 0.45
+      orders: 0.45
+      order execution: 0.9
+      execution: 0.7
+      execute: 0.6
+      executed: 0.7
+      executing: 0.7
+      excute: 0.7
+      excecute: 0.7
+      excecuted: 0.7
+      exicuted: 0.7
+      stop loss: 0.95
+      stoploss: 0.95
+      stop-loss: 0.95
+      sl: 0.8
+      trailing: 0.8
+      target: 0.6
+      targets: 0.6
+      take profit: 0.9
+      gtt: 0.9
+      limit order: 0.9
+      market order: 0.9
+      market price: 0.4
+      limit price: 0.8
+      trigger: 0.6
+      triggered: 0.6
+      bracket: 0.7
+      cover order: 0.9
+      square off: 0.9
+      squared off: 0.9
+      squareoff: 0.9
+      exit: 0.5
+      exiting: 0.6
+      exited: 0.6
+      position: 0.6
+      positions: 0.7
+      f&o: 0.7
+      fno: 0.6
+      f and o: 0.6
+      futures: 0.8
+      option trading: 0.9
+      options trading: 0.9
+      option chain: 0.9
+      options chain: 0.9
+      option: 0.15
+      options: 0.4
+      nifty: 0.6
+      bank nifty: 0.8
+      banknifty: 0.8
+      sensex: 0.6
+      strike: 0.6
+      expiry: 0.4
+      premium: 0.4
+      lot: 0.3
+      lots: 0.3
+      call option: 0.9
+      put option: 0.9
+      ce: 0.5
+      pe: 0.5
+      mtf: 0.8
+      margin: 0.7
+      leverage: 0.7
+      pledge: 0.7
+      intraday: 0.5
+      intra day: 0.5
+      scalping: 0.8
+      scalper: 0.8
+      scalp: 0.7
+      ipo: 0.9
+      ipos: 0.9
+      allotment: 0.8
+      allotted: 0.7
+      chart: 0.8
+      charts: 0.8
+      candle: 0.8
+      candles: 0.8
+      candlestick: 0.8
+      indicator: 0.8
+      indicators: 0.8
+      indicater: 0.8
+      indicaters: 0.8
+      tradingview: 0.9
+      trading view: 0.9
+      chartiq: 0.9
+      ema: 0.7
+      rsi: 0.7
+      vwap: 0.7
+      timeframe: 0.7
+      time frame: 0.7
+      screener: 0.7
+      commodity: 0.4
+      commodities: 0.4
+      mcx: 0.6
+      trade: 0.2
+      trades: 0.25
+      trading: 0.1
+      buy: 0.15
+      sell: 0.2
+      selling: 0.2
+      buying: 0.15
+      bought: 0.1
+      sold: 0.15
+      purchase: 0.1
+      delivery: 0.2
+      price: 0.15
+      prices: 0.15
+      slippage: 0.9
+      quantity: 0.25
+      qty: 0.4
+      kill switch: 0.8
+      basket order: 0.8
+      modify order: 0.9
+      cancel order: 0.9
+      us stocks: 0.25
+      us stock: 0.15
+      bid: 0.5
+      ask price: 0.5
+      market depth: 0.8
+      depth: 0.4
+      oco: 0.9
+    examples:
+      - My stop loss was not executed and I lost money.
+      - Orders take too long to execute and fill at the wrong price.
+      - I cannot exit my option position in F&O trading.
+      - The chart indicators reset and candles are not displayed correctly.
+      - My IPO application was not processed and I got no allotment.
+      - MTF margin was enabled on my stock purchase without asking.
+      - Target and stop loss orders get triggered at the wrong level.
+      - Intraday scalping orders are rejected or cancelled automatically.
+      - The order book does not let me modify or cancel a pending order.
+
+  - theme_id: charges
+    label: Charges & brokerage
+    description: Brokerage levels, unclear deductions, DP and other fees.
+    priority: 1.0
+    keywords:
+      interest rate: 0.6
+      interest charged: 0.9
+      per f&o: 0.5
+      should be free: 0.6
+      free: 0.2
+      brokerage charges: 1.0
+      brokerage charge: 1.0
+      delivery charges: 1.0
+      closing charge: 1.0
+      brokerage: 1.0
+      brokarage: 1.0
+      brokerge: 1.0
+      brokrage: 1.0
+      brokerages: 1.0
+      brockerage: 1.0
+      broker charges: 1.0
+      broker charge: 1.0
+      broker fee: 1.0
+      broker fees: 1.0
+      charges: 1.0
+      charge: 0.9
+      charged: 0.9
+      charging: 0.9
+      overcharged: 0.9
+      overcharging: 0.9
+      chagres: 0.9
+      chargers: 0.6
+      fee: 0.9
+      fees: 0.9
+      dp: 0.7
+      dp charges: 1.0
+      amc: 0.7
+      commission: 0.8
+      deduction: 0.7
+      deductions: 0.8
+      deduct: 0.6
+      deducted: 0.5
+      deducting: 0.6
+      deducts: 0.6
+      hidden charges: 1.0
+      hidden: 0.3
+      expensive: 0.8
+      costly: 0.8
+      costlier: 0.8
+      cheap: 0.5
+      cheaper: 0.5
+      tax: 0.5
+      taxes: 0.5
+      gst: 0.6
+      stt: 0.7
+      penalty: 0.7
+      interest: 0.3
+      per order: 0.6
+      per trade: 0.6
+      cut: 0.2
+      cutting: 0.3
+      looting: 0.3
+      loot: 0.3
+      robbery: 0.3
+      pricing: 0.6
+      subscription: 0.5
+      contract note: 0.6
+      high charges: 1.0
+      extra charges: 1.0
+      maintenance charge: 1.0
+      maintenance charges: 1.0
+    examples:
+      - Brokerage charges are far too high compared to other brokers.
+      - They deduct hidden charges from every trade without explanation.
+      - DP charges and other fees eat into my profits.
+      - Please reduce the brokerage per order.
+      - Extra fees were charged on my account and I don't know why.
+      - The charges for buying and selling shares are too expensive.
+      - Money is cut as brokerage on every buy and sell order.
+      - Unclear deductions and taxes are applied to my trades.
+
+  - theme_id: support
+    label: Customer support
+    description: Slow or scripted responses, unresolved tickets, and no human contact.
+    priority: 0.85
+    keywords:
+      fix: 0.1
+      complaint to: 0.5
+      staff: 0.4
+      employs: 0.4
+      employees: 0.4
+      24 hrs: 0.3
+      24hrs: 0.3
+      issue will: 0.5
+      technical support: 0.9
+      not responding to: 0.7
+      not responding: 0.6
+      unhelpful: 0.6
+      rudely: 0.5
+      reach out: 0.4
+      customer support: 0.9
+      customer service: 0.9
+      customer care: 0.9
+      customer services: 1.0
+      customer care service: 1.0
+      costumer support: 1.0
+      costumer service: 1.0
+      costumer care: 1.0
+      coustomer support: 1.0
+      coustomer care: 1.0
+      coustomer service: 1.0
+      coustomer services: 1.0
+      custmer support: 1.0
+      custmer care: 1.0
+      customer supprt: 1.0
+      customer suport: 1.0
+      support team: 0.8
+      support: 0.6
+      support for: 0.05
+      does not support: 0.05
+      doesn't support: 0.05
+      not support: 0.05
+      add support: 0.05
+      provide support: 0.05
+      supports: 0.05
+      suport: 0.6
+      supprt: 0.6
+      care: 0.3
+      helpdesk: 0.9
+      help desk: 0.9
+      helpline: 0.9
+      toll free: 0.9
+      call center: 0.9
+      call centre: 0.9
+      ticket: 0.8
+      tickets: 0.8
+      query: 0.6
+      queries: 0.6
+      querry: 0.6
+      complaint: 0.4
+      complaints: 0.4
+      complained: 0.4
+      grievance: 0.6
+      grievances: 0.6
+      no response: 0.8
+      response: 0.4
+      responses: 0.4
+      respond: 0.4
+      responding: 0.4
+      responded: 0.4
+      reply: 0.5
+      replies: 0.5
+      replied: 0.5
+      no reply: 0.8
+      resolution: 0.5
+      resolve: 0.3
+      resolved: 0.4
+      unresolved: 0.6
+      solve: 0.4
+      solved: 0.3
+      solution: 0.3
+      chat: 0.6
+      chatbot: 0.8
+      chat bot: 0.8
+      bot: 0.6
+      agent: 0.6
+      agents: 0.6
+      executive: 0.5
+      executives: 0.6
+      representative: 0.6
+      human: 0.4
+      callback: 0.8
+      call back: 0.7
+      contacted: 0.4
+      contact: 0.3
+      reached out: 0.4
+      follow up: 0.4
+      follow ups: 0.4
+      followup: 0.4
+      followups: 0.4
+      scripted: 0.7
+      automated: 0.3
+      assistance: 0.5
+      email: 0.25
+      mail: 0.25
+      emailed: 0.4
+      mailed: 0.4
+      rude: 0.4
+      service: 0.2
+      help: 0.15
+    examples:
+      - Customer support never responds to my complaints.
+      - My ticket was closed without any resolution.
+      - There is no human to talk to, only a chatbot giving scripted replies.
+      - I have emailed customer care many times and received no reply.
+      - The support executives are rude and unhelpful.
+      - Customer service takes weeks to solve a simple query.
+      - I cannot reach anyone on the helpline number.
+      - Support keeps giving the same automated response instead of fixing my issue.
+
+  - theme_id: money_account
+    label: Money movement & account access
+    description: Withdrawals, refunds, adding money, KYC, account activation and closure.
+    priority: 1.0
+    keywords:
+      digital signature: 0.8
+      sign digitally: 0.7
+      dollars: 0.3
+      dollar: 0.3
+      usd: 0.4
+      transmission: 0.8
+      enabled without: 0.3
+      stock transfers: 0.7
+      transfers: 0.5
+      not been credited: 1.0
+      not credited: 1.0
+      funds have not: 0.8
+      minimum: 0.3
+      minimum deposit: 0.9
+      minimum amount: 0.7
+      personal details: 0.5
+      change details: 0.7
+      update details: 0.7
+      name change: 0.8
+      change name: 0.8
+      update name: 0.8
+      below 18: 0.7
+      under 18: 0.7
+      minor: 0.5
+      withdraw: 0.9
+      withdrawal: 1.0
+      withdrawals: 0.95
+      withdrawn: 0.9
+      withdrawing: 0.9
+      withdrawl: 0.95
+      withdrwal: 0.95
+      withdrawel: 0.95
+      withraw: 0.9
+      withdraw money: 1.0
+      refund: 0.9
+      refunds: 0.9
+      refunded: 0.9
+      credited: 0.8
+      credit: 0.3
+      debited: 0.5
+      add money: 0.9
+      adding money: 0.9
+      add funds: 0.9
+      adding funds: 0.9
+      add fund: 0.9
+      added money: 0.8
+      deposit: 0.7
+      deposited: 0.7
+      depositing: 0.7
+      top up: 0.8
+      topup: 0.8
+      transfer: 0.5
+      transferred: 0.5
+      money transfer: 0.8
+      fund transfer: 0.8
+      payout: 0.9
+      settlement: 0.7
+      settled: 0.5
+      balance: 0.6
+      wallet: 0.7
+      bank: 0.4
+      banks: 0.3
+      bank account: 0.7
+      bank details: 0.8
+      upi: 0.3
+      payment: 0.4
+      payments: 0.4
+      transaction: 0.4
+      transactions: 0.4
+      money back: 0.6
+      my money: 0.3
+      money: 0.15
+      funds: 0.1
+      amount: 0.15
+      kyc: 0.95
+      ekyc: 0.95
+      e kyc: 0.95
+      ckyc: 0.95
+      rekyc: 0.95
+      re kyc: 0.95
+      pan: 0.6
+      pan card: 0.8
+      pancard: 0.8
+      aadhaar: 0.8
+      aadhar: 0.8
+      adhar: 0.8
+      adhaar: 0.8
+      esign: 0.9
+      e sign: 0.9
+      signature: 0.6
+      selfie: 0.7
+      verification: 0.7
+      verify: 0.5
+      verified: 0.5
+      documents: 0.6
+      document: 0.5
+      nominee: 0.8
+      ddpi: 0.8
+      demat: 0.5
+      demat account: 0.6
+      account opening: 0.9
+      open account: 0.8
+      open an account: 0.8
+      opening account: 0.8
+      account activation: 0.9
+      activation: 0.7
+      activate: 0.6
+      activated: 0.6
+      deactivate: 0.8
+      deactivation: 0.8
+      account closure: 0.9
+      close account: 0.9
+      close my account: 0.9
+      closing account: 0.9
+      closing my account: 0.9
+      delete account: 0.9
+      delete my account: 0.9
+      deleting account: 0.9
+      closure: 0.7
+      dormant: 0.8
+      blocked: 0.4
+      account blocked: 0.9
+      onboarding: 0.8
+      registration: 0.7
+      register: 0.5
+      registered: 0.4
+      sign up: 0.7
+      signup: 0.7
+      signing up: 0.7
+      otp: 0.5
+      mobile number: 0.5
+      phone number: 0.5
+      account: 0.25
+      accounts: 0.2
+      my account: 0.3
+      minor account: 0.8
+      nri: 0.6
+      segment: 0.3
+      income proof: 0.8
+      itr: 0.6
+      pending: 0.2
+      received: 0.2
+      receive: 0.15
+      stuck money: 0.9
+      money stuck: 0.9
+      money is stuck: 0.9
+      loan: 0.3
+    examples:
+      - My withdrawal is pending and the money has not reached my bank account.
+      - I added money through UPI but it was not credited to my balance.
+      - My refund has still not been received after many days.
+      - KYC verification keeps failing and my account is not activated.
+      - I want to close my demat account but the closure request is stuck.
+      - I cannot link or change my bank account details.
+      - Account opening is stuck at the e-sign and PAN verification step.
+      - My funds are blocked in the account and I cannot take them out.
+      - The sale proceeds have not been credited to my wallet.
+
+  - theme_id: mutual_funds
+    label: Mutual funds & SIP
+    description: SIP handling, redemptions, and fund data.
+    priority: 1.0
+    keywords:
+      soa: 0.7
+      regular plan: 0.8
+      direct plan: 0.8
+      direct mutual funds: 0.9
+      the funds: 0.4
+      another fund: 0.8
+      fund switch: 0.9
+      switch funds: 0.9
+      one fund: 0.8
+      between the funds: 0.9
+      mutual fund investment: 0.6
+      stocks mutual funds: 0.1
+      stock and mutual fund: 0.1
+      mutual funds and stocks: 0.1
+      stocks and mutual funds: 0.1
+      switch: 0.15
+      similar funds: 0.8
+      unit allocation: 0.9
+      allocate the unit: 0.9
+      sip: 0.95
+      sips: 0.95
+      stp: 0.8
+      swp: 0.9
+      mutual fund: 0.7
+      mutual funds: 0.6
+      mutualfund: 0.8
+      mutualfunds: 0.8
+      mf: 0.5
+      mfs: 0.7
+      fund: 0.5
+      funds: 0.35
+      nav: 0.8
+      redemption: 0.9
+      redeem: 0.8
+      redeemed: 0.8
+      redeeming: 0.8
+      units: 0.7
+      unit: 0.6
+      folio: 0.9
+      cams: 0.8
+      autopay: 0.6
+      auto pay: 0.6
+      mandate: 0.7
+      emandate: 0.8
+      e mandate: 0.8
+      lumpsum: 0.8
+      lump sum: 0.8
+      elss: 0.8
+      index fund: 0.9
+      index funds: 0.9
+      debt fund: 0.9
+      debt funds: 0.9
+      equity fund: 0.9
+      equity funds: 0.9
+      flexi cap: 0.8
+      small cap fund: 0.9
+      fund house: 0.9
+      expense ratio: 0.8
+      exit load: 0.9
+      nfo: 0.8
+      scheme: 0.4
+      schemes: 0.4
+      step up: 0.6
+      installment: 0.5
+      instalment: 0.5
+      xirr: 0.4
+      cart: 0.7
+    examples:
+      - My SIP was skipped even though the money was deducted.
+      - Mutual fund redemption is taking too long to process.
+      - Units were not allotted to my mutual fund after payment.
+      - The NAV shown for my mutual funds is outdated or wrong.
+      - I cannot pause, modify or cancel my SIP.
+      - The SIP autopay mandate failed again this month.
+      - Fund details and returns for mutual funds are missing or incorrect.
+      - Please add more SIP options like daily SIP and step-up.
+
+  - theme_id: usability
+    label: Feature requests & usability
+    description: Missing features, layout and accessibility requests.
+    priority: 0.8
+    keywords:
+      bloatware: 0.8
+      paper trading: 0.8
+      facility: 0.5
+      sister: 0.5
+      brother: 0.5
+      no ads: 0.1
+      sort by: 0.5
+      it is better: 0.4
+      performance section: 0.8
+      forex: 0.8
+      please also provide: 0.9
+      also provide: 0.8
+      no clutter: 0.05
+      percentage: 0.3
+      single window: 0.7
+      can't see: 0.3
+      cannot see: 0.3
+      unable to see: 0.3
+      fundamentals: 0.7
+      please add: 0.8
+      pls add: 0.8
+      plz add: 0.8
+      kindly add: 0.8
+      add an option: 0.9
+      add option: 0.9
+      add a feature: 0.9
+      add feature: 0.9
+      add the feature: 0.9
+      add more: 0.7
+      please provide: 0.8
+      kindly provide: 0.8
+      provide option: 0.8
+      provide an option: 0.8
+      provide the option: 0.8
+      please introduce: 0.8
+      introduce: 0.5
+      please include: 0.7
+      please enable: 0.7
+      please bring: 0.8
+      bring back: 0.9
+      feature request: 1.0
+      feature: 0.5
+      features: 0.3
+      no option: 0.8
+      no option to: 0.9
+      option to: 0.4
+      option for: 0.4
+      an option: 0.3
+      not available: 0.6
+      missing: 0.6
+      removed: 0.6
+      remove: 0.2
+      removed the: 0.7
+      lack: 0.4
+      lacks: 0.5
+      lacking: 0.5
+      suggestion: 0.4
+      suggestions: 0.6
+      suggest: 0.4
+      request: 0.3
+      would be great: 0.7
+      would be nice: 0.7
+      would be helpful: 0.7
+      would be better: 0.6
+      it would be: 0.5
+      i wish: 0.6
+      should have: 0.3
+      should be: 0.15
+      should add: 0.8
+      need to add: 0.8
+      need an option: 0.9
+      want an option: 0.9
+      interface: 0.35
+      ui: 0.35
+      ux: 0.4
+      layout: 0.7
+      design: 0.3
+      designed: 0.3
+      navigation: 0.5
+      navigate: 0.3
+      dashboard: 0.5
+      menu: 0.4
+      section: 0.2
+      tab: 0.2
+      button: 0.2
+      font: 0.8
+      font size: 0.9
+      text size: 0.9
+      too small: 0.7
+      dark mode: 0.8
+      light mode: 0.8
+      landscape: 0.9
+      portrait: 0.8
+      rotate: 0.7
+      rotation: 0.7
+      tablet: 0.8
+      ipad: 0.8
+      widget: 0.8
+      language: 0.6
+      hindi: 0.7
+      accessibility: 0.9
+      confusing: 0.7
+      confusion: 0.5
+      complicated: 0.6
+      cluttered: 0.7
+      clutter: 0.1
+      hard to find: 0.8
+      difficult to find: 0.8
+      unable to find: 0.7
+      can't find: 0.7
+      cannot find: 0.7
+      watchlist: 0.7
+      watchlists: 0.7
+      watch list: 0.7
+      portfolio: 0.4
+      holdings: 0.3
+      holding: 0.15
+      p&l: 0.7
+      pnl: 0.7
+      profit and loss: 0.6
+      profit & loss: 0.6
+      report: 0.4
+      reports: 0.5
+      statement: 0.2
+      statements: 0.3
+      notification: 0.5
+      notifications: 0.5
+      alert: 0.5
+      alerts: 0.6
+      search: 0.5
+      filter: 0.5
+      filters: 0.5
+      family: 0.6
+      family member: 0.8
+      family members: 0.8
+      switch account: 0.8
+      fixed deposit: 0.8
+      fixed deposits: 0.8
+      fd: 0.7
+      fds: 0.7
+      ppf: 0.8
+      nps: 0.6
+      crypto: 0.8
+      gold: 0.4
+      bonds: 0.5
+      etf: 0.3
+      etfs: 0.3
+      ads: 0.6
+      advertisement: 0.6
+      advertisements: 0.6
+      popup: 0.6
+      pop up: 0.6
+      popups: 0.6
+      news: 0.3
+      custom: 0.4
+      customize: 0.7
+      customise: 0.7
+      view: 0.1
+      display: 0.2
+      information: 0.1
+      data: 0.1
+      usability: 0.8
+      user experience: 0.3
+    examples:
+      - Please add an option to view my portfolio history for a custom date range.
+      - The new layout is confusing and I cannot find the settings I used before.
+      - They removed a useful feature that I relied on.
+      - The font size is too small and hard to read.
+      - Please support landscape mode on tablets.
+      - I wish there was a way to customize my watchlist and dashboard.
+      - Please introduce new investment products like fixed deposits and gold.
+      - There is no option to see all family members' portfolios together.
+      - The reports section should show more detailed profit and loss information.
+
+generic_examples:
+  - Very good app, easy to use and beginner friendly.
+  - Best investment app in India, highly recommended.
+  - I love this app and have been using it for years.
+  - Worst app ever, do not download this.
+  - This is a fraud and a scam, stay away.
+  - Very bad experience, waste of time and money.
+  - Nice app with a clean and simple interface.
+  - Great platform for investing in stocks and mutual funds.
+  - I lost a lot of money in the stock market.
+  - Excellent service, thank you Groww team.
+  - User friendly and smooth experience for new investors.
+  - Useless app, I am switching to another broker.
+  - Good for trading and long term investment.
+  - Pathetic service, totally disappointed.

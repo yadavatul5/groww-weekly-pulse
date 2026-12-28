@@ -1,0 +1,70 @@
+# Concrete issues inside each theme. Composition picks the most common one per theme
+# so the one-liner, quote, and action all describe the same problem.
+# Phrases match whole words. Broad words such as "charges" or "support" are left out.
+performance:
+  lag and freezing: [lag, lags, laggy, lagging, lagged, hang, hangs, hanged, hanging, hung, freeze, freezes, freezing, frozen, froze, slow, slower, slowly, stuck, unresponsive, loading, not loading]
+  crashes: [crash, crashes, crashed, crashing, black screen, blank screen, white screen, blackout, blackouts]
+  login problems: [login, log in, logging in, logged in, logged out, logout, log out, sign in, password, pin, biometric, fingerprint, upstream]
+  errors and outages: [error, errors, something went wrong, server, servers, downtime, outage, app is down, maintenance]
+  bugs and glitches: [bug, bugs, buggy, glitch, glitches, glitchy, technical glitch]
+  app not opening: [not opening, not open, can't open, cannot open, unable to open, not even opening]
+  problems after updates: [after update, after the update, after last update, after recent update, after the recent update, after latest update, after updating, latest update, recent update, new update, last update, updation]
+  reinstalling the app: [reinstall, reinstalled, reinstalling, restart]
+
+trading:
+  charts: [chart, charts, graph, candle, candles, candlestick, indicator, indicators, indicater, indicaters, tradingview, trading view, treding view, chartiq, ema, rsi, vwap, timeframe, time frame]
+  stop loss and targets: [stop loss, stoploss, sl, trailing, target, targets, take profit, gtt, trigger, triggered, bracket, cover order, oco]
+  order execution: [order execution, execution, execute, executed, executing, excute, excecute, excecuted, exicuted, slippage, limit order, market order, modify order, cancel order, square off, squared off, squareoff]
+  futures and options: [f&o, fno, f and o, futures, option trading, options trading, option chain, options chain, strike, expiry, premium, lot, lots, call option, put option]
+  IPO: [ipo, ipos, allotment, allotted]
+  margin and MTF: [mtf, margin, leverage, pledge]
+  intraday and scalping: [intraday, intra day, scalping, sclaping, scalper, scalp]
+  US stocks: [us stocks, us stock]
+  commodities: [commodity, commodities, mcx]
+
+charges:
+  brokerage: [brokerage, brokarage, brokerge, brokrage, brokerages, brockerage, brokerage charges, brokerage charge, broker charges, broker charge, broker fee, broker fees, commission]
+  unclear or hidden charges: [hidden charges, hidden, deduction, deductions, deduct, deducted, deducting, deducts, extra charges, overcharged, overcharging, contract note]
+  DP and maintenance charges: [dp, dp charges, amc, maintenance charge, maintenance charges, closing charge]
+  taxes and statutory fees: [tax, taxes, gst, stt]
+  interest and penalties: [interest, interest rate, interest charged, penalty]
+  subscription pricing: [subscription, pricing]
+
+support:
+  no response from support: [no response, no reply, response, responses, respond, responding, responded, reply, replies, replied, not responding, not responding to, callback, call back, follow up, follow ups, followup, followups]
+  unresolved complaints: [resolution, resolve, resolved, unresolved, solve, solved, solution, ticket, tickets, complaint, complaints, complained, grievance, grievances]
+  chat and bots: [chat, chatbot, chat bot, bot, automated, scripted]
+  agent behaviour: [agent, agents, executive, executives, representative, rude, rudely, unhelpful, staff, employees, human]
+  contacting support: [helpline, toll free, call center, call centre, helpdesk, help desk, contact, contacted, reach out, reached out, email, mail, emailed, mailed]
+
+money_account:
+  withdrawals: [withdraw, withdrawal, withdrawals, withdrawn, withdrawing, withdrawl, withdrwal, withdrawel, withraw, withdraw money, payout]
+  adding money: [add money, adding money, add funds, adding funds, add fund, added money, deposit, deposited, depositing, top up, topup, upi, payment, payments]
+  bank account linking: [bank account, bank details, banks]
+  KYC and verification: [kyc, ekyc, e kyc, ckyc, rekyc, re kyc, pan, pan card, pancard, aadhaar, aadhar, adhar, adhaar, esign, e sign, signature, digital signature, sign digitally, selfie]
+  account opening and activation: [account opening, open account, open an account, opening account, account activation, activation, activate, activated, onboarding, registration, register, registered, sign up, signup, signing up, nominee, ddpi]
+  account closure and blocking: [deactivate, deactivation, account closure, close account, close my account, closing account, closing my account, delete account, delete my account, deleting account, closure, dormant, blocked, account blocked]
+  minor accounts: [minor, minor account, below 18, under 18]
+  refunds and missing credits: [refund, refunds, refunded, not credited, not been credited, credited, money back, stuck money, money stuck, money is stuck, funds have not]
+  updating personal details: [personal details, change details, update details, name change, change name, update name, mobile number, phone number]
+
+mutual_funds:
+  SIP: [sip, sips, autopay, auto pay, mandate, emandate, e mandate, step up, installment, instalment]
+  redemption: [redemption, redeem, redeemed, redeeming, exit load]
+  unit allocation and NAV: [unit, units, unit allocation, allocate the unit, nav]
+  fund switching: [fund switch, switch funds, switch, between the funds]
+  statements and folios: [soa, folio, cams]
+  plan and expense ratio: [regular plan, direct plan, direct mutual funds, expense ratio]
+
+usability:
+  portfolio and P&L views: [portfolio, holdings, holding, p&l, pnl, profit and loss, profit & loss, performance section, dashboard]
+  family accounts: [family, family member, family members, brother, sister, switch account]
+  tablet and landscape layout: [tablet, ipad, landscape, portrait, rotate, rotation]
+  removed features: [removed, removed the, bring back]
+  interface and layout: [interface, ui, ux, layout, design, navigation, navigate, menu, font, font size, text size, too small, dark mode, light mode, cluttered, clutter, confusing, confusion, complicated, hard to find, difficult to find, unable to find, can't find, cannot find]
+  watchlists: [watchlist, watchlists, watch list]
+  reports and statements: [report, reports, statement, statements]
+  notifications and alerts: [notification, notifications, alert, alerts]
+  ads and popups: [ads, no ads, advertisement, advertisements, popup, pop up, popups]
+  search and filters: [search, filter, filters, sort by]
+  language options: [language, hindi]

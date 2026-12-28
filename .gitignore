@@ -1,0 +1,31 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data
+/data/
+/out/
+/logs/
+
+# Frozen eval datasets contain real review text and stay local
+/evals/data/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Frontend
+node_modules/
+*.tsbuildinfo
+
+# OS
+.DS_Store
