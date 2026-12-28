@@ -419,12 +419,32 @@ def preview(run: RunOption = None) -> None:
 def serve(
     port: Annotated[int, typer.Option(min=1, max=65535, help="Local port to listen on.")] = 8000,
 ) -> None:
-    """Serve the web app and its API on localhost."""
+    """Serve the web app and its API on localhost, or read-only with PULSE_READONLY=1."""
+    import os
+    import sqlite3
+
     import uvicorn
+
+    root = project_root()
+    if os.environ.get("PULSE_READONLY", "").strip() == "1":
+        from pulse.state import StateError
+        from pulse.store.db import MigrationError
+        from pulse.web.hosted import HostedError, build
+
+        try:
+            config, hosted = build(root)
+        except (HostedError, StateError, ConfigError, MigrationError, OSError, sqlite3.Error) as e:
+            typer.echo(str(e), err=True)
+            raise typer.Exit(code=1) from e
+        typer.echo(f"Groww Weekly Pulse (read-only) is listening on port {config.port}")
+        uvicorn.run(
+            hosted, host="0.0.0.0", port=config.port, workers=1, log_level="warning",
+            server_header=False,
+        )  # fmt: skip
+        return
 
     from pulse.web.app import create_app
 
-    root = project_root()
     try:
         load_settings(root)
     except ConfigError as exc:

@@ -10,12 +10,19 @@ import { capitalize, count, dateRange } from '../format';
 import { useApi, usePulse, useStoredRun } from '../state';
 
 export function NoRuns() {
+  const { list, readOnly } = usePulse();
   return (
     <Page title="Weekly Pulse">
       <PageHeader title="Weekly Pulse" />
       <Empty title="No weekly runs yet">
-        <p>Start a run from the Pipeline page to ingest reviews and compose the first note.</p>
-        <Link to="/pipeline" className={cx(buttonClass('primary'), 'mt-4')}>Go to Pipeline</Link>
+        {readOnly ? (
+          <p>The first weekly note will appear here after the next scheduled run ({list?.schedule}).</p>
+        ) : (
+          <>
+            <p>Start a run from the Pipeline page to ingest reviews and compose the first note.</p>
+            <Link to="/pipeline" className={cx(buttonClass('primary'), 'mt-4')}>Go to Pipeline</Link>
+          </>
+        )}
       </Empty>
     </Page>
   );
@@ -54,7 +61,7 @@ async function copyText(text: string) {
 }
 
 function PulseView({ run }: { run: RunDetail }) {
-  const { link } = usePulse();
+  const { link, readOnly } = usePulse();
   const [delivering, setDelivering] = useState(false);
   const [copied, setCopied] = useState(false);
   const [manualCopy, setManualCopy] = useState(false);
@@ -83,20 +90,22 @@ function PulseView({ run }: { run: RunDetail }) {
               <span aria-live="polite">{copied ? 'Copied' : 'Copy note'}</span>
             </Button>
             {run.delivery.doc_url && <ExternalButton href={run.delivery.doc_url}>Open Google Doc</ExternalButton>}
-            <Button variant="primary" icon={delivered ? 'check' : 'send'} disabled={!canDeliver(run)} onClick={() => setDelivering(true)}>
-              {delivered ? 'Delivered' : 'Deliver pulse'}
-            </Button>
+            {!readOnly && (
+              <Button variant="primary" icon={delivered ? 'check' : 'send'} disabled={!canDeliver(run)} onClick={() => setDelivering(true)}>
+                {delivered ? 'Delivered' : 'Deliver pulse'}
+              </Button>
+            )}
           </>
         }
       />
-      <PendingDelivery runId={run.run_id} delivery={run.delivery} />
+      {!readOnly && <PendingDelivery runId={run.run_id} delivery={run.delivery} />}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
         <div className="xl:col-span-8 flex flex-col gap-6 min-w-0">
           {run.note ? (
             <NoteDocument note={run.note} runId={run.run_id} />
           ) : (
             <Empty title={run.status === 'failed' ? 'This week’s run failed' : 'No note composed yet'}>
-              <p>{run.failure ?? 'Compose the note from the Pipeline page.'}</p>
+              <p>{run.failure ?? (readOnly ? 'The note for this week has not been composed yet.' : 'Compose the note from the Pipeline page.')}</p>
               <Link to={link('/pipeline', { run: run.run_id })} className={cx(buttonClass('secondary'), 'mt-4')}>Open Pipeline</Link>
             </Empty>
           )}
@@ -116,7 +125,7 @@ function PulseView({ run }: { run: RunDetail }) {
           </Section>
         </aside>
       </div>
-      {delivering && <DeliverModal run={run} onClose={() => setDelivering(false)} />}
+      {delivering && !readOnly && <DeliverModal run={run} onClose={() => setDelivering(false)} />}
       {manualCopy && run.note && (
         <Modal
           wide

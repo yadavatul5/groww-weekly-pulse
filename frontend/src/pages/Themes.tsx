@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router';
 import type { ThemeDetail, ThemesView } from '../api';
 import { Bar, cx, Empty, ErrorState, focusRing, Loading, Page, PageHeader, Section, WeekSelect } from '../components/ui';
 import { capitalize, count, dateRange, longDate } from '../format';
-import { useApi, useStoredRun } from '../state';
+import { useApi, usePulse, useStoredRun } from '../state';
 import { NoRuns } from './WeeklyPulse';
 
 const COLUMNS: [string, boolean][] = [
@@ -13,6 +13,7 @@ const COLUMNS: [string, boolean][] = [
 
 export function Themes() {
   const stored = useStoredRun();
+  const { readOnly } = usePulse();
   const { data, error } = useApi<ThemesView>(stored ? `/runs/${stored.run_id}/themes` : null);
   const [params, setParams] = useSearchParams();
   if (!stored) return <NoRuns />;
@@ -29,7 +30,7 @@ export function Themes() {
         subtitle={`${data ? `${data.themes.length} ranked product themes · ` : ''}${count(stored.reviews)} English Play Store reviews (${dateRange(stored.window_start, stored.window_end)})`}
       />
       {error ? <ErrorState message={error} /> : !data ? <Loading /> : !selected ? (
-        <Empty title="No themes for this run">Run the analysis from the Pipeline page.</Empty>
+        <Empty title="No themes for this run">{readOnly ? 'No themes have been identified for this week yet.' : 'Run the analysis from the Pipeline page.'}</Empty>
       ) : (
         <>
           <Section id="ranked-themes" title="Ranked themes" description="Select a theme to see its details below." icon="leaderboard" flush>

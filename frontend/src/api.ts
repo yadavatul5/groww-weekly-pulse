@@ -9,7 +9,7 @@ export interface Delivery {
   pending_step: 'append_doc' | 'send_email' | 'agent' | null;
   doc_url: string | null;
   doc_label: string;
-  recipient: string;
+  recipient: string | null;
   subject: string;
   mode: 'mcp_client' | 'agent';
 }
@@ -51,6 +51,7 @@ export interface RunList {
   schedule: string;
   scheduler: Scheduler | null;
   runs: RunSummary[];
+  read_only?: boolean;
 }
 
 export interface Note {
@@ -152,7 +153,7 @@ export interface Settings {
   weeks: number;
   schedule: string;
   scheduler: Scheduler | null;
-  recipient: string;
+  recipient: string | null;
   doc_url: string | null;
   doc_label: string;
   mode: 'mcp_client' | 'agent';
@@ -171,13 +172,26 @@ export interface ImportResult {
   skipped: number;
 }
 
+let readOnly: boolean | null = null;
+
+export function setReadOnly(value: boolean) {
+  readOnly = value;
+}
+
+function unreachable() {
+  const local = readOnly === null ? ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) : !readOnly;
+  return local
+    ? 'Could not reach the Pulse server. Check that `pulse serve` is running.'
+    : 'Could not reach Groww Weekly Pulse. Check your connection and try again in a moment.';
+}
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`/api${path}`, init);
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') throw err;
-    throw new Error('Could not reach the Pulse server. Check that `pulse serve` is running.');
+    throw new Error(unreachable());
   }
   const body = await response.json().catch(() => null);
   if (!response.ok) {

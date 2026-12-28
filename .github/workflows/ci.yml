@@ -36,3 +36,31 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t groww-weekly-pulse .
+      - name: Check image contents
+        run: |
+          docker run --rm groww-weekly-pulse sh -ec '
+            gh release download --help | grep -q -- --output
+            test -f frontend/dist/index.html
+            test -f .github/workflows/weekly-pulse.yml
+            test ! -e .env
+            test ! -e data
+            test ! -e evals
+            python -c "
+          import importlib.util, sys
+          import pulse.cli, pulse.web.hosted, pulse.analysis.themes
+          for name in (\"torch\", \"sentence_transformers\", \"mcp\", \"google_play_scraper\"):
+              assert importlib.util.find_spec(name) is None, name
+          loaded = [m for m in sys.modules if m.startswith((\"pulse.deliver\", \"pulse.ingest\"))]
+          assert not loaded, loaded
+          "
+          '
+      - name: Refuse to start without credentials
+        run: |
+          if docker run --rm groww-weekly-pulse; then exit 1; fi

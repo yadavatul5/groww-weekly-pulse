@@ -1,6 +1,6 @@
 # Groww Weekly Pulse — Architecture
 
-> Companion to [`problemStatement.md`](./problemStatement.md). This document describes **how** the system is built: components, data flow, data model, guardrails, integrations, and the delivery plan.
+> Companion to [`problemStatement.md`](./problemStatement.md). This document describes **how** the system is built: components, data flow, data model, guardrails, integrations, the web app, and the delivery plan. Hosting the web app is covered in [`deployment-plan.md`](./deployment-plan.md).
 
 > **Scope: version 1 uses Play Store reviews only.** Apple's public customer-reviews RSS feed currently returns no entries, so App Store ingestion is deferred to version 2. The pipeline keeps a source-agnostic design (adapter interface, `source` column, quote attribution) so that iOS reviews can be added later without schema or pipeline changes.
 
@@ -15,12 +15,13 @@
 - Publish the pulse to **Google Docs** and email it through **Gmail**, both **through an MCP server only**.
 - Guarantee **no PII** in any artifact, and **never alter quote wording**.
 - Make runs **repeatable and idempotent**: re-running for the same week never duplicates delivered artifacts.
+- Provide a **web app** for reading past pulses, exploring themes, and running and delivering the pipeline by hand.
 
 ### Non-Goals
 - Scraping behind logins, or any automation that violates store ToS.
 - Writing a custom Google OAuth or REST client.
 - Emailing anyone other than the one configured recipient.
-- Real-time dashboards. The output is a weekly digest.
+- Real-time dashboards. The web app shows completed weekly runs.
 - App Store ingestion in version 1. It is deferred to version 2.
 
 ---
@@ -54,6 +55,7 @@ flowchart LR
     end
 
     LLM[[LLM provider]]
+    WEB[Web app<br/>React + Starlette API]
 
     PS --> ING
     AS -. version 2 .-> ING
@@ -66,6 +68,9 @@ flowchart LR
     QUOTE -.-> LLM
     ACT -.-> LLM
     COMP -.-> LLM
+    WEB <--> STORE
+    WEB -. starts stages .-> ING
+    WEB -. confirmed delivery .-> MCPC
 ```
 
 ### Layered view
@@ -77,8 +82,10 @@ flowchart LR
 | **Storage** | Persist reviews, runs, theme assignments, cached embeddings, and artifact IDs | `pulse/store/*` (SQLite) |
 | **Analysis** | Classify reviews into themes, rank themes, select quotes, generate actions | `pulse/analysis/*` |
 | **Composition** | Assemble the note and enforce guardrails | `pulse/compose/*` |
+| **Rendering** | Produce the Markdown note, Doc payload, and email payload | `pulse/render/*` |
 | **Delivery** | Append to the Google Doc and send the email via MCP | `pulse/deliver/*` |
 | **Orchestration** | CLI, config, stage orchestration, run manifest, shared state, scheduling | `pulse/cli.py`, `pulse/run.py`, `pulse/pipeline.py`, `pulse/state.py`, `.github/workflows/weekly-pulse.yml` |
+| **Web app** | Browse runs and themes, start pipeline jobs, deliver, import reviews | `frontend/`, `pulse/web/*` |
 
 ---
 
@@ -89,7 +96,7 @@ flowchart LR
 | Language | **Python 3.11+** (the system Python is 3.9, so install 3.11+ via `uv` or Homebrew) | Strongest ecosystem for NLP and data work; official MCP Python SDK |
 | Package manager | `uv` | Fast, reproducible lockfile |
 | Storage | **SQLite** | Zero-ops, file-based, enough for a few thousand reviews/week |
-| LLM access | Provider-agnostic interface (`LLMClient`), e.g. OpenAI / Anthropic / Gemini | Used only for quotes, actions, and note prose. Avoid lock-in; one switch in config |
+| LLM access | Provider-agnostic interface (`LLMClient`) with a **Groq** provider (`openai/gpt-oss-120b`) | Used only for quotes, actions, and note prose. Config accepts other provider names, but only Groq is implemented |
 | Theme classification | Fixed taxonomy in `config/themes.yaml`, scored with weighted keyword rules and embedding similarity | No LLM tokens, deterministic results, and stable labels across weeks |
 | Embeddings | `sentence-transformers` (local English model, e.g. `all-MiniLM-L6-v2`) | Catches paraphrases that keyword rules miss; runs offline after the first model download. Linux installs use the CPU-only PyTorch build |
 | Scheduling | **GitHub Actions** (`.github/workflows/weekly-pulse.yml`) | Runs unattended every week without a local machine being on |
@@ -98,7 +105,9 @@ flowchart LR
 | MCP | Official **`mcp` Python SDK** (client role, Streamable HTTP transport) | Required MCP-first integration |
 | Templating | `jinja2` | Markdown/Doc/email templates |
 | CLI | `typer` | `pulse run`, `pulse ingest`, `pulse preview`, … |
-| Testing | `pytest`, `pytest-recording`/fixtures | Offline, deterministic tests |
+| Web API | **Starlette** on `uvicorn` | Small async API that also serves the built frontend |
+| Frontend | **React 19**, TypeScript, Vite, React Router, Tailwind CSS | Single-page app built to static files |
+| Testing | `pytest`, `pytest-cov`, recorded fixtures | Offline, deterministic tests |
 
 ---
 
@@ -111,35 +120,37 @@ Each source is an adapter that implements one interface:
 ```python
 class ReviewSource(Protocol):
     name: str                                   # "play_store" | "app_store" | "file_import"
-    def fetch(self, since: date, until: date) -> Iterable[RawReview]: ...
+    def fetch(self, since: date, until: date) -> SourceResult: ...  # reviews, status, error, earliest_date
 ```
 
 | Adapter | Source | Notes |
 |---|---|---|
-| `PlayStoreSource` | Public Play Store review listing for `com.nextbillion.groww` (`hl=en_IN`, `gl=in`) | Uses publicly visible, unauthenticated review data only (e.g. via the `google-play-scraper` library). Sorted by newest, paginated until `since` is reached. **Before production use, confirm this complies with Play's ToS; otherwise switch to `FileImportSource`.** |
+| `PlayStoreSource` | Public Play Store review listing for `com.nextbillion.groww` (`lang=en`, `country=in`) | Uses publicly visible, unauthenticated review data only, through the `google-play-scraper` library. Sorted by newest, paginated until `since` is reached. **Before production use, confirm this complies with Play's ToS; otherwise switch to `FileImportSource`.** |
 | `AppStoreSource` (**version 2, deferred**) | Apple's public customer-reviews RSS JSON feed for Groww (app ID `1404871703`, [listing](https://apps.apple.com/in/app/groww-stocks-mutual-fund-ipo/id1404871703)): `https://itunes.apple.com/in/rss/customerreviews/page={1..10}/id=1404871703/sortby=mostrecent/json` | No login. Capped at about 500 most recent reviews per country (`in` storefront). **As of 27 Dec 2026 the feed returns valid JSON with zero entries, for Groww and for other apps such as Facebook (US), so it may be degraded or deprecated.** When built, the adapter must treat an empty feed as a `partial` source rather than "no reviews", and `FileImportSource` is the fallback for iOS reviews. Not built in version 1. |
-| `FileImportSource` | CSV/JSON files dropped into `data/imports/` | **Compliance fallback**: any official or manual public export. A column-mapping config handles different export formats. |
+| `FileImportSource` | CSV, JSON, or JSONL files in `data/imports/`, or uploaded in the web app | **Compliance fallback**: any official or manual public export. `ingest.file_import.columns` maps export columns to fields. |
 
 **Fields captured** (whatever the source provides): `source`, `source_review_id`, `rating`, `title`, `text`, `date`, `app_version`, `language`.
 **Fields deliberately dropped at the adapter boundary:** reviewer name, avatar URL, user ID, device info, developer reply author. They are never written to disk.
 
 Resilience:
-- Exponential backoff with jitter, plus a max-pages guard.
-- Polite rate limiting, a configurable delay between pages.
+- Exponential backoff with jitter (4 attempts), plus a max-pages guard (100 pages of 200).
+- Polite rate limiting, a configurable delay between pages (1 second).
 - Each adapter fails independently. A run proceeds if at least one source succeeds, and the manifest records which sources were partial.
 
 ### 4.2 Processing (`pulse/process/`)
 
-Steps run in order on every `RawReview`:
+`pulse/process/pipeline.py` applies these steps to every `RawReview`:
 
-1. **Normalize**: Unicode NFC, collapse whitespace, strip zero-width characters, remove emoji, and keep the original casing and punctuation (quotes must stay verbatim to the stored text).
-2. **Length filter**: Discard reviews with fewer than 8 words, counted after emoji removal. The `word_count` of each kept review is stored.
-3. **Language filter**: Keep English reviews only (configurable). Discard every other language, including Hinglish and other languages written in Latin script. Detect language with `langdetect` plus a Hinglish word list.
-4. **PII scrub** (`pii.py`):
+1. **Window filter**: Keep reviews where `date ∈ [window_end − window_weeks, window_end]`, with `window_weeks` defaulting to 12 (minimum 8).
+2. **Normalize**: Unicode NFC, collapse whitespace, strip zero-width characters, remove emoji, and keep the original casing and punctuation (quotes must stay verbatim to the stored text).
+3. **Length filter** (`language.py`): Discard reviews with fewer than 8 words, counted after emoji removal. Reviews with no rating or no text are also dropped. The `word_count` of each kept review is stored.
+4. **Language filter** (`language.py`): Keep English reviews only (configurable). Discard every other language, including Hinglish and other languages written in Latin script. Detect language with `langdetect` plus a Hinglish word list.
+5. **PII scrub** (`pii.py`):
    - Regex detectors: emails, Indian phone numbers (`(\+91[\-\s]?)?[6-9]\d{9}`), PAN (`[A-Z]{5}\d{4}[A-Z]`), Aadhaar (`\d{4}\s?\d{4}\s?\d{4}`), UPI IDs (`[\w.\-]+@[a-z]{2,}`), demat/account/order/ticket numbers (long digit runs of 8 or more), URLs.
    - Each review gets a `pii_flag`. **Flagged reviews still count toward themes, but they are never eligible as quotes.** This avoids editing a quote's wording to redact it.
-5. **Deduplicate**: `review_key = sha256(source + source_review_id)`; near-duplicate text (e.g. spam) is detected via normalized-text hash.
-6. **Window filter**: Keep reviews where `date ∈ [run_date − window_weeks, run_date]`, with `window_weeks` defaulting to 12 (minimum 8).
+6. **Deduplicate**: `review_key = sha256(source|source_review_id)`; near-duplicate text (e.g. spam) is detected via normalized-text hash.
+
+Each ingest also re-checks stored reviews in the window and removes any that no longer pass the length or language filter.
 
 ### 4.3 Storage (`pulse/store/`): SQLite schema
 
@@ -195,7 +206,9 @@ CREATE TABLE llm_usage (
 );
 ```
 
-Retention: `pulse prune` deletes reviews, their embeddings and assignments, `out/` folders, and logs older than 16 weeks. Each scheduled run applies it. `runs` and `themes` rows are kept as delivery history.
+The schema is created by `pulse/store/schema.sql` and upgraded by the numbered migrations in `pulse/store/db.py` (currently version 4).
+
+Retention: `pulse prune` deletes reviews, their embeddings and assignments, `out/` folders, and logs older than 16 weeks, and `llm_usage` rows older than two days. Each scheduled run applies it. `runs` and `themes` rows are kept as delivery history, and the output of a run with a pending delivery step is kept.
 
 The authoritative copy of the database, `out/`, and `logs/` is the shared state stored in the GitHub repository (see Scheduling in §5).
 
@@ -264,7 +277,7 @@ recency(t)      = share of reviews in t from the last 14 days
 score(t)        = 0.5·volume_share + 0.3·neg_share + 0.2·recency
 ```
 
-The same formula first selects the (at most) 7 themes kept for the run, and is then recomputed on those themes after reassignment. The top 3 themes by `score` go into the pulse. The weights are configurable. Week-over-week deltas in `volume_share` are stored in `themes.share_delta` for an optional trend arrow (▲▼).
+The same formula first selects the (at most) 7 themes kept for the run, and is then recomputed on those themes after reassignment. The top 3 themes by `score` go into the pulse. The weights are configurable. Week-over-week deltas in `volume_share` are stored in `themes.share_delta` and shown as a trend arrow: ▲ or ▼ for a change of at least 0.5 percentage points, otherwise ▶.
 
 #### 4.4.3 Quote selection: verbatim-safe by construction
 
@@ -274,7 +287,7 @@ Before quotes are chosen, `topics.py` finds each top theme's **focus topic**: th
 2. **Scoring**: High theme confidence, specificity (mentions a concrete feature or flow), rating representative of the theme, and preference for the last 14 days. Reviews that describe a concrete problem or request are preferred, including complaints inside 4–5★ reviews. Candidates about the focus topic come first. In a mostly negative theme, 1–3★ reviews are used when at least four cover the focus topic.
 3. **LLM pick**: The LLM sees the top ~10 candidates per theme as `{candidate_id, text}`. It returns a `candidate_id` plus `start`/`end` character offsets for an optional **contiguous** excerpt. It never returns free text.
 4. **Extraction**: The quote is sliced from the stored text in code (`text[start:end]`), so the LLM cannot introduce new wording. Trimming at sentence boundaries is allowed and an ellipsis is added only at cut points.
-5. **Re-check**: The PII scrub runs again on the excerpt. Usernames and metadata are never attached; the attribution is limited to `— Play Store, ★2` style.
+5. **Re-check**: The PII scrub runs again on the excerpt. Usernames and metadata are never attached; the attribution is limited to `— Play Store, ★2` style. Imported reviews are attributed to Play Store.
 
 The result is **one quote per top theme**, three in total.
 
@@ -286,15 +299,15 @@ The result is **one quote per top theme**, three in total.
 
 ### 4.5 Composition (`pulse/compose/`)
 
-The note is a **pydantic model**, not free text:
+The note is a **pydantic model**:
 
 ```python
 class PulseNote(BaseModel):
     week_label: str                      # "Week of 21–27 Dec 2026"
-    period: str                          # "Reviews analysed: 5 Oct – 27 Dec 2026 (n=1,842)"
-    themes: conlist(ThemeLine, min_length=3, max_length=3)
-    quotes: conlist(Quote, min_length=3, max_length=3)
-    actions: conlist(Action, min_length=3, max_length=3)
+    period: str                          # "Reviews analysed: 4 Oct – 27 Dec 2026 · n=1,397 · …"
+    themes: list[ThemeLine] = Field(min_length=3, max_length=3)
+    quotes: list[Quote] = Field(min_length=3, max_length=3)
+    actions: list[Action] = Field(min_length=3, max_length=3)
 
 class ThemeLine(BaseModel):
     label: str; share_pct: int; trend: Literal["up","down","flat"] | None; one_liner: str
@@ -310,15 +323,15 @@ The LLM writes only the short prose fields (`one_liner`, action `detail`). Numbe
 
 Every check must pass before anything is delivered:
 
-| # | Check | Failure handling |
-|---|---|---|
-| 1 | Exactly 3 themes, 3 quotes, and 3 actions | Re-compose |
-| 2 | Rendered note is **250 words or fewer** (quotes included) | Re-compose with "shorten by N words" feedback |
-| 3 | Every quote is an **exact substring** of its source review's stored text | Re-select the quote (should be impossible by construction; this is defense in depth) |
-| 4 | **No PII** anywhere in the rendered note, doc body, or email (regex detectors; reviews whose text contains the reviewer's own display name were already flagged at ingestion and are never quoted) | Hard fail and drop the offending quote |
-| 5 | Every action references one of the top 3 themes | Re-generate actions |
-| 6 | Theme count ≤ 7 in the run | Hard fail (bug) |
-| 7 | No unsupported numbers: every percentage in the text matches the computed stats | Re-compose |
+| # | Name | Check | Failure handling |
+|---|---|---|---|
+| 1 | `counts` | Exactly 3 themes, 3 quotes, and 3 actions | Re-compose |
+| 2 | `word_count` | Rendered note is **250 words or fewer** (quotes included) | Shrink the prose budget, trim quotes at boundaries, and re-compose with feedback |
+| 3 | `verbatim_quotes` | Every quote is an **exact substring** of its source review's stored text and comes from the theme it illustrates | Replace the quote with the next candidate |
+| 4 | `no_pii` | **No PII** anywhere in the rendered note, doc body, or email (regex detectors; reviews whose text contains the reviewer's own display name were already flagged at ingestion and are never quoted) | Replace the offending quote and re-compose |
+| 5 | `action_themes` | Every action references one of the top 3 themes | Re-generate actions |
+| 6 | `theme_count` | Theme count ≤ 7 in the run | Hard fail (bug) |
+| 7 | `numbers` | Theme order, shares, the header count, and every percentage or count in the prose match the computed stats. Figures inside quotes are left as written | Re-compose |
 
 Composition is capped at 3 attempts in total. If validation still fails, the run is marked `failed`, nothing is delivered, and a local `out/<run_id>/failure.md` explains why.
 
@@ -347,9 +360,9 @@ Reviews analysed: 5 Oct – 27 Dec 2026 · n=1,842 · English Play Store reviews
 > "…verbatim excerpt…" — Play Store, ★2
 
 ## Three actions
-1. **…** — … (Withdrawals)
-2. **…** — … (Performance)
-3. **…** — … (Support)
+1. **…** — … (Money movement & account access)
+2. **…** — … (App performance & reliability)
+3. **…** — … (Customer support)
 ```
 
 ### 4.8 Delivery via MCP (`pulse/deliver/`)
@@ -407,11 +420,82 @@ operations:
 - **Unknown outcomes**: Each step is recorded in `pending_step` before the call. A timeout or `UNKNOWN_OUTCOME` leaves it set, and delivery stays blocked until `pulse deliver --resolve done|retry`.
 - **Durable checkpoints**: When shared state is in use, `pending_step` is uploaded to GitHub before each MCP call. If that upload fails, the call is not made. A runner that dies mid-delivery therefore leaves the step pending instead of sending it twice.
 - **Safety**: Only `send_email` may map a send tool. Email goes to the single address in `delivery.email_to`, and the server's `ALLOWED_RECIPIENTS` and `ALLOWED_DOC_IDS` limit what it can reach.
-- **Doc organization**: One running document (`delivery.document`), with each week appended at the end.
+- **Doc organization**: One running document (`delivery.document`), with each week appended at the end. A `tab` parameter in the Doc URL selects the tab.
+- **Consistency**: The hash of the appended note is stored in `delivered_hash`. If the note changes before the email goes out, delivery stops.
 
 #### Alternative: agent-driven delivery
 
 With `delivery.mode: agent`, the pipeline emits `out/<run_id>/delivery_request.json` and an MCP-capable agent (e.g. Cursor) makes the calls. `pulse deliver --resolve done|doc-only|retry` then records the result.
+
+### 4.9 Web App (`frontend/`, `pulse/web/`)
+
+The web app is a single-page React application served by the same Python process that runs the pipeline. `pulse serve` starts it at `http://127.0.0.1:8000`.
+
+```mermaid
+flowchart LR
+    B[Browser<br/>React SPA] -->|/api| M[LocalOnly middleware]
+    M --> A[app.py<br/>routes]
+    A --> V[views.py<br/>read-only views]
+    A --> J[jobs.py<br/>background pipeline job]
+    A --> DL[deliver.py]
+    A --> ST[state.py]
+    V --> DB[(SQLite + out/)]
+    J --> DB
+```
+
+#### Pages
+
+| Route | Page | Contents |
+|---|---|---|
+| `/` | Weekly Pulse | The note for the selected week, summary stats and rating split, validation results and word count, delivery status, copy note, and **Deliver pulse** |
+| `/themes` | Themes | All ranked themes, the "Other" count and its emerging terms, and a detail panel with the focus issue, weekly volume, and up to 12 anonymous reviews |
+| `/history` | History | Weekly share of the top 3 themes across the latest window, and a table of past runs |
+| `/pipeline` | Pipeline | Status of the four stages, run, resume, dry run, delivery, resolving an unclear delivery step, and system health |
+| `/settings` | Settings | Sources, CSV/JSON import, analysis window, schedule, **Sync from GitHub**, delivery targets, and retention |
+
+The selected week is kept in the `run` query parameter and the selected theme in `theme`, so views can be linked and reloaded. `PulseProvider` in `frontend/src/state.tsx` holds the run list and the active job, and polls the job every 1.5 seconds while it runs.
+
+#### API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/runs` | Run list, current week, and schedule |
+| GET | `/api/runs/{run_id}` | Note, stats, validation, delivery status |
+| GET | `/api/runs/{run_id}/themes` | Ranked themes and "Other" |
+| GET | `/api/runs/{run_id}/themes/{theme_id}` | Theme detail and sample reviews |
+| GET | `/api/runs/{run_id}/trends` | Weekly share of the top 3 themes |
+| GET | `/api/runs/{run_id}/pipeline` | Stage status and the active job |
+| GET | `/api/runs/{run_id}/dry-run` | Remaining stages and the MCP calls that would be made |
+| POST | `/api/runs/{run_id}/deliver` | Deliver the note |
+| POST | `/api/runs/{run_id}/resolve` | Settle an unclear delivery step (`done`, `retry`, `doc-only`) |
+| GET, POST | `/api/jobs` | Read the active job, or start one (`run` or `resume`) |
+| GET | `/api/health` | Config, database, and LLM checks |
+| GET | `/api/health/delivery` | Delivery target and MCP server check |
+| GET, PUT | `/api/settings` | Read settings, or change `window.weeks` (8–12) |
+| POST | `/api/import?filename=…` | Import a CSV, JSON, or JSONL export up to 20 MB |
+| POST | `/api/state/pull` | Replace local data with the shared snapshot |
+
+Every other path serves `frontend/dist`, falling back to `index.html` for client-side routes.
+
+#### Behavior
+
+- **Jobs:** `JobRunner` runs ingest, analyze, and compose in one background thread. A job never delivers. Delivery is a separate, confirmed action.
+- **One writer:** Jobs, delivery, resolution, imports, settings changes, and state syncs share one lock. A second write gets `409`.
+- **Delivered weeks:** A week that has started delivery cannot be re-run from the app.
+- **Validation:** The stored note is re-validated whenever it is shown, and **Deliver pulse** is enabled only for a validated note with no pending step.
+- **Differences from `pulse run`:** Web jobs call the stages directly. They record progress in `runs.manifest_json` but do not write `out/<run_id>/manifest.json`, `logs/<run_id>.jsonl`, or the `evals` scorecard, and they do not apply the 8-week coverage check.
+- **Settings:** Changing the window edits `config/pulse.yaml` locally. The recipient and Doc are read-only in the app.
+- **Design:** The UI follows the Stitch mockups and design system in `stitch_groww_weekly_pulse_app/`. Inter and Material Symbols are bundled, so the app loads no external assets.
+
+#### Access and privacy
+
+- The server listens on `127.0.0.1` only and accepts only local `Host` headers.
+- Writes need the `x-pulse-client: 1` header and a local `Origin`.
+- Responses carry `X-Content-Type-Options: nosniff` and `X-Frame-Options: DENY`, and API responses are not cached.
+- `views.py` never returns review keys, message IDs, or secrets. Sample reviews exclude PII-flagged reviews, and errors are PII-masked.
+- Uploaded exports are read from a temporary directory that is deleted after import.
+
+The app has no login. Hosting it requires the changes in [`deployment-plan.md`](./deployment-plan.md).
 
 ---
 
@@ -424,22 +508,24 @@ With `delivery.mode: agent`, the pipeline emits `out/<run_id>/delivery_request.j
 | `pulse ingest [--since --until]` | Fetch and import reviews, then normalize, scrub, and store them |
 | `pulse analyze --run 2026-W52` | Local theme classification, selection of ≤7 themes, ranking. The window ends today for the current week and on that week's Sunday for earlier weeks; a re-run reuses the stored window |
 | `pulse compose --run 2026-W52` | Quotes, actions, note, validation, and local render |
-| `pulse deliver --run 2026-W52` | Append to the Doc and send the email via MCP |
+| `pulse deliver --run 2026-W52 [--dry-run] [--resolve done\|retry\|doc-only]` | Append to the Doc and send the email via MCP, or settle an unclear step |
 | `pulse run [--run …] [--dry-run] [--resolve done\|retry]` | All of the above for the last completed ISO week, resuming from the last completed stage |
 | `pulse preview --run …` | Print the rendered note and word count without delivering |
-| `pulse serve` | Serve the local web app |
+| `pulse serve [--port 8000]` | Serve the local web app |
 | `pulse doctor` | Check config, LLM key, and MCP servers and tools |
 | `pulse prune` | Apply the retention policy |
-| `pulse state pull\|push\|status` | Sync local data with the shared GitHub state |
+| `pulse state pull\|push\|status` | Sync local data with the shared GitHub state. `push` accepts `--init` and `--force` |
+| `pulse eval --phase <0-4> [--runs N]` | Run a phase's evaluation and write a report |
 
 Every stage is idempotent and keyed by `run_id`, so a failed stage can be resumed. Commands that take `--run` default to the last completed ISO week.
 
 ### `pulse run`
 
-- **Resume:** A delivered week is skipped. A validated note goes straight to delivery. A consistent analysis goes to compose. A recorded ingest goes to analyze.
+- **Resume:** A delivered week is skipped. A validated note, or a week whose delivery has started, goes straight to delivery. A consistent analysis goes to compose. A recorded ingest goes to analyze.
 - **Ingest checks:** The run fails if no source succeeds, no reviews are fetched, or stored reviews cover fewer than 8 ISO weeks. A partial source is recorded and flagged in the manifest.
 - **Failure:** The run stops, writes `out/<run_id>/failure.md`, and exits non-zero. Ingest, analyze, and compose failures mark the run `failed`. A delivery failure leaves it `validated`, so the next run only retries delivery.
 - **Dry run:** `--dry-run` builds and validates the note and reports the MCP calls without making them.
+- **Shared state:** A local `pulse run` without `--dry-run` holds the shared state for the whole run and saves it afterwards.
 
 ### Configuration (`config/pulse.yaml`)
 
@@ -450,6 +536,10 @@ app:
   country: in
   sources: [play_store]        # version 2: [play_store, app_store]
   languages: [en]
+ingest:
+  play_store: { lang: en, page_size: 200, max_pages: 100, page_delay_seconds: 1.0,
+                max_attempts: 4, backoff_seconds: 2.0 }
+  file_import: { directory: data/imports, source: file_import, columns: {…} }
 window:
   weeks: 12            # 8–12 allowed
   week_start: monday
@@ -475,6 +565,9 @@ llm:
   temperature: 0.5
   reasoning_effort: low
   max_output_tokens: 1500
+  max_attempts: 4
+  backoff_seconds: 2.0
+  timeout_seconds: 60
   limits: { requests_per_minute: 30, requests_per_day: 1000,
             tokens_per_minute: 8000, tokens_per_day: 200000 }
 delivery:
@@ -483,7 +576,7 @@ delivery:
   mode: mcp_client      # mcp_client | agent
 ```
 
-Secrets (the LLM API key and `MCP_AUTH_TOKEN`) come from environment variables or `.env`, which is git-ignored. On GitHub Actions they are repository secrets. **No Google credentials live in this project.** They belong to the MCP servers.
+Unknown config keys are rejected. `PULSE_ROOT` overrides the project root. Secrets (the LLM API key and `MCP_AUTH_TOKEN`) come from environment variables or `.env`, which is git-ignored. On GitHub Actions they are repository secrets. **No Google credentials live in this project.** They belong to the MCP servers.
 
 ### Scheduling
 
@@ -516,6 +609,9 @@ Actions runners start empty, so the database, `out/`, and `logs/` are packed int
 - A missing snapshot stops the run. State is created once with `pulse state push --init`.
 - State is only read from or written to a private repository.
 - A `lock.json` asset prevents two processes from delivering at once and expires after two hours.
+- Access goes through the `gh` CLI. The repository is taken from the checkout's `origin` remote, or from `GITHUB_REPOSITORY` on Actions.
+- Restored snapshots may contain only `data/pulse.db`, `out/`, and `logs/`, and the database must pass an integrity check.
+- `data/.state-base` records which snapshot the local data came from.
 
 #### Local use alongside the scheduler
 
@@ -524,17 +620,22 @@ Actions runners start empty, so the database, `out/`, and `logs/` are packed int
 - Local ingest, analysis, and composition stay local until a delivery or `pulse state push` uploads them.
 - Changes to `config/` reach the scheduler only after they are pushed to `main`.
 
+### Hosting (planned)
+
+A read-only version of the web app is planned on a free Render web service. It downloads the latest GitHub snapshot on startup. GitHub Actions remains responsible for running and delivering the pipeline. See [`deployment-plan.md`](./deployment-plan.md).
+
 ---
 
 ## 6. Run Manifest and Observability
 
-Each run writes `out/<run_id>/manifest.json`:
+Each stage records its results in `runs.manifest_json`. `pulse run` copies that record to `out/<run_id>/manifest.json`:
 
 ```json
 {
   "run_id": "2026-W52",
   "window": {"start": "2026-10-05", "end": "2026-12-27"},
-  "sources": {"play_store": {"fetched": 1842, "status": "ok"}},
+  "sources": {"play_store": {"fetched": 1842, "status": "ok", "earliest_date": "2026-10-05"}},
+  "ingest": {"status": "ok", "fetched": 1842, "duplicates": 32},
   "counts": {"after_dedupe": 1810, "pii_flagged": 41, "classified": 1798, "other": 212},
   "themes": [{"label": "Money movement & account access", "count": 520, "score": 0.41}],
   "analysis": {"taxonomy_version": "v1", "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"},
@@ -562,6 +663,7 @@ Each run writes `out/<run_id>/manifest.json`:
 | ToS violations | Public, unauthenticated sources only, with rate limiting. `FileImportSource` is the compliant fallback. |
 | Credential handling | Google auth lives only inside the MCP servers. The project stores no Google tokens. |
 | Shared state exposure | Snapshots can contain PII-flagged review text, so they are stored only in a private GitHub repository and pruned after 16 weeks. |
+| Web app exposure | The server is local-only, rejects foreign hosts and origins, and omits review keys, secrets, and PII-flagged reviews from its responses. |
 | Accidental or duplicate email | One configured recipient, at most one send per run, and no automatic retries. The server also enforces `ALLOWED_RECIPIENTS`. |
 | Data sent to the LLM | Theme classification sends nothing. For quotes, actions, and note prose, only review text (with detected PII spans replaced by `[redacted]` in the copy sent) and ratings are sent, never metadata. A provider with no-training-on-API-data terms is preferred. |
 
@@ -579,7 +681,8 @@ Groww Weekly Pulse/
 │   ├── problemStatement.md
 │   ├── architecture.md
 │   ├── implementation-plan.md
-│   └── eval.md
+│   ├── eval.md
+│   └── deployment-plan.md     # hosting the web app on Render
 ├── evals/                     # frozen datasets and evaluation reports
 ├── config/
 │   ├── pulse.yaml
@@ -592,24 +695,32 @@ Groww Weekly Pulse/
 │   ├── pipeline.py            # `pulse run`: orchestration, manifest, logs
 │   ├── state.py               # shared state on GitHub
 │   ├── retention.py           # `pulse prune`
-│   ├── web/                   # API for the web app
+│   ├── doctor.py              # `pulse doctor` checks
+│   ├── web/
+│   │   ├── app.py             # Starlette routes, middleware, static files
+│   │   ├── views.py           # read-only views for the frontend
+│   │   └── jobs.py            # background pipeline jobs
 │   ├── evaluation*.py         # `pulse eval --phase <n>` checks and reports
 │   ├── config.py              # pydantic settings
 │   ├── models.py              # RawReview, Review, Theme, PulseNote, …
 │   ├── ingest/
-│   │   ├── base.py            # ReviewSource protocol
+│   │   ├── base.py            # ReviewSource protocol, name-in-text check
+│   │   ├── pipeline.py        # runs every source and stores the result
 │   │   ├── play_store.py
-│   │   ├── app_store.py       # version 2
+│   │   ├── app_store.py       # version 2 (not built)
 │   │   └── file_import.py
 │   ├── process/
+│   │   ├── pipeline.py        # applies the processing steps
 │   │   ├── normalize.py
+│   │   ├── language.py        # length and language filters
 │   │   ├── pii.py
 │   │   ├── dedupe.py
 │   │   └── window.py
 │   ├── store/
-│   │   ├── db.py
+│   │   ├── db.py              # connections and migrations
 │   │   ├── reviews.py
 │   │   ├── themes.py          # runs, themes, assignments
+│   │   ├── delivery.py        # delivery state per run
 │   │   └── schema.sql
 │   ├── analysis/
 │   │   ├── embed.py
@@ -633,16 +744,26 @@ Groww Weekly Pulse/
 │   │   ├── client.py          # provider-agnostic interface
 │   │   ├── limits.py          # persistent request and token limits
 │   │   └── providers/groq.py
-│   └── prompts/
+│   └── prompts/               # v1 prompts are kept for history
 │       ├── pick_quotes.v2.md
 │       ├── actions.v2.md
 │       └── compose.v2.md
 ├── data/
 │   ├── imports/               # manual CSV/JSON exports (git-ignored)
+│   ├── backup/                # previous local data after a state pull
 │   └── pulse.db               # SQLite (git-ignored)
-├── out/<run_id>/              # pulse.md, manifest.json, failure.md
+├── out/<run_id>/              # pulse.md, note.json, doc.json, email.txt, manifest.json, failure.md
 ├── logs/<run_id>.jsonl        # structured run logs (git-ignored)
-├── frontend/                  # React web app
+├── frontend/
+│   ├── src/
+│   │   ├── main.tsx           # routes
+│   │   ├── api.ts             # typed API client
+│   │   ├── state.tsx          # run selection and job polling
+│   │   ├── pages/             # WeeklyPulse, Themes, History, Pipeline, Settings
+│   │   └── components/        # Layout, DeliverModal, shared UI
+│   ├── dist/                  # build output (git-ignored)
+│   └── vite.config.ts         # dev server proxies /api to port 8000
+├── stitch_groww_weekly_pulse_app/  # UI mockups and design system
 ├── tests/
 │   ├── fixtures/              # anonymized sample reviews
 │   ├── test_pii.py
@@ -652,9 +773,11 @@ Groww Weekly Pulse/
 │   ├── test_rank.py
 │   ├── test_deliver_mcp.py    # fake MCP server
 │   ├── test_pipeline.py       # end-to-end `pulse run`, resume, retention
-│   └── test_state.py          # shared state and delivery checkpoints
+│   ├── test_state.py          # shared state and delivery checkpoints
+│   └── test_web.py            # web API
 ├── .env.example
 ├── pyproject.toml
+├── uv.lock
 └── README.md
 ```
 
@@ -671,6 +794,8 @@ Groww Weekly Pulse/
 | Delivery | MCP adapter mapping, at-most-once delivery, partial failures and unknown outcomes | An in-process **fake MCP server** exposing `append_to_google_doc` and `send_email` |
 | End-to-end | `pulse run` on a fixture dataset with delivery in `--dry-run` mode | Asserts that `pulse.md` passes all validators and the manifest is complete |
 | Shared state | Snapshot round trips, locking, stale local data, delivery checkpoints | An in-memory stand-in for the GitHub release |
+| Web API | Views, jobs, delivery, imports, settings, request filtering | `tests/test_web.py` with Starlette's test client |
+| Frontend | Types and build | `npm run build` in CI, plus manual checks in the browser |
 | CI | Lint, tests, and the frontend build on every push to `main` and every pull request | `.github/workflows/ci.yml` |
 
 ---
@@ -685,6 +810,8 @@ Groww Weekly Pulse/
 | **3. Note** | LLM client, quote selection (offset-based), actions, composer, validator, local render | `pulse preview` produces a valid note of 250 words or fewer |
 | **4. Delivery** | Connect to `email-docs-mcp`, adapter mapping, at-most-once delivery | The pulse is appended to the Google Doc and an email (to self) contains the note and a link |
 | **5. Hardening** | Tests, retries, manifest, retention, GitHub Actions schedule | Weekly unattended run, failures produce `failure.md` and no partial delivery |
+| **5A. Web app** | React frontend and Starlette API for browsing, running, and delivering pulses | Every page works on real data and the API exposes no review keys or PII |
+| **5B. Deployment (planned)** | Host a read-only web app on Render's free tier | The hosted app shows the latest shared state and accepts no writes |
 | **6. App Store (version 2)** | `AppStoreSource` (RSS feed if it returns data, otherwise `FileImportSource` with an iOS column mapping), enable `app_store` in `sources` | Pulse covers both stores, and the manifest reports counts per store |
 
 ---
@@ -705,6 +832,7 @@ Groww Weekly Pulse/
 | Play Store limits requests from GitHub's servers | Scheduled ingest fails | The run fails before delivery and GitHub reports the failed workflow. Fall back to `FileImportSource` |
 | A runner dies during delivery | Outcome unknown | The pending step was checkpointed first, so the next run stops until it is resolved |
 | Local and scheduled copies diverge | Duplicate delivery | Local delivery must start from the latest snapshot and holds the shared lock |
+| The hosted web app is public | Anyone with the URL can read it | The hosted app is read-only and hides the recipient and Doc link (see `deployment-plan.md`) |
 | GitHub delays a scheduled job | The pulse arrives after 09:00 | Accepted for a weekly digest |
 | Hinglish or code-mixed reviews slip past the language filter | Weaker classification | Hinglish word list alongside `langdetect`; reviews that remain and match no theme go to "Other" |
 
@@ -722,3 +850,5 @@ Resolved:
 - The LLM is **Groq `openai/gpt-oss-120b`**, limited to 30 RPM, 1K RPD, 8K TPM, and 200K TPD.
 - The theme limit is **7**, so every candidate theme, including Feature requests & usability, can be kept.
 - Scheduling runs on **GitHub Actions** every Monday at 09:00 IST, covering the week that just ended.
+- The web app is a React single-page app served by a Starlette API in the same process.
+- Hosting is planned on **Render**, with GitHub Actions kept as the scheduler.

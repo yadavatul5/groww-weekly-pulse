@@ -4,36 +4,34 @@
 
 **Scope:** Version 1 uses **Play Store reviews only** (`com.nextbillion.groww`). App Store ingestion is version 2 (Phase 6).
 
+**Status (28 Dec 2026):** Phases 0–4 and the web app (5A) are built. Phase 5 is built apart from its evaluation command and the two scheduled deliveries. Deployment (5B) and App Store (6) are still to do.
+
 ---
 
 ## Phase Overview
 
-| Phase | Name | Goal | Depends on | Rough effort |
-|---|---|---|---|---|
-| 0 | Setup & foundations | Repo skeleton, toolchain, config, database, `pulse doctor` | — | 0.5 day |
-| 1 | Ingestion & processing | 8–12 weeks of clean, PII-safe Play Store reviews in SQLite | 0 | 1.5 days |
-| 2 | Theme analysis | ≤7 themes, every review classified, top 3 ranked | 1 | 2 days |
-| 3 | Pulse composition | Valid one-page note (≤250 words, 3 themes / 3 quotes / 3 actions) rendered locally | 2 | 2 days |
-| 4 | MCP delivery | Pulse appended to a Google Doc and emailed via `email-docs-mcp` | 3 | 1.5 days |
-| 5 | Hardening & scheduling | Tests, retries, manifest, retention, weekly GitHub Actions schedule | 4 | 1.5 days |
-| 6 | App Store (version 2) | iOS reviews included in the pulse | 5 | 1 day |
+| Phase | Name | Goal | Depends on | Rough effort | Status |
+|---|---|---|---|---|---|
+| 0 | Setup & foundations | Repo skeleton, toolchain, config, database, `pulse doctor` | — | 0.5 day | Built |
+| 1 | Ingestion & processing | 8–12 weeks of clean, PII-safe Play Store reviews in SQLite | 0 | 1.5 days | Built |
+| 2 | Theme analysis | ≤7 themes, every review classified, top 3 ranked | 1 | 2 days | Built |
+| 3 | Pulse composition | Valid one-page note (≤250 words, 3 themes / 3 quotes / 3 actions) rendered locally | 2 | 2 days | Built |
+| 4 | MCP delivery | Pulse appended to a Google Doc and emailed via `email-docs-mcp` | 3 | 1.5 days | Built |
+| 5 | Hardening & scheduling | Tests, retries, manifest, retention, weekly GitHub Actions schedule | 4 | 1.5 days | In progress |
+| 5A | Web app | Browse, run, and deliver pulses from a local web app | 4 | 1.5 days | Built |
+| 5B | Deployment | Host a read-only web app on Render's free tier | 5, 5A | 1 day | Planned |
+| 6 | App Store (version 2) | iOS reviews included in the pulse | 5 | 1 day | Planned |
 
-**Version 1 is done when Phases 0–5 are complete.** The critical path is 0 → 1 → 2 → 3 → 4 → 5. Phase 4's MCP server, `email-docs-mcp`, is already deployed.
+**Version 1 is done when Phases 0–5 are complete.** Phases 5A and 5B add the web app on top of that pipeline. The critical path is 0 → 1 → 2 → 3 → 4 → 5. Phase 4's MCP server, `email-docs-mcp`, is already deployed.
 
 ```mermaid
-gantt
-    title Groww Weekly Pulse — build order
-    dateFormat  YYYY-MM-DD HH:mm
-    axisFormat  %d %b
-    section Version 1
-    Phase 0 Setup            :p0, 2026-12-28 09:00, 12h
-    Phase 1 Ingestion        :p1, after p0, 36h
-    Phase 2 Themes           :p2, after p1, 48h
-    Phase 3 Composition      :p3, after p2, 48h
-    Phase 4 Delivery         :p4, after p3, 36h
-    Phase 5 Hardening        :p5, after p4, 36h
-    section Version 2
-    Phase 6 App Store        :p6, after p5, 24h
+flowchart LR
+    p0[0 Setup] --> p1[1 Ingestion] --> p2[2 Themes] --> p3[3 Composition] --> p4[4 Delivery]
+    p4 --> p5[5 Hardening]
+    p4 --> p5a[5A Web app]
+    p5 --> p5b[5B Deployment]
+    p5a --> p5b
+    p5 --> p6[6 App Store]
 ```
 
 ---
@@ -49,6 +47,8 @@ gantt
 | Email recipient (self or alias) | Phase 4 | Decided: your own Gmail address (`delivery.email_to`) |
 | Doc layout: one doc per week vs one running doc | Phase 4 | Decided: one running doc (`delivery.document`), with each week appended |
 | Where the weekly schedule runs | Phase 5 | Decided: GitHub Actions in the private repository `yadavatul5/groww-weekly-pulse` |
+| Web app stack | Phase 5A | Decided: React, TypeScript, and Vite, served by a Starlette API |
+| Where the web app is hosted | Phase 5B | Decided: Render's free tier as a read-only viewer, as described in [`deployment-plan.md`](./deployment-plan.md) |
 
 ---
 
@@ -63,7 +63,7 @@ gantt
 - [x] Create the package skeleton from `architecture.md` §8 (`pulse/ingest`, `process`, `store`, `analysis`, `compose`, `render`, `deliver`, `llm`, `prompts`).
 - [x] `pulse/config.py`: pydantic settings that load `config/pulse.yaml`, `config/mcp.yaml`, and `.env`, with validation (e.g. `window.weeks` within 8–12, `max_themes` ≤ 7, `max_words` ≤ 250).
 - [x] `config/pulse.yaml` with the version 1 defaults (`sources: [play_store]`), and `.env.example`.
-- [x] `pulse/store/schema.sql` and `db.py`: create the `reviews`, `runs`, `themes`, and `review_themes` tables, with simple migrations by version number.
+- [x] `pulse/store/schema.sql` and `db.py`: create the `reviews`, `runs`, `themes`, and `review_themes` tables, with simple migrations by version number. Later migrations added theme ranking columns, `embeddings`, `llm_usage`, and the delivery columns (schema version 4).
 - [x] `pulse/models.py`: `RawReview`, `Review`, `Theme`, `ReviewTheme`, `PulseNote`, `ThemeLine`, `Quote`, `Action`.
 - [x] `pulse/run.py`: `run_id` helper (ISO week, e.g. `2026-W52`, in `Asia/Kolkata`) and window calculation.
 - [x] `pulse/cli.py`: Typer app with stub commands `ingest`, `analyze`, `compose`, `deliver`, `run`, `preview`, `doctor`, `prune`, `eval`.
@@ -95,13 +95,14 @@ gantt
   - Before dropping the reviewer's display name, check whether it appears in the review's own text. If it does, set `pii_flag` on that review. The name is held in memory only for this check.
   - Map to `RawReview`, keeping only `source_review_id`, `rating`, `title`, `text`, `date`, `app_version`. **Drop `userName`, `userImage`, and reply metadata here.**
   - Wrap requests with `tenacity` (exponential backoff and jitter) and add a polite delay between pages.
-- [x] `pulse/ingest/file_import.py`: CSV/JSON importer from `data/imports/`, with a column mapping in config. This is the compliance fallback and later the iOS path.
+- [x] `pulse/ingest/file_import.py`: CSV, JSON, and JSONL importer from `data/imports/`, with a column mapping under `ingest.file_import`. This is the compliance fallback and later the iOS path.
 - [x] `pulse/process/normalize.py`: NFC, whitespace collapse, zero-width stripping, and emoji removal. Casing and punctuation are preserved.
 - [x] `pulse/process/pii.py`: detectors for email, Indian phone, PAN, Aadhaar, UPI ID, URLs, and long digit runs (account, order, or ticket numbers). Returns `pii_flag` and match spans.
 - [x] `pulse/process/dedupe.py`: `review_key = sha256(source|source_review_id)`, plus a normalized-text hash for near-duplicates.
 - [x] `pulse/process/window.py`: filter to `[run_date − weeks, run_date]`.
-- [x] Length filter: discard any review with fewer than 8 words (counted after emoji removal).
-- [x] Language filter (`langdetect` plus a Hinglish word list): keep only English reviews. Discard every other language, including Hinglish and other languages written in Latin script.
+- [x] Length filter (`pulse/process/language.py`): discard any review with fewer than 8 words (counted after emoji removal).
+- [x] Language filter (`pulse/process/language.py`, `langdetect` plus a Hinglish word list): keep only English reviews. Discard every other language, including Hinglish and other languages written in Latin script.
+- [x] `pulse/process/pipeline.py` applies the processing steps, and `pulse/ingest/pipeline.py` runs every configured source.
 - [x] Upsert into `reviews`, so re-ingesting is idempotent. Previously stored reviews in the window that no longer pass these filters are removed.
 - [x] `pulse ingest` CLI: prints counts (fetched, in window, too short, not English, deduped, PII-flagged) and the source status.
 
@@ -198,7 +199,7 @@ Based on the 1,397 cleaned reviews from 4 Oct to 26 Dec 2026 (English, 8+ words,
 **Goal:** Produce a validated one-page note locally, with 3 themes, 3 verbatim quotes, 3 actions, and 250 words or fewer.
 
 ### Tasks
-- [x] `pulse/llm/client.py`: the `LLMClient` interface (`complete_json(prompt, schema) -> model`), with retries, a token count, and a temperature from config. Implement the chosen provider in `pulse/llm/providers/`.
+- [x] `pulse/llm/client.py`: the `LLMClient` interface (`complete_json(prompt, schema) -> model`), with retries, a token count, and a temperature from config. Implement the chosen provider in `pulse/llm/providers/`. Other provider names are accepted in config but not implemented.
 - [x] Groq provider (`pulse/llm/providers/groq.py`) with `openai/gpt-oss-120b`, and `pulse/llm/limits.py`, which enforces 30 requests/minute, 1,000 requests/day, 8,000 tokens/minute, and 200,000 tokens/day. Usage is stored in the `llm_usage` table. Per-minute limits wait; daily limits stop the run.
 - [x] PII masking for LLM input: before any review text is sent to the LLM, replace detected PII spans with `[redacted]`. The masking applies only to the copy sent; stored text stays verbatim for quote slicing, and flagged reviews are never quoted anyway.
 - [x] `pulse/analysis/topics.py` and `topics.yaml`: pick the most common concrete issue in each top theme as its focus topic. Quote candidates, action excerpts, and the `one_liner` are built around it.
@@ -213,12 +214,12 @@ Based on the 1,397 cleaned reviews from 4 Oct to 26 Dec 2026 (English, 8+ words,
 - [x] `pulse/compose/validate.py`: every check in `architecture.md` §4.6:
   1. Exactly 3 themes, quotes, and actions.
   2. Rendered word count ≤ 250.
-  3. Each quote is an exact substring of its stored review text.
+  3. Each quote is an exact substring of its stored review text and comes from the theme it illustrates.
   4. No PII in the rendered output (regex detectors).
   5. Each action references a top-3 theme.
   6. Run theme count ≤ 7.
-  7. Every percentage in the text matches the computed stats.
-- [x] Retry loop: up to 3 compose attempts in total with specific feedback (e.g. "shorten by 18 words"). After that, write `out/<run_id>/failure.md` and mark the run `failed`.
+  7. Theme order, shares, the header count, and every percentage or count in the prose match the computed stats.
+- [x] Retry loop: up to 3 compose attempts in total with specific feedback (e.g. "shorten by 18 words"). Overlong notes get a smaller prose budget and trimmed quotes, and failing quotes are replaced. After that, write `out/<run_id>/failure.md` and mark the run `failed`.
 - [x] `pulse/render/renderer.py` and templates `pulse.md.j2`, `email.txt.j2`, `doc.j2`.
 - [x] `pulse compose --run <id>` and `pulse preview --run <id>` (prints the note, word count, and validator results).
 
@@ -268,6 +269,7 @@ The server has no draft or create-doc tools, so delivery uses one running Doc an
   - Email: send to `delivery.email_to` with subject `Groww Weekly Pulse — <run_id>` and a body with the doc link plus the full note, then store `message_id`.
   - Each step runs at most once per `run_id`. A step already recorded is skipped, so a retry after a partial failure only sends the email.
   - Mark each step in `runs.pending_step` before calling it. If the outcome is unknown, later deliveries stop until `pulse deliver --run <id> --resolve done|retry` settles it.
+  - Store a hash of the appended note in `runs.delivered_hash`, and refuse to send the email if the note has changed since.
   - On success, set `runs.status = delivered` and record the delivery in the run manifest.
 - [x] Extend `pulse doctor` to check the delivery targets, connect to the MCP server, list its tools, and verify that every mapped tool exists with compatible inputs and outputs.
 - [x] `pulse deliver --run <id> [--dry-run]`. Dry run prints the exact tool calls without connecting to the server.
@@ -306,11 +308,13 @@ The server has no draft or create-doc tools, so delivery uses one running Doc an
 - [x] Shared state (`pulse/state.py`): snapshots of the database, `out/`, and `logs/` in the `pulse-state` release of the private repository, with a lock, delivery checkpoints, and `pulse state pull|push|status`.
 - [x] CPU-only PyTorch on Linux and a cached embedding model, to keep Actions runs small.
 - [x] CI workflow (`.github/workflows/ci.yml`) for lint, tests, and the frontend build.
-- [x] Web app: shows the GitHub Actions schedule and can sync the shared state.
+- [x] Web app integration: shows the GitHub Actions schedule and can sync the shared state (see Phase 5A).
 - [x] `README.md`: setup, config, MCP server setup, scheduling, commands, and troubleshooting.
 - [x] Test coverage of at least 80% on `process/`, `compose/validate.py`, `analysis/quotes.py`, and `deliver/`.
 - [x] End-to-end test: `pulse run --dry-run` on fixture data produces a validated `pulse.md` and a complete manifest.
+- [x] Create the shared state in the `pulse-state` release and confirm the workflow can restore and save it. The manual run on 28 Dec 2026 succeeded and skipped the already delivered `2026-W52`.
 - [ ] `pulse eval --phase 5`: the Phase 5 gates in `eval.md`.
+- [ ] Complete two weekly GitHub Actions deliveries.
 
 ### Deliverables
 - An unattended weekly GitHub Actions run, the manifest, the README, and a green test suite.
@@ -319,6 +323,69 @@ The server has no draft or create-doc tools, so delivery uses one running Doc an
 - Two consecutive scheduled (or manually triggered) GitHub Actions weekly runs deliver successfully.
 - A forced failure (e.g. invalid LLM key or stopped MCP server) produces `failure.md`, a non-zero exit code, and no doc changes and no email sent.
 - The version 1 acceptance checklist below is fully ticked.
+
+---
+
+## Phase 5A — Web App
+
+**Goal:** A local web app for reading pulses, exploring themes, and running and delivering the pipeline without the CLI.
+
+### Tasks
+- [x] Design: Stitch mockups and a design system in `stitch_groww_weekly_pulse_app/`.
+- [x] `pulse/web/views.py`: read-only views for runs, notes, validation, themes, theme details, trends, pipeline status, and settings. Review keys, message IDs, secrets, and PII-flagged reviews are left out.
+- [x] `pulse/web/jobs.py`: one background job at a time that runs ingest, analyze, and compose. Delivery is never part of a job.
+- [x] `pulse/web/app.py`: Starlette API (`architecture.md` §4.9) with delivery, resolution, dry run, health checks, settings, file import, and state sync. One lock serializes writes.
+- [x] Local-only protection: bind to `127.0.0.1`, reject foreign hosts and origins, and require the `x-pulse-client` header on writes.
+- [x] `pulse serve [--port]`, which also serves the built frontend from `frontend/dist`.
+- [x] `frontend/`: React, TypeScript, Vite, React Router, and Tailwind CSS, with bundled Inter and Material Symbols.
+- [x] Shared state in `frontend/src/state.tsx`: selected week in the URL, run list, and job polling.
+- [x] **Weekly Pulse** page: note, summary stats, validation, delivery status, copy note, and delivery.
+- [x] **Themes** page: ranked themes, "Other" and its emerging terms, focus issue, weekly volume, and sample reviews.
+- [x] **History** page: trend chart for the top 3 themes and the list of past runs.
+- [x] **Pipeline** page: stage status, run, resume, dry run, delivery, pending-step resolution, and health checks.
+- [x] **Settings** page: sources, file import, analysis window, schedule, Sync from GitHub, delivery targets, and retention.
+- [x] **Deliver pulse** modal with a preview of the subject, recipient, Doc, and note.
+- [x] Responsive layout, empty, loading, and error states.
+- [x] Frontend build in CI and `frontend/README.md`.
+
+### Follow-ups
+- [ ] Route web jobs through `pulse/pipeline.py`, so they also write `manifest.json`, run logs, and the `evals` scorecard, and apply the 8-week coverage check.
+- [ ] Add automated frontend tests for the main pages.
+
+### Deliverables
+- `uv run pulse serve` opens the app at `http://127.0.0.1:8000`.
+
+### Tests
+- `tests/test_web.py` covers the empty project, run details without review keys or secrets, themes and trends, PII filtering of samples, delivery and dry run, resolution, job resume, failure and exclusivity, the delivered-week lock, settings, import, health, request filtering, and static files.
+- `npm run build` type-checks and builds the frontend.
+
+### Exit criteria
+- Every page loads on real data and works at desktop and mobile widths.
+- A week can be run, reviewed, and delivered from the app.
+- The Phase 5A gates in `eval.md` pass.
+
+---
+
+## Phase 5B — Deployment on Render
+
+**Goal:** Host a read-only version of the web app on Render's free tier, showing the state produced by GitHub Actions.
+
+The full plan is in [`deployment-plan.md`](./deployment-plan.md).
+
+### Tasks
+- [ ] Read-only mode for `pulse serve` that binds to `0.0.0.0:$PORT` and registers only read endpoints.
+- [ ] `PULSE_GITHUB_REPO`, a snapshot pull on startup, and periodic refresh.
+- [ ] Hide the recipient and Doc link, and add security headers.
+- [ ] `/healthz` for Render's health check.
+- [ ] Hide run, deliver, import, and edit controls in the frontend.
+- [ ] Cache API responses per snapshot.
+- [ ] `Dockerfile`, `.dockerignore`, and `render.yaml`.
+- [ ] Build the Docker image in CI.
+- [ ] Create the Render service and run the smoke test.
+
+### Exit criteria
+- The hosted app shows the latest scheduled run and accepts no writes.
+- The Phase 5B gates in `eval.md` pass.
 
 ---
 
@@ -332,6 +399,7 @@ The server has no draft or create-doc tools, so delivery uses one running Doc an
 - [ ] If the feed doesn't work: add an iOS column mapping for `FileImportSource` and document the manual public export steps.
 - [ ] Set `sources: [play_store, app_store]`. Add per-store counts to the manifest, and use "Play Store + App Store" in the pulse header.
 - [ ] Optional: a per-store split in theme stats, so iOS-specific issues show up.
+- [ ] Update the web app's source labels and the App Store entry in Settings.
 
 ### Exit criteria
 - The pulse covers both stores, quotes can come from either store, and every Phase 3 validator still passes.
@@ -342,15 +410,15 @@ The server has no draft or create-doc tools, so delivery uses one running Doc an
 
 Mirrors `problemStatement.md` §8, scoped to version 1:
 
-- [ ] 8–12 weeks of public Play Store reviews ingested
-- [ ] Reviews grouped into ≤7 themes, with the top 3 surfaced
-- [ ] One-page note with 3 themes, 3 verbatim quotes, and 3 action ideas
-- [ ] Note is ≤250 words and scannable
-- [ ] No PII in the DB, the logs, the note, the doc, or the email
-- [ ] Note published to a Google Doc **via MCP**
-- [ ] Email to self or an alias, containing the note and a link to it, sent **via MCP**
-- [ ] No custom Google OAuth or REST client code in the repo
-- [ ] Re-runs are idempotent: no duplicate doc entries or emails
+- [x] 8–12 weeks of public Play Store reviews ingested
+- [x] Reviews grouped into ≤7 themes, with the top 3 surfaced
+- [x] One-page note with 3 themes, 3 verbatim quotes, and 3 action ideas
+- [x] Note is ≤250 words and scannable
+- [ ] No PII in the DB, the logs, the note, the doc, or the email (outputs and logs are checked; the manual PII audit is pending)
+- [x] Note published to a Google Doc **via MCP**
+- [x] Email to self or an alias, containing the note and a link to it, sent **via MCP**
+- [x] No custom Google OAuth or REST client code in the repo
+- [x] Re-runs are idempotent: no duplicate doc entries or emails
 
 ---
 
@@ -360,5 +428,6 @@ Mirrors `problemStatement.md` §8, scoped to version 1:
 - **Prompts:** Prompts are versioned files (`*.v1.md`, `*.v2.md`). A prompt change means a version bump, and the manifest records the versions used.
 - **Taxonomy:** Any change to `config/themes.yaml` bumps its `version`, which the manifest records.
 - **Fixtures:** Only anonymized review text in `tests/fixtures/`, with no usernames, so they are safe to commit.
+- **Frontend:** Run `npm run build` in `frontend/` before pushing, and check UI changes in the browser. During development, `npm run dev` proxies `/api` to a running `pulse serve`.
 - **Evaluation:** Each phase closes only when its gates in [`eval.md`](./eval.md) pass. The `pulse eval --phase <n>` report is attached to the phase PR.
 - **Definition of done for every task:** code, tests, `ruff` clean, and the CLI output checked by hand on real data where applicable.

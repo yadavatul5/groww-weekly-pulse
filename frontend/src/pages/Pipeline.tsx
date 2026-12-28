@@ -11,7 +11,7 @@ const STAGES: StageName[] = ['ingest', 'analyze', 'compose', 'deliver'];
 type Shown = 'done' | 'pending' | 'failed' | 'running';
 
 export function Pipeline() {
-  const { list, runId, job, setJob, selectRun } = usePulse();
+  const { list, readOnly, runId, job, setJob, selectRun } = usePulse();
   const current = list!.current;
   const id = runId ?? current;
   const { data, error } = useApi<PipelineView>(`/runs/${id}/pipeline`);
@@ -48,7 +48,7 @@ export function Pipeline() {
         title="Pipeline"
         meta={<WeekSelect includeCurrent />}
         subtitle={`Run ${id} · Ingestion, theme classification, note composition, and delivery`}
-        actions={
+        actions={!readOnly && (
           <>
             <Button onClick={() => setDry(true)} disabled={!data}>Dry run</Button>
             <Button onClick={resume} disabled={busy || !next || Boolean(data?.delivery?.pending_step)}>Resume</Button>
@@ -62,7 +62,7 @@ export function Pipeline() {
               Run {current}
             </Button>
           </>
-        }
+        )}
       />
 
       {actionError && <Banner tone="error" title="Could not start the pipeline">{actionError}</Banner>}
@@ -85,11 +85,11 @@ export function Pipeline() {
           {data.failure && !(job?.state === 'failed' && job.run_id === id) && (
             <Banner tone="error" title={`${capitalize(data.failure_stage ?? 'compose')} failed for ${id}`}>{data.failure}</Banner>
           )}
-          {data.delivery && <PendingDelivery runId={id} delivery={data.delivery} />}
+          {data.delivery && !readOnly && <PendingDelivery runId={id} delivery={data.delivery} />}
           <Stages view={data} />
         </>
       )}
-      <Health />
+      {!readOnly && <Health />}
 
       {confirm && (
         <Modal

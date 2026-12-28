@@ -1,11 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
-import { api, type Job, type RunList } from './api';
+import { api, setReadOnly, type Job, type RunList } from './api';
 import { errorMessage } from './format';
 
 interface PulseContext {
   list: RunList | null;
   error: string | null;
+  readOnly: boolean;
   runId: string | null;
   selectRun: (id: string) => void;
   link: (path: string, extra?: Record<string, string>) => string;
@@ -37,6 +38,7 @@ export function PulseProvider({ children }: { children: ReactNode }) {
     api
       .get<RunList>('/runs', ctrl.signal)
       .then((data) => {
+        setReadOnly(Boolean(data.read_only));
         setList(data);
         setError(null);
       })
@@ -44,14 +46,17 @@ export function PulseProvider({ children }: { children: ReactNode }) {
     return () => ctrl.abort();
   }, [version]);
 
+  const readOnly = Boolean(list?.read_only);
+  const writable = list !== null && !readOnly;
   useEffect(() => {
+    if (!writable) return;
     api.get<{ job: Job | null }>('/jobs').then((d) => setJob(d.job)).catch(() => undefined);
-  }, []);
+  }, [writable]);
 
   const running = job?.state === 'running';
   const stage = job?.stage;
   useEffect(() => {
-    if (!running) return;
+    if (!running || readOnly) return;
     const timer = window.setInterval(async () => {
       try {
         const { job: next } = await api.get<{ job: Job | null }>('/jobs');
@@ -62,7 +67,7 @@ export function PulseProvider({ children }: { children: ReactNode }) {
       }
     }, 1500);
     return () => window.clearInterval(timer);
-  }, [running, stage, refresh]);
+  }, [running, stage, refresh, readOnly]);
 
   const requested = params.get('run');
   const runId = useMemo(() => {
@@ -86,7 +91,7 @@ export function PulseProvider({ children }: { children: ReactNode }) {
     [runId],
   );
 
-  const value = { list, error, runId, selectRun, link, version, refresh, job, setJob };
+  const value = { list, error, readOnly, runId, selectRun, link, version, refresh, job, setJob };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

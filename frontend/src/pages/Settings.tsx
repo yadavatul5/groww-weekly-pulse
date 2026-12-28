@@ -5,17 +5,23 @@ import { count, errorMessage } from '../format';
 import { useApi, usePulse } from '../state';
 
 export function Settings() {
+  const { readOnly } = usePulse();
   const { data, error } = useApi<SettingsData>('/settings');
   return (
     <Page title="Settings" narrow gap="gap-6">
-      <PageHeader title="Settings" subtitle="Configuration for review sources, analysis window, delivery targets, and privacy retention." />
+      <PageHeader
+        title="Settings"
+        subtitle={readOnly
+          ? 'Configuration for review sources, analysis window, and privacy retention.'
+          : 'Configuration for review sources, analysis window, delivery targets, and privacy retention.'}
+      />
       {error ? <ErrorState message={error} /> : !data ? <Loading /> : <SettingsBody key={data.weeks} initial={data} />}
     </Page>
   );
 }
 
 function SettingsBody({ initial }: { initial: SettingsData }) {
-  const { refresh } = usePulse();
+  const { refresh, readOnly } = usePulse();
   const [settings, setSettings] = useState(initial);
   const [weeks, setWeeks] = useState(initial.weeks);
   const [saving, setSaving] = useState(false);
@@ -70,7 +76,7 @@ function SettingsBody({ initial }: { initial: SettingsData }) {
             </div>
             <Badge tone={play ? 'success' : 'neutral'} large>{play ? 'Enabled' : 'Disabled'}</Badge>
           </div>
-          <div className="py-4 flex items-center justify-between gap-4">
+          <div className={cx(readOnly ? 'pt-4' : 'py-4', 'flex items-center justify-between gap-4')}>
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-headline text-title-md text-on-surface-variant">Apple App Store</span>
@@ -80,56 +86,65 @@ function SettingsBody({ initial }: { initial: SettingsData }) {
             </div>
             <Badge tone="neutral" large>Disabled</Badge>
           </div>
-          <div className="pt-4 flex flex-col gap-3">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="min-w-0">
-                <div className="font-headline text-title-md">CSV / JSON import</div>
-                <div className="font-body text-body-sm text-on-surface-variant">
-                  Import a manual review export. Required columns: <span className="font-mono text-mono-sm">{settings.import_columns.join(', ')}</span>
+          {!readOnly && (
+            <div className="pt-4 flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <div className="font-headline text-title-md">CSV / JSON import</div>
+                  <div className="font-body text-body-sm text-on-surface-variant">
+                    Import a manual review export. Required columns: <span className="font-mono text-mono-sm">{settings.import_columns.join(', ')}</span>
+                  </div>
                 </div>
+                <label className={cx(buttonClass('secondary', uploading), !uploading && 'cursor-pointer', 'focus-within:ring-2 focus-within:ring-groww-green')}>
+                  <Icon name="upload_file" className="text-body-lg text-on-surface-variant" />
+                  {uploading ? 'Importing…' : 'Upload file'}
+                  <input type="file" accept=".csv,.json,.jsonl" className="sr-only" disabled={uploading} onChange={onFile} />
+                </label>
               </div>
-              <label className={cx(buttonClass('secondary', uploading), !uploading && 'cursor-pointer', 'focus-within:ring-2 focus-within:ring-groww-green')}>
-                <Icon name="upload_file" className="text-body-lg text-on-surface-variant" />
-                {uploading ? 'Importing…' : 'Upload file'}
-                <input type="file" accept=".csv,.json,.jsonl" className="sr-only" disabled={uploading} onChange={onFile} />
-              </label>
-            </div>
-            {upload?.error && <Banner tone="error" title={`Could not import ${upload.name}`}>{upload.error}</Banner>}
-            {r && (
-              <Banner tone={r.inserted + r.updated > 0 ? 'success' : 'warning'} title={`Imported ${upload!.name}`}>
-                {count(r.fetched)} {r.fetched === 1 ? 'review' : 'reviews'} in the current {settings.weeks}-week window: {count(r.inserted)} added, {count(r.updated)} updated, {count(r.unchanged)} unchanged,{' '}
-                {count(r.duplicates)} duplicates, {count(r.too_short)} too short, {count(r.other_language)} not English
-                {r.skipped ? `, ${count(r.skipped)} invalid rows skipped` : ''}.
-              </Banner>
-            )}
-          </div>
-        </div>
-      </Section>
-
-      <Section id="window-heading" title="Analysis window & schedule" description="How far back each run looks and when it runs" icon="calendar_month" className="gap-5">
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <label htmlFor="window-slider" className="font-body text-body-md">Rolling analysis window</label>
-            <output htmlFor="window-slider" className="font-mono text-mono-sm text-primary tabular-nums">{weeks} weeks (8–12)</output>
-          </div>
-          <input id="window-slider" type="range" min={8} max={12} step={1} value={weeks} onChange={(e) => { setWeeks(Number(e.target.value)); setSaveState(null); }} className="w-full accent-primary" />
-          <div className="flex justify-between text-label-sm text-on-surface-muted tabular-nums">
-            <span>8 weeks</span><span>10 weeks</span><span>12 weeks</span>
-          </div>
-          {(weeks !== settings.weeks || saveState) && (
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p role="status" className={cx('text-body-sm', saveState ? (saveState.ok ? 'text-primary' : 'text-error') : 'text-on-surface-muted')}>
-                {saveState?.text ?? 'Existing runs keep the window they were analysed with.'}
-              </p>
-              {weeks !== settings.weeks && (
-                <div className="flex gap-2">
-                  <Button onClick={() => setWeeks(settings.weeks)} disabled={saving}>Reset</Button>
-                  <Button variant="primary" onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save'}</Button>
-                </div>
+              {upload?.error && <Banner tone="error" title={`Could not import ${upload.name}`}>{upload.error}</Banner>}
+              {r && (
+                <Banner tone={r.inserted + r.updated > 0 ? 'success' : 'warning'} title={`Imported ${upload!.name}`}>
+                  {count(r.fetched)} {r.fetched === 1 ? 'review' : 'reviews'} in the current {settings.weeks}-week window: {count(r.inserted)} added, {count(r.updated)} updated, {count(r.unchanged)} unchanged,{' '}
+                  {count(r.duplicates)} duplicates, {count(r.too_short)} too short, {count(r.other_language)} not English
+                  {r.skipped ? `, ${count(r.skipped)} invalid rows skipped` : ''}.
+                </Banner>
               )}
             </div>
           )}
         </div>
+      </Section>
+
+      <Section id="window-heading" title="Analysis window & schedule" description="How far back each run looks and when it runs" icon="calendar_month" className="gap-5">
+        {readOnly ? (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-body text-body-md">Rolling analysis window</span>
+            <span className="font-mono text-mono-sm tabular-nums">{settings.weeks} weeks</span>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center justify-between">
+              <label htmlFor="window-slider" className="font-body text-body-md">Rolling analysis window</label>
+              <output htmlFor="window-slider" className="font-mono text-mono-sm text-primary tabular-nums">{weeks} weeks (8–12)</output>
+            </div>
+            <input id="window-slider" type="range" min={8} max={12} step={1} value={weeks} onChange={(e) => { setWeeks(Number(e.target.value)); setSaveState(null); }} className="w-full accent-primary" />
+            <div className="flex justify-between text-label-sm text-on-surface-muted tabular-nums">
+              <span>8 weeks</span><span>10 weeks</span><span>12 weeks</span>
+            </div>
+            {(weeks !== settings.weeks || saveState) && (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p role="status" className={cx('text-body-sm', saveState ? (saveState.ok ? 'text-primary' : 'text-error') : 'text-on-surface-muted')}>
+                  {saveState?.text ?? 'Existing runs keep the window they were analysed with.'}
+                </p>
+                {weeks !== settings.weeks && (
+                  <div className="flex gap-2">
+                    <Button onClick={() => setWeeks(settings.weeks)} disabled={saving}>Reset</Button>
+                    <Button variant="primary" onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save'}</Button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
         <div className="pt-4 border-t border-outline-variant flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-body text-body-md">Automated schedule</span>
@@ -149,29 +164,35 @@ function SettingsBody({ initial }: { initial: SettingsData }) {
               )}
             </p>
           )}
-          {settings.scheduler?.url && <SyncState />}
+          {settings.scheduler?.url && !readOnly && <SyncState />}
         </div>
       </Section>
 
-      <Section id="delivery-heading" title="Delivery" description="Where each weekly note is sent" icon="send">
-        <div className="divide-y divide-outline-variant">
-          <div className="pb-3.5 flex flex-wrap items-center justify-between gap-4">
-            <span className="font-body text-body-md text-on-surface-variant">Fixed email recipient</span>
-            <span className="font-mono text-mono-sm break-all">{settings.recipient}</span>
-          </div>
-          <div className="pt-3.5 flex flex-wrap items-center justify-between gap-4">
-            <span className="font-body text-body-md text-on-surface-variant">Running Google Doc</span>
-            {settings.doc_url ? (
-              <a href={settings.doc_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-primary hover:underline font-label text-label-lg">
-                {settings.doc_label}
-                <Icon name="open_in_new" />
-              </a>
-            ) : (
-              <span className="text-body-sm text-on-surface-muted">Not configured</span>
+      {(!readOnly || settings.recipient || settings.doc_url) && (
+        <Section id="delivery-heading" title="Delivery" description="Where each weekly note is sent" icon="send">
+          <div className="divide-y divide-outline-variant">
+            {settings.recipient && (
+              <div className="pb-3.5 flex flex-wrap items-center justify-between gap-4">
+                <span className="font-body text-body-md text-on-surface-variant">Fixed email recipient</span>
+                <span className="font-mono text-mono-sm break-all">{settings.recipient}</span>
+              </div>
+            )}
+            {(!readOnly || settings.doc_url) && (
+              <div className={cx(settings.recipient && 'pt-3.5', 'flex flex-wrap items-center justify-between gap-4')}>
+                <span className="font-body text-body-md text-on-surface-variant">Running Google Doc</span>
+                {settings.doc_url ? (
+                  <a href={settings.doc_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-primary hover:underline font-label text-label-lg">
+                    {settings.doc_label}
+                    <Icon name="open_in_new" />
+                  </a>
+                ) : (
+                  <span className="text-body-sm text-on-surface-muted">Not configured</span>
+                )}
+              </div>
             )}
           </div>
-        </div>
-      </Section>
+        </Section>
+      )}
 
       <Section
         id="privacy-heading"

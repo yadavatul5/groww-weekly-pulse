@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: groww-weekly-pulse
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: checksPass
+    healthCheckPath: /healthz
+    buildFilter:
+      ignoredPaths:
+        - docs/**
+        - evals/**
+        - tests/**
+        - stitch_groww_weekly_pulse_app/**
+        - README.md
+    envVars:
+      - key: PULSE_READONLY
+        value: "1"
+      - key: PULSE_GITHUB_REPO
+        value: yadavatul5/groww-weekly-pulse
+      - key: GH_TOKEN
+        sync: false

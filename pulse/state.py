@@ -18,7 +18,7 @@ import tarfile
 import tempfile
 import uuid
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from contextlib import AbstractContextManager, contextmanager, nullcontext
 from contextvars import ContextVar
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -57,6 +57,9 @@ def github_repo(root: Path) -> str | None:
     """Return `owner/repo` when this checkout shares its state through GitHub."""
     if not (root / WORKFLOW).is_file():
         return None
+    configured = os.environ.get("PULSE_GITHUB_REPO", "").strip()
+    if configured:
+        return configured
     if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("GITHUB_REPOSITORY"):
         return os.environ["GITHUB_REPOSITORY"]
     if not (root / ".git").exists():
@@ -253,7 +256,18 @@ def push(root: Path, store: Store) -> str:
     return name
 
 
-def pull(root: Path, store: Store, *, backup: bool = True) -> str:
+def pull(
+    root: Path,
+    store: Store,
+    *,
+    backup: bool = True,
+    prepare: Callable[[Path], None] | None = None,
+    swap: Callable[[], AbstractContextManager[Any]] = nullcontext,
+) -> str:
+    """Replace local state with the latest snapshot.
+
+    `prepare` may adjust the unpacked copy, and `swap` guards the moment files are replaced.
+    """
     name = latest(store)
     if name is None:
         raise StateError(
@@ -267,24 +281,27 @@ def pull(root: Path, store: Store, *, backup: bool = True) -> str:
         staged = work / "staged"
         staged.mkdir()
         unpack(archive, staged)
+        if prepare:
+            prepare(staged)
 
-        saved = root / "data" / BACKUP_DIR
-        if backup:
-            shutil.rmtree(saved, ignore_errors=True)
-            saved.mkdir()
-        for relative in ("data/pulse.db", "out", "logs"):
-            current = root / relative
-            if current.exists():
-                if backup:
-                    shutil.move(current, saved / current.name)
-                elif current.is_dir():
-                    shutil.rmtree(current)
-                else:
-                    current.unlink()
-            incoming = staged / relative
-            if incoming.exists():
-                shutil.move(incoming, current)
-    _set_base(root, name)
+        with swap():
+            saved = root / "data" / BACKUP_DIR
+            if backup:
+                shutil.rmtree(saved, ignore_errors=True)
+                saved.mkdir()
+            for relative in ("data/pulse.db", "out", "logs"):
+                current = root / relative
+                if current.exists():
+                    if backup:
+                        shutil.move(current, saved / current.name)
+                    elif current.is_dir():
+                        shutil.rmtree(current)
+                    else:
+                        current.unlink()
+                incoming = staged / relative
+                if incoming.exists():
+                    shutil.move(incoming, current)
+            _set_base(root, name)
     return name
 
 

@@ -2,7 +2,7 @@
 
 > Companion to [`problemStatement.md`](./problemStatement.md), [`architecture.md`](./architecture.md), and [`implementation-plan.md`](./implementation-plan.md). This document defines **how each phase is evaluated**: what is measured, how, against which data, and what threshold counts as a pass.
 
-**Scope:** Version 1 (Phases 0–5) evaluates **Play Store reviews only**. Phase 6 extends the same evals to the App Store.
+**Scope:** Version 1 (Phases 0–5) evaluates **Play Store reviews only**. Phases 5A and 5B cover the web app and its deployment. Phase 6 extends the same evals to the App Store.
 
 ---
 
@@ -32,6 +32,8 @@ All datasets live under `evals/data/` and are versioned (`v1`, `v2`, …). A dat
 | `good_notes.v1/` | Valid notes that must pass the validator | ~15 | Phase 3 | Phase 3 (false-reject rate) |
 | `human_ratings/` | Saved human rubric scores per eval round | Growing | Phases 2–3 onward | Judge calibration |
 
+Current sizes: `pii_cases.v1` 212 cases, `play_snapshot.v2` 1,393 reviews, `golden_themes.v1` 250, `language_sample.v1` 100, `bad_notes.v1` 25, and `good_notes.v1` 15. `human_ratings/` has not been created yet.
+
 **Building `golden_themes`:** Two people label the same first 50 reviews independently. If their agreement (Cohen's kappa) is below 0.6, refine the theme definitions and relabel before labeling the rest. The human-human kappa is recorded as the **ceiling** for classifier agreement. Keywords, examples, and thresholds are tuned only on the tuning split, and reported scores come from the held-out split. Reviews in `golden_themes` are never copied into the taxonomy's `examples`.
 
 **Current status:** `golden_themes.v1` was labeled by the coding assistant during Phase 2. The second labeler and the human-human kappa are still pending.
@@ -57,6 +59,7 @@ All datasets live under `evals/data/` and are versioned (`v1`, `v2`, …). A dat
 - At least **2 reviewers** for each human eval round. Ideally one is from Product or Support (the target audience).
 - Reviewers see the note and the evidence (sampled reviews per theme), but not the prompt, model name, or taxonomy rules.
 - Each score is saved to `evals/human_ratings/<round>.csv` with the reviewer initials and timestamp.
+- The web app's Weekly Pulse and Themes pages can be used to show the note and its evidence.
 
 ### 3.3 LLM-as-judge (for automating rubric checks)
 - The judge uses a different prompt from generation (and ideally a different model), a fixed rubric, evidence included in the prompt, and outputs a score plus a one-line justification.
@@ -237,7 +240,8 @@ F1 and kappa use the classifier's assignments across the full candidate taxonomy
 | Unknown outcomes | Gate | The fake MCP server returns `UNKNOWN_OUTCOME` | No further calls until resolved |
 | Idempotency | Gate | Run `pulse deliver` 3 times for the same `run_id` | Exactly 1 doc append and 1 email |
 | MCP-only integration | Gate | Code search for Google API client libraries, OAuth flows, and `googleapis.com` calls in `pulse/` | 0 hits |
-| No credentials in repo | Gate | Secret scan (e.g. `gitleaks`) on the repo and history | 0 findings |
+| No credentials in repo | Gate | `pulse eval --phase 4` scans the working tree for Google and Groq credential patterns and the configured secrets. A history scan (e.g. `gitleaks`) is a separate manual check | 0 findings |
+| Live MCP server | Gate | Connect to `email-docs-mcp` and check the mapped tools | Connected, tools mapped |
 | Partial-failure safety | Gate | Fake MCP server fails the email after the doc append | Run status stays `validated` (not `delivered`). A retry sends the email without appending to the doc again |
 | Doctor coverage | Gate | Remove or rename a mapped tool on the fake server | `pulse doctor` reports the exact missing tool |
 | Delivery time | Quality | Wall-clock time for `pulse deliver` | < 60 seconds |
@@ -257,6 +261,7 @@ F1 and kappa use the classifier's assignments across the full candidate taxonomy
 | Backfill success | Gate | Run `pulse run --run <id>` for the 4 previous ISO weeks in an isolated copy with a fake MCP server | 4/4 delivered, or failures handled per the matrix below |
 | Scheduled runs | Gate | Two consecutive scheduled (or `workflow_dispatch`) GitHub Actions weekly runs | Both delivered without manual steps |
 | Shared state | Gate | Inspect the `pulse-state` release after a run, and re-trigger the same week | Snapshot saved after success and failure; no duplicate delivery |
+| Private and safe snapshots | Gate | Use a public repository, and restore a snapshot with unexpected entries | Both refused |
 | Stale local state | Gate | Deliver locally from data older than the shared snapshot | Refused before any MCP call |
 | Delivery checkpoint | Gate | Observe the shared snapshot during delivery | `pending_step` is saved before each MCP call |
 | End-to-end runtime | Quality | Wall-clock time for `pulse run` | < 15 minutes |
@@ -295,6 +300,64 @@ Each scenario must end with: **no doc changes and no email sent**, `failure.md` 
 
 ---
 
+### Phase 5A — Web App
+
+**Question answered:** Does the web app show the same results as the pipeline, and can it run and deliver a week safely?
+
+#### API
+
+| Metric | Type | How measured | Threshold |
+|---|---|---|---|
+| Data fidelity | Gate | Compare the API's note, theme shares, and validation results with `pulse preview` and `pulse analyze` for the same run | Identical |
+| No review keys or secrets | Gate | Search API responses for `review_key`, message IDs, and configured secrets | 0 hits |
+| No PII shown | Gate | Seed PII-flagged reviews and inspect theme samples and error messages | 0 flagged reviews shown; errors masked |
+| Request filtering | Gate | Send requests with a foreign host, a foreign origin, or no `x-pulse-client` header | All rejected with `403` |
+| One writer at a time | Gate | Start a second job or write while one is running | `409` |
+| Jobs never deliver | Gate | Run a full job against the fake MCP server | 0 MCP calls |
+| Delivered weeks locked | Gate | Try to re-run a week that has started delivery | Refused |
+| Delivery through the API | Gate | Deliver, dry run, and resolve through the API with the fake MCP server | Same behavior as `pulse deliver` |
+| Shared state | Gate | Sync from GitHub, and deliver from stale data | Sync replaces local data; stale delivery is refused |
+| Import handling | Gate | Upload valid, invalid, oversized, and unsupported files | Valid files imported, others rejected, temporary files removed |
+| Settings validation | Gate | Set `weeks` outside 8–12 | Rejected; valid changes touch only that value |
+
+#### Frontend
+
+| Metric | Type | How measured | Threshold |
+|---|---|---|---|
+| Build | Gate | `npm run build` in CI | Passes |
+| Main flows | Gate | In a browser: browse a pulse, open a theme, switch weeks, run and resume the pipeline, dry run, deliver, resolve a pending step, import a file, sync state | All work end to end |
+| Empty and error states | Gate | Open the app with no runs, with a failed run, and with the server stopped | A clear message in each case |
+| Deep links | Gate | Reload `/themes?run=…&theme=…` | Same view restored |
+| Responsive layout | Quality | Check each page at desktop and mobile widths | No overflow or clipped controls |
+| Accessibility | Quality | Keyboard navigation, visible focus, and labelled controls | Usable without a mouse |
+| Readability | Quality | A reviewer finds the top issue and one action on the Weekly Pulse page | < 60 seconds |
+
+**Evidence for closing the phase:** `tests/test_web.py` output, a passing frontend build, and notes from the browser walkthrough.
+
+---
+
+### Phase 5B — Deployment on Render
+
+**Question answered:** Does the hosted read-only app show current data and stay stable on the free tier?
+
+| Metric | Type | How measured | Threshold |
+|---|---|---|---|
+| Read-only | Gate | Call every write and pipeline endpoint | `404` |
+| Data fidelity | Gate | Compare hosted read endpoints with local mode | Identical, apart from hidden fields |
+| Hidden details | Gate | Search API responses for the recipient, Doc link, and secrets | 0 hits |
+| Fail-closed startup | Gate | Start read-only mode without `PULSE_GITHUB_REPO` or `GH_TOKEN` | Startup fails |
+| Host check | Gate | Send a foreign `Host` | `403` |
+| State freshness | Gate | Save a newer snapshot from Actions | The app loads it on the next refresh |
+| Failed refresh | Gate | Make GitHub unavailable after startup | Current data is still served |
+| Health check | Gate | Call `/healthz` | `200` within 5 seconds |
+| Image hygiene | Gate | Inspect the built image | No `.env`, database, eval datasets, or PyTorch |
+| Memory | Quality | Peak memory while browsing | < 400 MB |
+| Page load | Quality | Time to show the Weekly Pulse page on a warm service | < 3 seconds |
+
+**Evidence for closing the phase:** the smoke test in `deployment-plan.md` and the next weekly run visible in the hosted app.
+
+---
+
 ### Phase 6 — App Store (Version 2)
 
 **Question answered:** Do iOS reviews flow in correctly without degrading anything that already works?
@@ -314,15 +377,18 @@ Each scenario must end with: **no doc changes and no email sent**, `failure.md` 
 ## 5. Ongoing Evaluation (After Launch)
 
 ### Per-run automatic scorecard
-Every weekly run writes `evals` fields into `manifest.json`, and a run cannot be delivered if any gate fails:
+Every `pulse run` writes `evals` fields into `manifest.json`, and a run cannot be delivered if any gate fails. Jobs started from the web app are validated the same way but do not record this scorecard yet.
 
 ```json
 "evals": {
-  "gates": {"theme_count_le_7": true, "word_count": 238, "verbatim_quotes": true, "pii_hits": 0, "numbers_match": true, "counts_3_3_3": true},
-  "quality": {"negative_other_share": 0.14, "first_attempt_pass": true, "judge_scores": {"quote_rep": 4.3, "action_grounded": 4.0}, "tokens": 12000, "runtime_s": 180},
-  "drift": {"top3_changed_vs_last_week": 1, "themes_changed_vs_last_week": 0, "review_volume_change_pct": 12}
+  "gates": {"theme_count_le_7": true, "word_count": 238, "verbatim_quotes": true, "pii_hits": 0, "numbers_match": true, "counts_3_3_3": true, "action_themes": true},
+  "quality": {"negative_other_share": 0.14, "first_attempt_pass": true, "tokens": 12000, "runtime_s": 180},
+  "drift": {"top3_changed_vs_last_week": 1, "themes_changed_vs_last_week": 0, "review_volume_change_pct": 12},
+  "alerts": []
 }
 ```
+
+Drift values are `null` when there is no previous week to compare with. `judge_scores` will be added to `quality` once the judge is calibrated.
 
 ### Drift alerts
 Alerts are written to the run log and listed in `evals.alerts` in the manifest. They do not block delivery.
@@ -331,18 +397,20 @@ Alerts are written to the run log and listed in `evals.alerts` in the manifest. 
 - Review volume changes by more than 50% week over week, which may be an incident or an ingestion bug.
 - Two or more top-3 themes change in one week. Confirm this is real (e.g. an outage) rather than a data or taxonomy problem.
 - Ingestion was partial.
-- Judge scores fall below 3.5 on any rubric.
+- Judge scores fall below 3.5 on any rubric (once the judge is in use).
 
 ### Periodic human review
 - **Monthly:** 2 reviewers score one recent pulse with the §3.1 rubrics, repeat the manual PII audit on 50 random reviews, and read a sample of negative "Other" reviews for issues the taxonomy misses.
 - **Quarterly:** Refresh `golden_themes` with 100 recent reviews so it doesn't drift from current issues.
-- **Stakeholder signal:** Add a one-line feedback prompt to the email ("Useful? Reply 👍/👎 with a note"), and track the replies by hand.
+- **Stakeholder signal (planned):** Add a one-line feedback prompt to the email ("Useful? Reply 👍/👎 with a note"), and track the replies by hand.
 
 ### Regression rule
 Any change to a prompt, model, threshold, taxonomy, or classification logic must:
 1. Bump the prompt or taxonomy version.
 2. Pass `pulse eval --phase 2` and `pulse eval --phase 3` on the frozen datasets.
 3. Show no gate failures and no quality metric drop greater than 0.05 compared with the last recorded report.
+
+Changes to `pulse/web/` or `frontend/` must pass `tests/test_web.py` and the frontend build, and be checked in the browser.
 
 ---
 
@@ -357,16 +425,18 @@ evals/
 └── reports/<YYYY-MM-DD>-phase<N>.md
 ```
 
-- `pulse eval --phase <0-6>` runs the automated metrics for that phase and writes `evals/reports/<date>-phase<N>.md`. The checks live in `pulse/evaluation.py` and `pulse/evaluation_phase<N>.py`.
+- `pulse eval --phase <0-4>` runs the automated metrics for that phase and writes `evals/reports/<date>-phase<N>.md`. The checks live in `pulse/evaluation.py` and `pulse/evaluation_phase<N>.py`. Phases 5 and 6 are not implemented yet.
 - `pulse eval --phase 3 --runs 10` adds live LLM runs on `play_snapshot`. Without `--runs`, Phase 3 evaluation stays offline and the live pass-rate gate remains open.
-- `pulse eval --all` runs every phase's automated checks (used in CI and before releases).
-- `pulse eval --judge-calibrate` compares judge scores with the latest human ratings and reports agreement.
+- `pulse eval --all` (planned) runs every phase's automated checks before releases.
+- `pulse eval --judge-calibrate` (planned) compares judge scores with the latest human ratings and reports agreement.
+- Phases 5A and 5B are evaluated with `tests/test_web.py`, the CI frontend build, and the manual checks above.
+- CI runs lint, tests, and the frontend build. Evaluations that need the local datasets run on a developer machine.
 
 ### Report template
 
 ```markdown
 # Eval report — Phase <N> — <date>
-Code version: <git sha> · Taxonomy: v1 · Embedding model: <model> · Prompts: actions v1, … · LLM: <model> · Dataset versions: …
+Code version: <git sha> · Taxonomy: v1 · Embedding model: <model> · Prompts: actions v2, … · LLM: <model> · Dataset versions: …
 
 ## Gates
 | Metric | Result | Threshold | Pass |
@@ -398,4 +468,24 @@ Phase <N> closed: yes / no (reason)
 | 3 | 3/3/3, ≤ 250 words, verbatim 100%, 0 PII, numbers match, PII masked in LLM input, validator defect recall 100%, final pass ≥ 95% | First-attempt pass ≥ 80%, quote and action rubrics ≥ 4.0 |
 | 4 | Doc fidelity, email correctness, unknown outcomes blocked, idempotency, MCP-only, 0 secrets, partial-failure safety | Delivery < 60 s |
 | 5 | Backfill and scheduled GitHub Actions runs, shared state, failure matrix, 0 PII in logs, retention, coverage ≥ 80%, acceptance checklist | Runtime < 15 min, cost within budget |
+| 5A | Data fidelity, no review keys, secrets, or PII in responses, request filtering, one writer, jobs never deliver, delivery parity, shared state, build, main flows | Responsive layout, accessibility, readability |
+| 5B | Read-only, data fidelity, hidden details, fail-closed startup, state freshness, health check, image hygiene | Memory < 400 MB, page load < 3 s |
 | 6 | Phase 1 gates on iOS, store attribution, no regression | iOS macro-F1 within 0.05 of Play Store |
+
+---
+
+## 8. Current Status
+
+As of 28 Dec 2026, from the reports in `evals/reports/`.
+
+| Phase | Automated result | Still open |
+|---|---|---|
+| 0 | All gates passed | — |
+| 1 | All automated gates passed; PII recall and precision 100%, language accuracy 99% | Manual PII audit |
+| 2 | All automated gates passed; macro-F1 0.84, negative "Other" 12.5% | Second labeler, 30-per-theme precision sample, human rubrics |
+| 3 | Defect recall 25/25, false rejects 0/15 | Live pass-rate runs (`pulse eval --phase 3 --runs 10`) on the v2 prompts, and human rubrics |
+| 4 | All gates passed; `2026-W52` delivered and reviewed | — |
+| 5 | Pipeline and state tests pass; one manual Actions run restored and saved state | `pulse eval --phase 5`, backfill, two scheduled deliveries, acceptance checklist |
+| 5A | `tests/test_web.py` and the frontend build pass in CI | Recorded browser walkthrough |
+| 5B | Not started | Everything in `deployment-plan.md` |
+| 6 | Not started | — |
