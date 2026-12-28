@@ -19,5 +19,3 @@ services:
         value: "1"
       - key: PULSE_GITHUB_REPO
         value: yadavatul5/groww-weekly-pulse
-      - key: GH_TOKEN
-        sync: false

@@ -345,7 +345,7 @@ Each scenario must end with: **no doc changes and no email sent**, `failure.md` 
 | Read-only | Gate | Call every write and pipeline endpoint | `404` |
 | Data fidelity | Gate | Compare hosted read endpoints with local mode | Identical, apart from hidden fields |
 | Hidden details | Gate | Search API responses for the recipient, Doc link, and secrets | 0 hits |
-| Fail-closed startup | Gate | Start read-only mode without `PULSE_GITHUB_REPO` or `GH_TOKEN` | Startup fails |
+| Fail-closed startup | Gate | Start read-only mode without `PULSE_GITHUB_REPO` | Startup fails |
 | Host check | Gate | Send a foreign `Host` | `403` |
 | State freshness | Gate | Save a newer snapshot from Actions | The app loads it on the next refresh |
 | Failed refresh | Gate | Make GitHub unavailable after startup | Current data is still served |

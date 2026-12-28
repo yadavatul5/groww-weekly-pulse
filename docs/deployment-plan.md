@@ -14,7 +14,7 @@ Host a **read-only** version of the Groww Weekly Pulse web app (`frontend/` and 
 |---|---|
 | Read-only web app | **Render** free web service |
 | Weekly pipeline and delivery (Monday 09:00 IST) | **GitHub Actions**, unchanged |
-| Authoritative pipeline state | `pulse-state` release in the private repository `yadavatul5/groww-weekly-pulse` |
+| Authoritative pipeline state | `pulse-state` release in the public repository `yadavatul5/groww-weekly-pulse` |
 | Google Docs and Gmail | `email-docs-mcp` on Render, unchanged |
 | Manual runs, imports, and settings changes | Local `pulse serve` or the CLI |
 
@@ -32,7 +32,7 @@ flowchart LR
         D[(Temporary copy of state)]
         W --- D
     end
-    S[(GitHub pulse-state release)] -->|read-only token| W
+    S[(GitHub pulse-state release)] -->|anonymous download| W
     A[GitHub Actions<br/>Monday 09:00 IST] <--> S
     A --> G[Groq API]
     A --> M[email-docs-mcp]
@@ -43,7 +43,7 @@ flowchart LR
 | Setting | Value | Why |
 |---|---|---|
 | Service type | Web service | Serves the frontend and the API |
-| Runtime | Docker | Builds the frontend and backend together and installs the `gh` CLI |
+| Runtime | Docker | Builds the frontend and backend together |
 | Compute plan | `free` (0.1 CPU, 512 MB RAM) | Serving the pages used about 140 MB in a local measurement |
 | Storage | None | The app downloads the latest snapshot from GitHub on each start |
 | Region | `singapore` | Closest Render region to India. The region cannot be changed later |
@@ -89,9 +89,9 @@ Every other `/api` path returns `404`, including jobs, delivery, resolution, dry
 ### 3.2 Loading state from GitHub
 
 - Read the repository from `PULSE_GITHUB_REPO`. `github_repo()` currently needs a `.git` directory, which the container does not have.
-- Install the `gh` CLI in the image and authenticate it with `GH_TOKEN`.
+- Read the public `pulse-state` release anonymously over HTTPS, so no GitHub token is needed.
 - Include `.github/workflows/weekly-pulse.yml` in the image, because the scheduler status looks for it.
-- Refuse to start if `PULSE_GITHUB_REPO` or `GH_TOKEN` is missing.
+- Refuse to start if `PULSE_GITHUB_REPO` is missing.
 - On startup, pull the latest snapshot with `state.pull(root, store, backup=False)` before serving.
 - While the app is in use, check for a newer snapshot at most once every 10 minutes. Do this in the background when a request arrives, and swap the files in while reads wait briefly.
 - If a refresh fails, keep serving the current copy and log the error.
@@ -99,7 +99,7 @@ Every other `/api` path returns `404`, including jobs, delivery, resolution, dry
 
 ### 3.3 Public data
 
-- Return `null` for `recipient` and `doc_url` in hosted mode, so the email address and Doc link stay private.
+- Return `null` for `recipient` and `doc_url` in hosted mode, so the website does not display the email address or Doc link.
 - Keep the existing protections in `views.py`: no review keys, message IDs, secrets, or PII-flagged reviews.
 - Add `X-Robots-Tag: noindex`, `Strict-Transport-Security`, `Referrer-Policy: no-referrer`, and a `Content-Security-Policy` limited to the app's own origin.
 
@@ -129,7 +129,7 @@ Add `/healthz`, which returns `200` once the snapshot is loaded and the database
 
 The viewer does not need PyTorch, `sentence-transformers`, the MCP SDK, or the Play Store scraper. Leaving them out keeps the image small and the build fast.
 
-See [`Dockerfile`](../Dockerfile). It builds the frontend, installs the pruned Python dependencies, and adds a pinned, checksum-verified GitHub CLI release. The image defaults to `PULSE_READONLY=1`.
+See [`Dockerfile`](../Dockerfile). It builds the frontend and installs the pruned Python dependencies. The image defaults to `PULSE_READONLY=1`.
 
 The snapshot is unpacked into `/app/data`, `/app/out`, and `/app/logs` at runtime. Read-only mode refuses to start inside a git checkout, so it cannot overwrite local data.
 
@@ -161,8 +161,6 @@ services:
         value: "1"
       - key: PULSE_GITHUB_REPO
         value: yadavatul5/groww-weekly-pulse
-      - key: GH_TOKEN
-        sync: false
 ```
 
 ---
@@ -173,7 +171,6 @@ services:
 |---|---|---|
 | `PULSE_READONLY` | Enables the hosted read-only mode | `render.yaml` |
 | `PULSE_GITHUB_REPO` | Repository holding the shared state | `render.yaml` |
-| `GH_TOKEN` | Reads the `pulse-state` release | Fine-grained GitHub token limited to `yadavatul5/groww-weekly-pulse`, with **Contents: Read-only** |
 | `PULSE_ALLOWED_HOSTS` | Optional custom domains | Set only when a custom domain is added |
 
 Render supplies `PORT` and `RENDER_EXTERNAL_HOSTNAME`. `GROQ_API_KEY` and `MCP_AUTH_TOKEN` stay in GitHub Actions and are not stored on Render.
@@ -186,15 +183,14 @@ Render supplies `PORT` and `RENDER_EXTERNAL_HOSTNAME`. `GROQ_API_KEY` and `MCP_A
 
 1. Implement the changes in §3 and add the tests in §7.
 2. Add a CI job that builds the Docker image.
-3. Run the image locally with `PULSE_READONLY=1`, `PULSE_GITHUB_REPO`, `GH_TOKEN`, and `PULSE_ALLOWED_HOSTS=localhost`, limited to 512 MB of memory. Confirm that it loads the latest snapshot and serves every page.
+3. Run the image locally with `PULSE_READONLY=1`, `PULSE_GITHUB_REPO`, and `PULSE_ALLOWED_HOSTS=localhost`, limited to 512 MB of memory. Confirm that it loads the latest snapshot and serves every page.
 
 ### Step 2: Create the Render service
 
 1. Remove any unused Render projects, keeping `email-docs-mcp`.
 2. Push the changes to `main` and wait for CI to pass.
 3. In the Render Dashboard, create a new Blueprint from `yadavatul5/groww-weekly-pulse`. Grant Render's GitHub app access to that repository only.
-4. Enter `GH_TOKEN` when prompted.
-5. Wait for the first deploy to become live.
+4. Wait for the first deploy to become live.
 
 ### Step 3: Smoke test
 
@@ -216,7 +212,7 @@ After the next scheduled GitHub Actions run, confirm the new week appears in the
 |---|---|
 | Read endpoints in read-only mode | Same data as local mode |
 | Every write or pipeline endpoint | `404` |
-| Read-only mode without `PULSE_GITHUB_REPO` or `GH_TOKEN` | Startup fails |
+| Read-only mode without `PULSE_GITHUB_REPO` | Startup fails |
 | Unknown `Host` | `403` |
 | Newer snapshot on GitHub | Loaded on the next refresh |
 | Failed refresh | Current data is still served |
@@ -234,7 +230,7 @@ After the next scheduled GitHub Actions run, confirm the new week appears in the
 - **New data:** Weekly runs need no redeploy. The app picks up the new snapshot on its next start or refresh.
 - **Rollback:** Use Render's rollback. If a release adds a database migration, keep Render and GitHub Actions on the same schema version.
 - **Monitoring:** Check memory on the service's Metrics page and shared usage on the Billing page.
-- **Token rotation:** Give `GH_TOKEN` an expiry date and replace it on Render before it expires.
+- **Schedule:** GitHub disables scheduled workflows in public repositories after 60 days without activity. Re-enable it from the Actions tab if that happens.
 - **Manual work:** Use local `pulse serve` or the CLI for runs, imports, and delivery fixes.
 
 ---
@@ -244,7 +240,7 @@ After the next scheduled GitHub Actions run, confirm the new week appears in the
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | First visit takes about a minute | The free service was asleep | Wait; this is expected on the free tier |
-| Deploy fails its health check | Startup could not load the snapshot | Read the service logs and check `GH_TOKEN` |
+| Deploy fails its health check | Startup could not load the snapshot | Read the service logs and confirm the repository is public |
 | `403` on every page | Host is not in the allowlist | Add the custom domain to `PULSE_ALLOWED_HOSTS` |
 | The latest week is missing | The refresh has not run, or GitHub requests are failing | Wait 10 minutes, then check the logs |
 | Service restarts | Out of memory | Check the Metrics page and reduce caching or concurrency |

@@ -580,7 +580,7 @@ Unknown config keys are rejected. `PULSE_ROOT` overrides the project root. Secre
 
 ### Scheduling
 
-The scheduler is **GitHub Actions**, defined in `.github/workflows/weekly-pulse.yml` in the private repository.
+The scheduler is **GitHub Actions**, defined in `.github/workflows/weekly-pulse.yml` in the repository.
 
 - **When:** Every **Monday 09:00 IST** (`30 3 * * 1` UTC). GitHub may start scheduled jobs a little late.
 - **What:** `pulse run --shared-state` for the ISO week that ended the day before. A run on Monday 4 Jan 2027 covers `2026-W53`.
@@ -607,7 +607,6 @@ Actions runners start empty, so the database, `out/`, and `logs/` are packed int
 - Snapshots are numbered (`state-00000001.tar.gz`). A new one is uploaded before older ones are removed, and the latest two are kept.
 - State is saved after every scheduled run, including failed ones, and before each delivery call.
 - A missing snapshot stops the run. State is created once with `pulse state push --init`.
-- State is only read from or written to a private repository.
 - A `lock.json` asset prevents two processes from delivering at once and expires after two hours.
 - Access goes through the `gh` CLI. The repository is taken from the checkout's `origin` remote, or from `GITHUB_REPOSITORY` on Actions.
 - Restored snapshots may contain only `data/pulse.db`, `out/`, and `logs/`, and the database must pass an integrity check.
@@ -662,7 +661,7 @@ Each stage records its results in `runs.manifest_json`. `pulse run` copies that 
 | Invented or edited quotes | Quotes are sliced from stored text by code using offsets, then checked with an exact-substring validator. |
 | ToS violations | Public, unauthenticated sources only, with rate limiting. `FileImportSource` is the compliant fallback. |
 | Credential handling | Google auth lives only inside the MCP servers. The project stores no Google tokens. |
-| Shared state exposure | Snapshots can contain PII-flagged review text, so they are stored only in a private GitHub repository and pruned after 16 weeks. |
+| Shared state exposure | Snapshots hold public Play Store reviews, including PII-flagged text, and are pruned after 16 weeks. The hosted app never shows flagged reviews. |
 | Web app exposure | The server is local-only, rejects foreign hosts and origins, and omits review keys, secrets, and PII-flagged reviews from its responses. |
 | Accidental or duplicate email | One configured recipient, at most one send per run, and no automatic retries. The server also enforces `ALLOWED_RECIPIENTS`. |
 | Data sent to the LLM | Theme classification sends nothing. For quotes, actions, and note prose, only review text (with detected PII spans replaced by `[redacted]` in the copy sent) and ratings are sent, never metadata. A provider with no-training-on-API-data terms is preferred. |

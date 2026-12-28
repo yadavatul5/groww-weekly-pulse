@@ -1,7 +1,7 @@
 """Share pipeline state between GitHub Actions and local runs.
 
 Snapshots of `data/pulse.db`, `out/`, and `logs/` are stored as assets of the
-`pulse-state` release in the private GitHub repository. A lock asset makes sure
+`pulse-state` release in the GitHub repository. A lock asset makes sure
 only one process delivers at a time.
 """
 
@@ -79,13 +79,10 @@ def github_repo(root: Path) -> str | None:
 
 
 class GitHubStore:
-    """Release assets in a private GitHub repository, accessed with the `gh` CLI."""
+    """Release assets in a GitHub repository, accessed with the `gh` CLI."""
 
     def __init__(self, repo: str, *, create: bool = False) -> None:
         self.repo = repo
-        info = self._api(f"repos/{repo}")
-        if not info.get("private"):
-            raise StateError(f"{repo} is not private; pipeline state is only stored privately")
         try:
             release = self._api(f"repos/{repo}/releases/tags/{RELEASE_TAG}")
         except StateError as exc:

@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+import httpx
 from starlette.applications import Starlette
 from starlette.middleware import Middleware
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -77,9 +78,8 @@ def _host(value: str) -> str | None:
 
 def load_config() -> HostedConfig:
     repo = os.environ.get("PULSE_GITHUB_REPO", "").strip()
-    missing = [k for k in ("PULSE_GITHUB_REPO", "GH_TOKEN") if not os.environ.get(k, "").strip()]
-    if missing:
-        raise HostedError(f"read-only mode needs {' and '.join(missing)}")
+    if not repo:
+        raise HostedError("read-only mode needs PULSE_GITHUB_REPO")
     if not _REPO.fullmatch(repo):
         raise HostedError("PULSE_GITHUB_REPO must look like owner/repo")
     raw_port = os.environ.get("PORT", "").strip() or "10000"
@@ -93,6 +93,70 @@ def load_config() -> HostedConfig:
     if not hosts:
         raise HostedError("read-only mode needs RENDER_EXTERNAL_HOSTNAME or PULSE_ALLOWED_HOSTS")
     return HostedConfig(repo, int(raw_port), hosts)
+
+
+class PublicStore:
+    """Anonymous, read-only access to the state release of a public repository."""
+
+    def __init__(self, repo: str, client: httpx.Client | None = None) -> None:
+        self.repo = repo
+        self.client = client or httpx.Client(
+            timeout=httpx.Timeout(60, connect=15),
+            follow_redirects=True,
+            headers={"User-Agent": "groww-weekly-pulse"},
+        )
+
+    def _get(self, url: str) -> httpx.Response:
+        try:
+            return self.client.get(url)
+        except httpx.HTTPError as exc:
+            raise state.StateError(f"GitHub request failed: {type(exc).__name__}") from exc
+
+    def assets(self) -> list[str]:
+        response = self._get(
+            f"https://api.github.com/repos/{self.repo}/releases/tags/{state.RELEASE_TAG}"
+        )
+        if response.status_code in (403, 429):
+            # Anonymous API calls share a small hourly limit per IP address.
+            return self._assets_from_page()
+        if response.status_code == 404:
+            raise state.StateError(
+                f"no public {state.RELEASE_TAG} release in {self.repo}; is the repository public?"
+            )
+        if response.status_code != 200:
+            raise state.StateError(f"GitHub returned {response.status_code}")
+        try:
+            assets = response.json()["assets"]
+            return [a["name"] for a in assets if a.get("state") == "uploaded"]
+        except (ValueError, KeyError, TypeError) as exc:
+            raise state.StateError("GitHub returned an unexpected release listing") from exc
+
+    def _assets_from_page(self) -> list[str]:
+        response = self._get(
+            f"https://github.com/{self.repo}/releases/expanded_assets/{state.RELEASE_TAG}"
+        )
+        if response.status_code != 200:
+            raise state.StateError(f"GitHub returned {response.status_code}")
+        pattern = rf"/releases/download/{state.RELEASE_TAG}/([\w.-]+)"
+        return sorted(set(re.findall(pattern, response.text)))
+
+    def download(self, name: str, target: Path) -> None:
+        url = f"https://github.com/{self.repo}/releases/download/{state.RELEASE_TAG}/{name}"
+        try:
+            with self.client.stream("GET", url) as response:
+                if response.status_code != 200:
+                    raise state.StateError(f"GitHub returned {response.status_code} for {name}")
+                with target.open("wb") as out:
+                    for chunk in response.iter_bytes():
+                        out.write(chunk)
+        except httpx.HTTPError as exc:
+            raise state.StateError(f"GitHub download failed: {type(exc).__name__}") from exc
+
+    def upload(self, path: Path) -> None:
+        raise state.StateError("the hosted app never writes to GitHub")
+
+    def delete(self, name: str) -> None:
+        raise state.StateError("the hosted app never writes to GitHub")
 
 
 class ReadOnlyStore:
@@ -417,7 +481,7 @@ def build(root: Path) -> tuple[HostedConfig, Starlette]:
     if not (root / state.WORKFLOW).is_file():
         raise HostedError(f"{state.WORKFLOW} is missing")
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
-    snapshot = Snapshot(load_settings(root), state.GitHubStore(config.repo))
+    snapshot = Snapshot(load_settings(root), PublicStore(config.repo))
     snapshot.load()
     app = create_hosted_app(snapshot, config.hosts)
     snapshot.on_load = app.state.warm

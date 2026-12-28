@@ -6,6 +6,7 @@ import sys
 import time
 from pathlib import Path
 
+import httpx
 import pytest
 from analysis_helpers import review
 from compose_helpers import RUN, FakeLLM, fixture_reviews, seed_run
@@ -31,7 +32,7 @@ def env(monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.delenv(var, raising=False)
     monkeypatch.setenv("PULSE_READONLY", "1")
     monkeypatch.setenv("PULSE_GITHUB_REPO", "me/pulse")
-    monkeypatch.setenv("GH_TOKEN", "gh-secret")
+    monkeypatch.delenv("GH_TOKEN", raising=False)
     monkeypatch.setenv("RENDER_EXTERNAL_HOSTNAME", HOST)
 
 
@@ -138,13 +139,49 @@ def test_write_endpoints_are_missing(root, store, method, path) -> None:
     assert response.status_code == 404
 
 
-@pytest.mark.parametrize("missing", ["PULSE_GITHUB_REPO", "GH_TOKEN"])
-def test_startup_requires_credentials(root, monkeypatch, missing) -> None:
+def test_startup_requires_a_repository(root, monkeypatch) -> None:
     monkeypatch.setenv("PULSE_ROOT", str(root))
-    monkeypatch.delenv(missing)
+    monkeypatch.delenv("PULSE_GITHUB_REPO")
     result = CliRunner().invoke(app, ["serve"])
     assert result.exit_code == 1
-    assert missing in result.output
+    assert "PULSE_GITHUB_REPO" in result.output
+
+
+def public_store(handler) -> hosted.PublicStore:
+    return hosted.PublicStore("me/pulse", httpx.Client(transport=httpx.MockTransport(handler)))
+
+
+def test_public_store_reads_anonymously(tmp_path) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert "authorization" not in request.headers
+        if request.url.host == "api.github.com":
+            assets = [
+                {"name": "state-00000001.tar.gz", "state": "uploaded"},
+                {"name": "state-00000002.tar.gz", "state": "starter"},
+            ]
+            return httpx.Response(200, json={"assets": assets})
+        assert request.url.path.endswith("/pulse-state/state-00000001.tar.gz")
+        return httpx.Response(200, content=b"snapshot")
+
+    store = public_store(handler)
+    assert state.latest(store) == "state-00000001.tar.gz"
+    store.download("state-00000001.tar.gz", tmp_path / "s")
+    assert (tmp_path / "s").read_bytes() == b"snapshot"
+
+
+def test_public_store_survives_rate_limits() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "api.github.com":
+            return httpx.Response(403)
+        link = "/me/pulse/releases/download/pulse-state/state-00000003.tar.gz"
+        return httpx.Response(200, text=f'<a href="{link}">x</a>')
+
+    assert state.latest(public_store(handler)) == "state-00000003.tar.gz"
+
+
+def test_public_store_reports_missing_release() -> None:
+    with pytest.raises(state.StateError, match="public"):
+        public_store(lambda request: httpx.Response(404)).assets()
 
 
 def test_serve_binds_publicly(root, store, monkeypatch) -> None:
@@ -153,7 +190,7 @@ def test_serve_binds_publicly(root, store, monkeypatch) -> None:
     calls = []
     monkeypatch.setenv("PULSE_ROOT", str(root))
     monkeypatch.setenv("PORT", "12345")
-    monkeypatch.setattr(state, "GitHubStore", lambda repo: store)
+    monkeypatch.setattr(hosted, "PublicStore", lambda repo: store)
     monkeypatch.setattr(uvicorn, "run", lambda app, **kw: calls.append(kw))
     assert CliRunner().invoke(app, ["serve"]).exit_code == 0
     assert calls[0]["host"] == "0.0.0.0"
@@ -229,7 +266,6 @@ def test_responses_hide_private_data(project, root, tmp_path_factory) -> None:
         doc_id,
         "docs.google.com",
         "msg-secret",
-        "gh-secret",
         "test-key",
         "test-token",
         "review_key",

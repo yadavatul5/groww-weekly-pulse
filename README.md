@@ -34,7 +34,7 @@ The workflow is `.github/workflows/weekly-pulse.yml`.
 
 - **Schedule:** Monday 09:00 IST (`30 3 * * 1` UTC).
 - **Secrets:** `GROQ_API_KEY` and `MCP_AUTH_TOKEN` under the repository's Actions secrets.
-- **State:** The database, outputs, and logs are kept in the `pulse-state` release. Keep this repository private.
+- **State:** The database, outputs, and logs are kept in the `pulse-state` release. The hosted read-only app reads it anonymously.
 
 Trigger a run by hand:
 

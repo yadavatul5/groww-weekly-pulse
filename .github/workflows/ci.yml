@@ -46,7 +46,6 @@ jobs:
       - name: Check image contents
         run: |
           docker run --rm groww-weekly-pulse sh -ec '
-            gh release download --help | grep -q -- --output
             test -f frontend/dist/index.html
             test -f .github/workflows/weekly-pulse.yml
             test ! -e .env
@@ -61,6 +60,6 @@ jobs:
           assert not loaded, loaded
           "
           '
-      - name: Refuse to start without credentials
+      - name: Refuse to start without a repository
         run: |
           if docker run --rm groww-weekly-pulse; then exit 1; fi

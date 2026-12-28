@@ -195,10 +195,9 @@ def test_state_cli(composed, store) -> None:
     assert runner.invoke(app, ["state", "pull"]).exit_code == 0
 
 
-def test_public_repository_is_refused(monkeypatch) -> None:
-    monkeypatch.setattr(state.GitHubStore, "_api", lambda self, path: {"private": False})
-    with pytest.raises(StateError, match="not private"):
-        state.GitHubStore("me/pulse")
+def test_github_store_finds_the_release(monkeypatch) -> None:
+    monkeypatch.setattr(state.GitHubStore, "_api", lambda self, path: {"id": 7})
+    assert state.GitHubStore("me/pulse").release_id == 7
 
 
 def test_workflow_schedule() -> None:
