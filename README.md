@@ -4,6 +4,8 @@ Turns public Groww Play Store reviews into a one-page weekly note with the top 3
 
 GitHub Actions runs it every **Monday at 09:00 IST** for the week that just ended.
 
+**Live dashboard:** [groww-weekly-pulse-q95e.onrender.com](https://groww-weekly-pulse-q95e.onrender.com)
+
 ## Setup
 
 Requires [uv](https://docs.astral.sh/uv/) and, for the shared state, the [GitHub CLI](https://cli.github.com/).
@@ -68,7 +70,7 @@ Local delivery only works when local data is based on the latest shared state, a
 | `pulse doctor` | Check config, database, LLM key, and MCP server |
 | `pulse prune` | Delete data older than 16 weeks |
 | `pulse state pull\|push\|status` | Sync with the shared GitHub state |
-| `pulse serve` | Start the web app |
+| `pulse serve` | Start the web app (read-only hosted mode with `PULSE_READONLY=1`) |
 | `pulse eval --phase N` | Run a phase's evaluation gates |
 
 Run commands with `uv run`.
@@ -80,7 +82,13 @@ Run commands with `uv run`.
 uv run pulse serve
 ```
 
-Open http://127.0.0.1:8000. See [frontend/README.md](frontend/README.md).
+Open http://127.0.0.1:8000. The local app can also run the pipeline, deliver, import reviews, and change settings. See [frontend/README.md](frontend/README.md).
+
+### Hosted app
+
+A read-only version runs on Render's free tier at [groww-weekly-pulse-q95e.onrender.com](https://groww-weekly-pulse-q95e.onrender.com). It loads the latest `pulse-state` snapshot from GitHub and checks for a newer one at most every 10 minutes while in use. The service sleeps after 15 minutes without traffic, so the first visit can take about a minute.
+
+`Dockerfile` builds the app and `render.yaml` defines the Render service. Pushes to `main` deploy automatically after CI passes. See [docs/deployment-plan.md](docs/deployment-plan.md).
 
 ## Troubleshooting
 
@@ -100,4 +108,6 @@ uv run ruff check .
 uv run pytest
 ```
 
-More detail is in [docs/architecture.md](docs/architecture.md), [docs/implementation-plan.md](docs/implementation-plan.md), and [docs/eval.md](docs/eval.md).
+CI runs these checks, builds the frontend, and builds the Docker image.
+
+More detail is in [docs/architecture.md](docs/architecture.md), [docs/implementation-plan.md](docs/implementation-plan.md), [docs/eval.md](docs/eval.md), and [docs/deployment-plan.md](docs/deployment-plan.md).

@@ -487,5 +487,5 @@ As of 28 Dec 2026, from the reports in `evals/reports/`.
 | 4 | All gates passed; `2026-W52` delivered and reviewed | — |
 | 5 | Pipeline and state tests pass; one manual Actions run restored and saved state | `pulse eval --phase 5`, backfill, two scheduled deliveries, acceptance checklist |
 | 5A | `tests/test_web.py` and the frontend build pass in CI | Recorded browser walkthrough |
-| 5B | Not started | Everything in `deployment-plan.md` |
+| 5B | `tests/test_hosted.py` and the Docker image check pass in CI; the smoke test on Render passed on 28 Dec 2026 | Next scheduled run visible in the hosted app, and a memory reading from Render |
 | 6 | Not started | — |

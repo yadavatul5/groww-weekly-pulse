@@ -55,7 +55,8 @@ flowchart LR
     end
 
     LLM[[LLM provider]]
-    WEB[Web app<br/>React + Starlette API]
+    WEB[Local web app<br/>React + Starlette API]
+    HOST[Hosted read-only app<br/>Render]
 
     PS --> ING
     AS -. version 2 .-> ING
@@ -69,6 +70,7 @@ flowchart LR
     ACT -.-> LLM
     COMP -.-> LLM
     WEB <--> STORE
+    STORE -. GitHub snapshot .-> HOST
     WEB -. starts stages .-> ING
     WEB -. confirmed delivery .-> MCPC
 ```
@@ -86,6 +88,7 @@ flowchart LR
 | **Delivery** | Append to the Google Doc and send the email via MCP | `pulse/deliver/*` |
 | **Orchestration** | CLI, config, stage orchestration, run manifest, shared state, scheduling | `pulse/cli.py`, `pulse/run.py`, `pulse/pipeline.py`, `pulse/state.py`, `.github/workflows/weekly-pulse.yml` |
 | **Web app** | Browse runs and themes, start pipeline jobs, deliver, import reviews | `frontend/`, `pulse/web/*` |
+| **Hosting** | Serve a read-only copy of the web app publicly | `pulse/web/hosted.py`, `Dockerfile`, `render.yaml` |
 
 ---
 
@@ -107,6 +110,7 @@ flowchart LR
 | CLI | `typer` | `pulse run`, `pulse ingest`, `pulse preview`, … |
 | Web API | **Starlette** on `uvicorn` | Small async API that also serves the built frontend |
 | Frontend | **React 19**, TypeScript, Vite, React Router, Tailwind CSS | Single-page app built to static files |
+| Hosting | **Render** free web service built from `Dockerfile` | Free hosting for the read-only viewer |
 | Testing | `pytest`, `pytest-cov`, recorded fixtures | Offline, deterministic tests |
 
 ---
@@ -495,7 +499,7 @@ Every other path serves `frontend/dist`, falling back to `index.html` for client
 - `views.py` never returns review keys, message IDs, or secrets. Sample reviews exclude PII-flagged reviews, and errors are PII-masked.
 - Uploaded exports are read from a temporary directory that is deleted after import.
 
-The app has no login. Hosting it requires the changes in [`deployment-plan.md`](./deployment-plan.md).
+The app has no login. The public version runs in the read-only hosted mode described under [Hosting](#hosting).
 
 ---
 
@@ -608,7 +612,7 @@ Actions runners start empty, so the database, `out/`, and `logs/` are packed int
 - State is saved after every scheduled run, including failed ones, and before each delivery call.
 - A missing snapshot stops the run. State is created once with `pulse state push --init`.
 - A `lock.json` asset prevents two processes from delivering at once and expires after two hours.
-- Access goes through the `gh` CLI. The repository is taken from the checkout's `origin` remote, or from `GITHUB_REPOSITORY` on Actions.
+- Access goes through the `gh` CLI. The repository is taken from `PULSE_GITHUB_REPO`, then `GITHUB_REPOSITORY` on Actions, then the checkout's `origin` remote. The hosted app reads the public release anonymously over HTTPS.
 - Restored snapshots may contain only `data/pulse.db`, `out/`, and `logs/`, and the database must pass an integrity check.
 - `data/.state-base` records which snapshot the local data came from.
 
@@ -619,9 +623,17 @@ Actions runners start empty, so the database, `out/`, and `logs/` are packed int
 - Local ingest, analysis, and composition stay local until a delivery or `pulse state push` uploads them.
 - Changes to `config/` reach the scheduler only after they are pushed to `main`.
 
-### Hosting (planned)
+### Hosting
 
-A read-only version of the web app is planned on a free Render web service. It downloads the latest GitHub snapshot on startup. GitHub Actions remains responsible for running and delivering the pipeline. See [`deployment-plan.md`](./deployment-plan.md).
+A read-only version of the web app runs on a free Render web service at [groww-weekly-pulse-q95e.onrender.com](https://groww-weekly-pulse-q95e.onrender.com). GitHub Actions remains responsible for running and delivering the pipeline. See [`deployment-plan.md`](./deployment-plan.md).
+
+- **Mode:** `PULSE_READONLY=1` makes `pulse serve` start `pulse/web/hosted.py` on `0.0.0.0:$PORT`.
+- **Endpoints:** Only the read endpoints are registered. Every other `/api` request returns `404`, and unknown hosts get `403`.
+- **Data:** The latest snapshot is downloaded anonymously on startup and refreshed in the background at most every 10 minutes. A failed refresh keeps the current copy. The hosted app never writes to GitHub.
+- **Privacy:** The recipient and Doc link are returned as `null`, and responses carry security headers.
+- **Frontend:** `/api/runs` returns `read_only: true`, which hides every control that changes data.
+- **Performance:** Responses are cached per snapshot and computed by at most two worker threads.
+- **Packaging:** `Dockerfile` builds the frontend and installs a reduced set of Python dependencies. `render.yaml` defines the service, which redeploys after CI passes on `main`.
 
 ---
 
@@ -674,7 +686,7 @@ Each stage records its results in `runs.manifest_json`. `pulse run` copies that 
 Groww Weekly Pulse/
 ├── .github/workflows/
 │   ├── weekly-pulse.yml       # Monday 09:00 IST schedule
-│   └── ci.yml                 # lint, tests, frontend build
+│   └── ci.yml                 # lint, tests, frontend and Docker builds
 ├── docs/
 │   ├── problemStatement.txt
 │   ├── problemStatement.md
@@ -697,6 +709,7 @@ Groww Weekly Pulse/
 │   ├── doctor.py              # `pulse doctor` checks
 │   ├── web/
 │   │   ├── app.py             # Starlette routes, middleware, static files
+│   │   ├── hosted.py          # read-only hosted app for Render
 │   │   ├── views.py           # read-only views for the frontend
 │   │   └── jobs.py            # background pipeline jobs
 │   ├── evaluation*.py         # `pulse eval --phase <n>` checks and reports
@@ -773,8 +786,12 @@ Groww Weekly Pulse/
 │   ├── test_deliver_mcp.py    # fake MCP server
 │   ├── test_pipeline.py       # end-to-end `pulse run`, resume, retention
 │   ├── test_state.py          # shared state and delivery checkpoints
-│   └── test_web.py            # web API
+│   ├── test_web.py            # web API
+│   └── test_hosted.py         # read-only hosted mode
 ├── .env.example
+├── Dockerfile                 # image for the hosted app
+├── .dockerignore
+├── render.yaml                # Render Blueprint
 ├── pyproject.toml
 ├── uv.lock
 └── README.md
@@ -795,7 +812,8 @@ Groww Weekly Pulse/
 | Shared state | Snapshot round trips, locking, stale local data, delivery checkpoints | An in-memory stand-in for the GitHub release |
 | Web API | Views, jobs, delivery, imports, settings, request filtering | `tests/test_web.py` with Starlette's test client |
 | Frontend | Types and build | `npm run build` in CI, plus manual checks in the browser |
-| CI | Lint, tests, and the frontend build on every push to `main` and every pull request | `.github/workflows/ci.yml` |
+| Hosted mode | Read-only routes, host allowlist, refresh, hidden details, health check | `tests/test_hosted.py` |
+| CI | Lint, tests, the frontend build, and the Docker image on every push to `main` and every pull request | `.github/workflows/ci.yml` |
 
 ---
 
@@ -810,7 +828,7 @@ Groww Weekly Pulse/
 | **4. Delivery** | Connect to `email-docs-mcp`, adapter mapping, at-most-once delivery | The pulse is appended to the Google Doc and an email (to self) contains the note and a link |
 | **5. Hardening** | Tests, retries, manifest, retention, GitHub Actions schedule | Weekly unattended run, failures produce `failure.md` and no partial delivery |
 | **5A. Web app** | React frontend and Starlette API for browsing, running, and delivering pulses | Every page works on real data and the API exposes no review keys or PII |
-| **5B. Deployment (planned)** | Host a read-only web app on Render's free tier | The hosted app shows the latest shared state and accepts no writes |
+| **5B. Deployment** | Host a read-only web app on Render's free tier | The hosted app shows the latest shared state and accepts no writes |
 | **6. App Store (version 2)** | `AppStoreSource` (RSS feed if it returns data, otherwise `FileImportSource` with an iOS column mapping), enable `app_store` in `sources` | Pulse covers both stores, and the manifest reports counts per store |
 
 ---
@@ -832,6 +850,8 @@ Groww Weekly Pulse/
 | A runner dies during delivery | Outcome unknown | The pending step was checkpointed first, so the next run stops until it is resolved |
 | Local and scheduled copies diverge | Duplicate delivery | Local delivery must start from the latest snapshot and holds the shared lock |
 | The hosted web app is public | Anyone with the URL can read it | The hosted app is read-only and hides the recipient and Doc link (see `deployment-plan.md`) |
+| GitHub rate-limits anonymous API requests from Render | The hosted app cannot list snapshots | It falls back to the public release page |
+| GitHub disables the schedule after 60 days without repository activity | No weekly pulse | Re-enable the workflow from the Actions tab |
 | GitHub delays a scheduled job | The pulse arrives after 09:00 | Accepted for a weekly digest |
 | Hinglish or code-mixed reviews slip past the language filter | Weaker classification | Hinglish word list alongside `langdetect`; reviews that remain and match no theme go to "Other" |
 
@@ -850,4 +870,4 @@ Resolved:
 - The theme limit is **7**, so every candidate theme, including Feature requests & usability, can be kept.
 - Scheduling runs on **GitHub Actions** every Monday at 09:00 IST, covering the week that just ended.
 - The web app is a React single-page app served by a Starlette API in the same process.
-- Hosting is planned on **Render**, with GitHub Actions kept as the scheduler.
+- A read-only web app is hosted on **Render**, with GitHub Actions kept as the scheduler. The repository is public, so the hosted app reads state without a token.

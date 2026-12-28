@@ -4,7 +4,7 @@
 
 **Scope:** Version 1 uses **Play Store reviews only** (`com.nextbillion.groww`). App Store ingestion is version 2 (Phase 6).
 
-**Status (28 Dec 2026):** Phases 0–4 and the web app (5A) are built. Phase 5 is built apart from its evaluation command and the two scheduled deliveries. Deployment (5B) and App Store (6) are still to do.
+**Status (28 Dec 2026):** Phases 0–4 and the web app (5A) are built. Phase 5 is built apart from its evaluation command and the two scheduled deliveries. The read-only web app (5B) is live on Render and awaits the next scheduled run. App Store (6) is still to do.
 
 ---
 
@@ -19,7 +19,7 @@
 | 4 | MCP delivery | Pulse appended to a Google Doc and emailed via `email-docs-mcp` | 3 | 1.5 days | Built |
 | 5 | Hardening & scheduling | Tests, retries, manifest, retention, weekly GitHub Actions schedule | 4 | 1.5 days | In progress |
 | 5A | Web app | Browse, run, and deliver pulses from a local web app | 4 | 1.5 days | Built |
-| 5B | Deployment | Host a read-only web app on Render's free tier | 5, 5A | 1 day | In progress |
+| 5B | Deployment | Host a read-only web app on Render's free tier | 5, 5A | 1 day | Live |
 | 6 | App Store (version 2) | iOS reviews included in the pulse | 5 | 1 day | Planned |
 
 **Version 1 is done when Phases 0–5 are complete.** Phases 5A and 5B add the web app on top of that pipeline. The critical path is 0 → 1 → 2 → 3 → 4 → 5. Phase 4's MCP server, `email-docs-mcp`, is already deployed.
@@ -307,7 +307,7 @@ The server has no draft or create-doc tools, so delivery uses one running Doc an
 - [x] Scheduling: `.github/workflows/weekly-pulse.yml` runs `pulse run --shared-state` every **Monday 09:00 IST** (`30 3 * * 1` UTC), with a manual trigger for a chosen week, a dry run, or resolving a delivery step. Logs are uploaded as a workflow artifact.
 - [x] Shared state (`pulse/state.py`): snapshots of the database, `out/`, and `logs/` in the `pulse-state` release of the repository, with a lock, delivery checkpoints, and `pulse state pull|push|status`.
 - [x] CPU-only PyTorch on Linux and a cached embedding model, to keep Actions runs small.
-- [x] CI workflow (`.github/workflows/ci.yml`) for lint, tests, and the frontend build.
+- [x] CI workflow (`.github/workflows/ci.yml`) for lint, tests, the frontend build, and the Docker image.
 - [x] Web app integration: shows the GitHub Actions schedule and can sync the shared state (see Phase 5A).
 - [x] `README.md`: setup, config, MCP server setup, scheduling, commands, and troubleshooting.
 - [x] Test coverage of at least 80% on `process/`, `compose/validate.py`, `analysis/quotes.py`, and `deliver/`.
@@ -373,15 +373,19 @@ The server has no draft or create-doc tools, so delivery uses one running Doc an
 The full plan is in [`deployment-plan.md`](./deployment-plan.md).
 
 ### Tasks
-- [x] Read-only mode for `pulse serve` that binds to `0.0.0.0:$PORT` and registers only read endpoints.
-- [x] `PULSE_GITHUB_REPO`, a snapshot pull on startup, and periodic refresh.
+- [x] Read-only mode (`pulse/web/hosted.py`) for `pulse serve` that binds to `0.0.0.0:$PORT` and registers only read endpoints.
+- [x] `PULSE_GITHUB_REPO`, an anonymous snapshot pull from the public repository on startup, and a refresh at most every 10 minutes.
 - [x] Hide the recipient and Doc link, and add security headers.
 - [x] `/healthz` for Render's health check.
 - [x] Hide run, deliver, import, and edit controls in the frontend.
 - [x] Cache API responses per snapshot.
 - [x] `Dockerfile`, `.dockerignore`, and `render.yaml`.
 - [x] Build the Docker image in CI.
-- [ ] Create the Render service and run the smoke test.
+- [x] Create the Render service and run the smoke test. Live at [groww-weekly-pulse-q95e.onrender.com](https://groww-weekly-pulse-q95e.onrender.com) since 28 Dec 2026.
+- [ ] Confirm the next scheduled run (`2026-W53`) appears in the hosted app.
+
+### Tests
+- `tests/test_hosted.py` covers read-only endpoints, blocked writes, the host allowlist, refresh and refresh failures, hidden details, caching, `/healthz`, and anonymous downloads.
 
 ### Exit criteria
 - The hosted app shows the latest scheduled run and accepts no writes.

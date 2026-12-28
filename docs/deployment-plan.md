@@ -2,7 +2,7 @@
 
 > Companion to [`architecture.md`](./architecture.md), [`implementation-plan.md`](./implementation-plan.md), and [`eval.md`](./eval.md). This document describes **how to host the web app on Render's free tier**: the target setup, the code changes needed first, configuration, rollout, and operations.
 
-**Status:** Ready to deploy. The changes in §3 and §4 are implemented; the Render service has not been created yet.
+**Status:** Live at [groww-weekly-pulse-q95e.onrender.com](https://groww-weekly-pulse-q95e.onrender.com). The smoke test passed on 2026-12-28.
 
 ---
 
@@ -88,8 +88,8 @@ Every other `/api` path returns `404`, including jobs, delivery, resolution, dry
 
 ### 3.2 Loading state from GitHub
 
-- Read the repository from `PULSE_GITHUB_REPO`. `github_repo()` currently needs a `.git` directory, which the container does not have.
-- Read the public `pulse-state` release anonymously over HTTPS, so no GitHub token is needed.
+- Read the repository from `PULSE_GITHUB_REPO`, because the container has no `.git` directory.
+- Read the public `pulse-state` release anonymously over HTTPS, so no GitHub token is needed. If GitHub rate-limits the API, list the snapshots from the public release page.
 - Include `.github/workflows/weekly-pulse.yml` in the image, because the scheduler status looks for it.
 - Refuse to start if `PULSE_GITHUB_REPO` is missing.
 - On startup, pull the latest snapshot with `state.pull(root, store, backup=False)` before serving.
@@ -183,7 +183,7 @@ Render supplies `PORT` and `RENDER_EXTERNAL_HOSTNAME`. `GROQ_API_KEY` and `MCP_A
 
 1. Implement the changes in §3 and add the tests in §7.
 2. Add a CI job that builds the Docker image.
-3. Run the image locally with `PULSE_READONLY=1`, `PULSE_GITHUB_REPO`, and `PULSE_ALLOWED_HOSTS=localhost`, limited to 512 MB of memory. Confirm that it loads the latest snapshot and serves every page.
+3. Run the image with `PULSE_READONLY=1`, `PULSE_GITHUB_REPO`, and `PULSE_ALLOWED_HOSTS=localhost`, limited to 512 MB of memory. Confirm that it loads the latest snapshot and serves every page. Without Docker, run the same reduced dependencies locally and let CI build the image.
 
 ### Step 2: Create the Render service
 
@@ -258,5 +258,5 @@ After the next scheduled GitHub Actions run, confirm the new week appears in the
 - [x] Response caching
 - [x] `Dockerfile`, `.dockerignore`, and `render.yaml`
 - [x] Docker build in CI
-- [ ] Render service created and smoke tested
-- [ ] Next weekly run visible in the app
+- [x] Render service created and smoke tested
+- [ ] Next weekly run (`2026-W53`, scheduled for 4 Jan 2027) visible in the app
